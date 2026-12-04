@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#EFF1F4">
+<title>北京 現場カード</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Roboto+Mono:wght@500;700&display=swap">
+<style>
+/* 時刻を左の縦レールに固定し、右に行動を流す。関門は朱の帯で面から浮かせる */
+:root{
+  --bg:#EFF1F4;          /* 冬の曇り空に寄せた寒色グレー */
+  --surface:#FFFFFF;
+  --ink:#1B2027;
+  --muted:#656E7C;
+  --rule:#D3D8DF;
+  --ruri:#1F3A68;        /* 瑠璃瓦の藍 — 日付と見出し */
+  --shu:#B23A2E;         /* 宮墻の朱 — 関門と警告 */
+  --kin:#9A6F1E;         /* 冬の低い陽 — 撮影と光の注記 */
+  --shu-wash:#FBEDEB;
+  --kin-wash:#FAF3E4;
+  --ruri-wash:#EAEFF7;
+  --f-disp:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --f-num:"Roboto Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  /* 構図スケッチの中の色。写真と同じ扱いなのでテーマで反転させない */
+  --k-sky:#BCD2E6; --k-sky-deep:#6E95BF; --k-haze:#CBD8E3;
+  --k-stone:#D7D9D4; --k-stone-lt:#EDEEEA; --k-stone-md:#A9AEB0;
+  --k-dark:#2A3036; --k-darker:#171B1F;
+  --k-wall:#4E565C; --k-wall2:#616A70;
+  --k-gold:#D8A03A; --k-gold-lt:#F0C978; --k-warm:#E8A24A;
+  --k-shu:#9E443B; --k-shu-lt:#B04C42; --k-shu-dk:#7E332C;
+  --k-tile:#C9A227; --k-grid:#9AA4AC;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#11151B; --surface:#191E26; --ink:#E7EAEF; --muted:#9AA3B1; --rule:#2C333D;
+    --ruri:#8EAEDF; --shu:#F0796A; --kin:#DCA945;
+    --shu-wash:#2B1A18; --kin-wash:#272015; --ruri-wash:#17202E;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11151B; --surface:#191E26; --ink:#E7EAEF; --muted:#9AA3B1; --rule:#2C333D;
+  --ruri:#8EAEDF; --shu:#F0796A; --kin:#DCA945;
+  --shu-wash:#2B1A18; --kin-wash:#272015; --ruri-wash:#17202E;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:var(--f-disp); font-size:15px; line-height:1.6;
+  margin:0; -webkit-text-size-adjust:100%;
+}
+.wrap{
+  max-width:680px; margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 48px;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+
+/* ── 見出し ── */
+.head{padding-block:22px 14px}
+.kicker{
+  font-family:var(--f-num); font-size:11px; letter-spacing:.14em;
+  color:var(--muted); text-transform:uppercase; margin:0 0 6px;
+}
+h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:balance}
+.sub{color:var(--muted); font-size:13px; margin:6px 0 0}
+
+/* ── タブ ── */
+.tabs{
+  position:sticky; top:env(safe-area-inset-top,0px); z-index:11;
+  display:flex; gap:6px; overflow-x:auto; scrollbar-width:none;
+  background:var(--bg); padding-block:10px; margin-bottom:4px;
+  border-bottom:1px solid var(--rule);
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto; border:1px solid var(--rule); background:var(--surface);
+  color:var(--muted); font-family:var(--f-disp); font-weight:500; font-size:13px;
+  padding:7px 13px; border-radius:999px; cursor:pointer; white-space:nowrap;
+}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--ruri); border-color:var(--ruri); color:var(--surface); font-weight:700}
+.tab:focus-visible{outline:2px solid var(--kin); outline-offset:2px}
+
+/* ── 日の帯 ── */
+.dayhead{
+  display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+  padding:18px 0 10px; border-bottom:2px solid var(--ruri); margin-bottom:2px;
+}
+.dayhead .d{font-family:var(--f-num); font-size:22px; font-weight:700; color:var(--ruri); font-variant-numeric:tabular-nums}
+.dayhead .t{font-size:15px; font-weight:700}
+.dayhead .n{font-size:12px; color:var(--muted); margin-left:auto}
+
+/* ── 時刻レール ── */
+.rows{display:grid; grid-template-columns:62px 1fr; column-gap:12px}
+.t-cell{
+  font-family:var(--f-num); font-size:13px; font-weight:700; font-variant-numeric:tabular-nums;
+  color:var(--muted); padding:11px 0 0; border-top:1px solid var(--rule); white-space:nowrap;
+}
+.b-cell{padding:9px 0 11px; border-top:1px solid var(--rule); min-width:0}
+.b-cell p{margin:0}
+.act{font-weight:500}
+.note{font-size:12.5px; color:var(--muted); margin-top:3px!important}
+
+/* 関門 */
+.gate .t-cell,.gate .b-cell{background:var(--shu-wash); border-top-color:var(--shu)}
+.gate .t-cell{color:var(--shu); padding-left:8px; box-shadow:inset 3px 0 0 var(--shu)}
+.gate .b-cell{padding-right:9px}
+.gate .act{font-weight:700; color:var(--shu)}
+.chip{
+  display:inline-block; font-family:var(--f-num); font-size:10px; font-weight:700;
+  letter-spacing:.1em; border:1px solid currentColor; border-radius:3px;
+  padding:1px 5px; margin-right:7px; vertical-align:2px;
+}
+/* 撮影 */
+.shot .t-cell,.shot .b-cell{background:var(--kin-wash); border-top-color:var(--kin)}
+.shot .act{color:var(--kin); font-weight:700}
+
+/* 移動 — 手段・所要時間・出口。藍の帯で滞在と区別する */
+.mv .t-cell,.mv .b-cell{background:var(--ruri-wash); border-top-color:var(--ruri)}
+.mv .t-cell{color:var(--ruri); padding-left:8px; box-shadow:inset 3px 0 0 var(--ruri)}
+.mv .b-cell{padding-right:9px}
+.mv .act{font-weight:500}
+.chip.mo{color:var(--ruri); vertical-align:1px; margin-right:6px}
+.dur{
+  display:inline-block; font-family:var(--f-num); font-size:11.5px; font-weight:700;
+  color:var(--ruri); border:1px solid var(--ruri); border-radius:3px; padding:0 5px;
+  margin-left:6px; white-space:nowrap; font-variant-numeric:tabular-nums; vertical-align:1px;
+}
+/* 出口番号 — 現場でいちばん探す情報なので塗りで出す */
+.ex{
+  display:inline-block; font-family:var(--f-num); font-size:11.5px; font-weight:700;
+  background:var(--ruri); color:var(--surface); border-radius:3px; padding:0 6px; margin-right:4px;
+}
+
+/* 絵コンテ帯 — 時刻レールの右に構図スケッチを並べる */
+.sk{display:flex; flex-wrap:wrap; gap:9px; margin-top:10px}
+.sk figure{margin:0; flex:1 1 150px; max-width:230px; min-width:0}
+.sk svg{display:block; width:100%; height:auto; aspect-ratio:3/2; border:1px solid var(--rule)}
+.sk figcaption{font-size:11.5px; font-weight:500; line-height:1.45; margin-top:4px; color:var(--ink)}
+.sk .p{display:block; font-family:var(--f-num); font-size:9.5px; font-weight:500;
+  color:var(--muted); line-height:1.5; margin-top:1px; font-variant-numeric:tabular-nums}
+.th{fill:none; stroke:var(--k-grid); stroke-width:1.3; stroke-dasharray:5 6; opacity:.45}
+.foot a{color:var(--ruri)}
+
+/* ── 下段のブロック ── */
+.block{background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:16px; margin-top:16px}
+.block h2{font-size:15px; margin:0 0 10px; color:var(--ruri)}
+.rules{margin:0; padding:0; list-style:none; display:grid; gap:9px}
+.rules li{display:grid; grid-template-columns:18px 1fr; gap:9px; font-size:14px; align-items:start}
+.rules .mk{color:var(--shu); font-weight:700; font-family:var(--f-num); line-height:1.5}
+
+.tel{display:grid; gap:2px; padding:11px 0; border-top:1px solid var(--rule)}
+.tel:first-of-type{border-top:0; padding-top:0}
+.tel .lbl{font-size:12.5px; color:var(--muted)}
+.telrow{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.num{font-family:var(--f-num); font-size:19px; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:.01em}
+.copy{
+  border:1px solid var(--rule); background:transparent; color:var(--muted);
+  font-family:var(--f-disp); font-size:11px; padding:3px 9px; border-radius:5px; cursor:pointer;
+}
+.copy:hover{color:var(--ink); border-color:var(--muted)}
+.copy:focus-visible{outline:2px solid var(--kin); outline-offset:2px}
+
+.cn{display:grid; gap:10px}
+.cn div{display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center;
+  border-top:1px solid var(--rule); padding-top:10px}
+.cn div:first-child{border-top:0; padding-top:0}
+.han{font-size:21px; font-weight:700; line-height:1.3}
+.gloss{font-size:12px; color:var(--muted); display:block; font-weight:400; margin-top:1px}
+
+/* 開園・閉園の表 */
+.hrs{display:grid; grid-template-columns:auto 1fr; gap:9px 12px; font-size:13.5px; margin:0}
+.hrs dt{font-weight:700; white-space:nowrap; color:var(--ruri)}
+.hrs dd{margin:0; min-width:0}
+.hrs b{font-family:var(--f-num); font-variant-numeric:tabular-nums; font-weight:700}
+.hrs .cl{color:var(--shu); font-weight:700}
+
+.warn{border-color:var(--shu); background:var(--shu-wash)}
+.warn h2{color:var(--shu)}
+.foot{color:var(--muted); font-size:12px; margin-top:22px; text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <p class="kicker">2026.12.19 — 12.22 / BEIJING</p>
+    <h1>北京 現場カード</h1>
+    <p class="sub">時刻はすべて北京時間（日本より1時間遅い）。<strong style="color:var(--shu)">朱の行は関門</strong>で、過ぎたら先を捨てて次へ進む。<strong style="color:var(--kin)">金色の行は撮影</strong>で、構図スケッチと設定が入っている。<strong style="color:var(--ruri)">藍の行は移動</strong>で、手段・所要時間・出口が入っている。</p>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="日付">
+    <button class="tab" role="tab" id="t-d19" aria-controls="d19" aria-selected="false">12/19 土</button>
+    <button class="tab" role="tab" id="t-d20" aria-controls="d20" aria-selected="false">12/20 日</button>
+    <button class="tab" role="tab" id="t-d21" aria-controls="d21" aria-selected="false">12/21 月</button>
+    <button class="tab" role="tab" id="t-d22" aria-controls="d22" aria-selected="false">12/22 火</button>
+    <button class="tab" role="tab" id="t-base" aria-controls="base" aria-selected="false">鉄則・緊急</button>
+  </div>
+
+  <!-- ─────────── 12/19 ─────────── -->
+  <section id="d19" role="tabpanel" aria-labelledby="t-d19">
+    <div class="dayhead"><span class="d">12/19</span><span class="t">移動日 → 天安門広場</span><span class="n">土</span></div>
+    <div class="rows">
+      <div class="t-cell">03:00</div><div class="b-cell"><p class="act">起床</p><p class="note">日本時間。この日だけ日本時間で動く</p></div>
+      <div class="mv" style="display:contents"><div class="t-cell">04:30</div><div class="b-cell"><p class="act"><span class="chip mo">徒歩</span>自宅 → 昭島駅<span class="dur">20分</span></p><p class="note">スーツケースあり。雨や雪なら+5分。タクシーなら5分（深夜割増で1,500円前後）</p></div></div>
+      <div class="gate" style="display:contents"><div class="t-cell"><span class="chip">関門</span><br>04:55</div><div class="b-cell"><p class="act">昭島発 快速 東京行</p><p class="note">これを逃すと05:10発でT3 07:22着。手荷物締切まで28分しかなくなる。<strong>経路は 昭島 →〈中央線快速 直通・約60分〉→ 東京 →〈京浜東北線か山手線・4分〉→ 浜松町 →〈東京モノレール 空港快速・13分〉→ 羽田第3ターミナル</strong>。乗換2回・計88分。ダイヤは出発前に乗換案内で再確認</p></div></div>
+      <div class="t-cell">06:23</div><div class="b-cell"><p class="act">羽田 T3 着</p><p class="note">出国審査を先に済ませてからラウンジへ</p></div>
+      <div class="gate" style="display:contents"><div class="t-cell"><span class="chip">関門</span><br>06:40</div><div class="b-cell"><p class="act">手荷物を預ける</p><p class="note">締切は07:50だが、<strong>先に預けて出国審査まで済ませる</strong>。ラウンジは最後</p></div></div>
+      <div class="t-cell">07:00<br>07:50</div><div class="b-cell"><p class="act">SKY LOUNGE SOUTH</p><p class="note">プライオリティ・パス。<strong>食べ過ぎない</strong>。1時間半後に機内食が来る。eSIMの設定確認（開通は押さない）</p></div>
+      <div class="t-cell">08:50</div><div class="b-cell"><p class="act">JL021（MU4198）羽田 → 北京</p><p class="note">運航は日本航空・787-8</p></div>
+      <div class="t-cell">09:30<br>10:45</div><div class="b-cell"><p class="act">機内食 ＝ この日の昼食</p><p class="note">日本時間。北京時間では<strong>09:45に食べ終わって夕食は18:00</strong>。午後は安検で立ちっぱなし。<strong>T3の売店かホテルの売店で行動食を買っておく</strong></p></div>
+      <div class="t-cell">12:00</div><div class="b-cell"><p class="act">PEK T3 着 → 入国審査・指紋</p><p class="note">着いたら trifa の<strong>開通ボタンを押す</strong>。au のデータローミングは OFF のまま。<strong>T3の入国審査と荷物で30-60分</strong>かかる。13:00に出られなくてもDiDiは呼び直すだけ</p></div>
+      <div class="mv" style="display:contents"><div class="t-cell">13:00</div><div class="b-cell"><p class="act"><span class="chip mo">DiDi</span>PEK T3 → ホテル（建国門）<span class="dur">35-50分</span></p><p class="note">約30km・100-130元。<strong>空港の正規乗り場から</strong>（客引きには付いていかない）。渋滞で60分を超えることもある。地下鉄なら 機場線→東直門→2号線→建国門 で約1時間・28元</p></div></div>
+      <div class="t-cell">14:00</div><div class="b-cell"><p class="act">チェックイン</p><p class="note"><strong>朝食会場の場所と、月曜も06:00開始かを聞く</strong>。<strong>自分が使った駅の出口番号を控える</strong>（夜に迷わない）</p></div>
+      <div class="mv" style="display:contents"><div class="t-cell">14:40</div><div class="b-cell"><p class="act"><span class="chip mo">地下鉄</span>建国門 → 天安門東<span class="dur">3駅・7分</span></p><p class="note">1号線を西へ（建国門→東単→王府井→天安門東）。<span class="ex">B出口</span>から広場の東側の安検口へ、徒歩5分。<strong>ホテルは建国門站から徒歩2-3分</strong></p></div></div>
+      <div class="t-cell">15:00<br>16:20</div><div class="b-cell"><p class="act">天安門広場</p><p class="note"><strong>下午の枠・パスポート原本・予約QR</strong>。三脚と自撮り棒は持込禁止。<strong>この日はホテルに全部置いて、カメラ1台を首から下げて手ぶらで行く</strong>——安検口は<strong>無包通道と有包通道</strong>に分かれていて、荷物があると人身検査のあとに鞄をX線に通す工程が増える。核験（予約＋パスポート）は手ぶらでも短くならないが、ばらつくのは鞄の工程。安検が1時間を超えたら広場を削る。<strong>16:20には出る</strong>（大柵欄まで歩いて18分。銭市胡同は日没前の光でないと撮れない）</p></div>
+      <div class="mv" style="display:contents"><div class="t-cell">16:20</div><div class="b-cell"><p class="act"><span class="chip mo">徒歩</span>天安門広場 → 正陽門 → 前門大街 → 大柵欄<span class="dur">1.3km・18分</span></p><p class="note">広場の南端を出て正陽門をくぐり、前門大街を300m南へ。<strong>西側の「大柵欄街」に入る</strong>。<strong>地下鉄は使わない</strong>（前門站に降りるより歩いた方が早い）</p></div></div>
+      <div class="shot" style="display:contents"><div class="t-cell">16:40<br>18:00</div><div class="b-cell"><p class="act">前門大街・大柵欄</p><p class="note">日没16:52。<strong>着いたらまず銭市胡同へ直行</strong>。空の明るさが残るのは日没の前後10分だけ。<strong>ライトアップは後からでも撮れる</strong></p><div class="sk"><figure><svg viewBox="0 0 300 200" role="img" aria-label="幅70センチの路地を一点透視で見た構図。左右の壁が画面を埋め、中央奥に明るい出口と小さな人影">
+        <path d="M0,0 L140,95 L160,95 L300,0 Z" fill="var(--k-sky)"/>
+        <path d="M0,200 L140,125 L160,125 L300,200 Z" fill="var(--k-stone-md)"/>
+        <path d="M0,0 L140,95 L140,125 L0,200 Z" fill="var(--k-wall)"/>
+        <path d="M300,0 L160,95 L160,125 L300,200 Z" fill="var(--k-wall2)"/>
+        <rect x="140" y="95" width="20" height="30" fill="var(--k-stone-lt)"/>
+        <g stroke="#363C42" stroke-width=".8" fill="none" opacity=".65">
+          <path d="M0,42 L140,101"/><path d="M0,92 L140,109"/><path d="M0,142 L140,117"/></g>
+        <g stroke="#4A5157" stroke-width=".8" fill="none" opacity=".65">
+          <path d="M300,42 L160,101"/><path d="M300,92 L160,109"/><path d="M300,142 L160,117"/></g>
+        <circle cx="149" cy="108" r="2.6" fill="var(--k-dark)"/>
+        <path d="M149,111 V124 M146,115 h6" stroke="var(--k-dark)" stroke-width="2" fill="none"/>
+        <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+      </svg><figcaption>銭市胡同<span class="p">24-70 24mm · f/2.8 · ISO3200 · 1/60 · 16:45までに</span></figcaption></figure></div></div></div>
+      <div class="t-cell">18:00<br>19:30</div><div class="b-cell"><p class="act">夕食 老北京の小吃（鮮魚口）</p><p class="note">焼売・爆肚・炒肝を少しずつ。冰糖葫蘆もここで買える</p></div>
+      <div class="mv" style="display:contents"><div class="t-cell">19:40</div><div class="b-cell"><p class="act"><span class="chip mo">地下鉄</span>前門 → 建国門<span class="dur">3駅・10分</span></p><p class="note">前門站（2号線・正陽門の真下）から 崇文門→北京站→建国門。駅は大柵欄から徒歩8分。<strong>国貿へ行くなら建国門で1号線に乗り換えて1駅</strong></p></div></div>
+      <div class="t-cell">20:00</div><div class="b-cell"><p class="act">国貿CBDの夜景（任意）</p><p class="note">CCTV本部ビル（大裤衩）と国貿三期。<strong>疲れていたら迷わず切る</strong>。翌朝05:45起床</p></div>
+    </div>
+  </section>
+
+  <!-- ─────────── 12/20 ─────────── -->
+  <section id="d20" role="tabpanel" aria-labelledby="t-d20" hidden>
+    <div class="dayhead"><span class="d">12/20</span><span class="t">天壇 → 頤和園・金光穿洞</span><span class="n">日</span></div>
+    <div class="rows">
+      <div class="t-cell">05:45</div><div class="b-cell"><p class="act">起床・防寒</p></div>
+      <div class="t-cell">06:15</div><div class="b-cell"><p class="act">朝食（ホテル・06:00開始）</p><p class="note">30分で切り上げる。<strong>06:45に出る</strong></p></div>
+      <div class="mv" style="display:contents"><div class="t-cell">06:45</div><div class="b-cell"><p class="act"><span class="chip mo">地下鉄</span>建国門 → 崇文門 → 天壇東門<span class="dur">4駅・乗換1回・20分</span></p><p class="note">2号線で 建国門→北京站→崇文門、<strong>崇文門で5号線に乗換</strong>→磁器口→天壇東門。<span class="ex">A2出口</span>が天壇公園 東門。<strong>東門から丹陛橋まで園内を徒歩10分</strong>あるので、07:00発では日の出に間に合わない</p></div></div>
+      <div class="shot" style="display:contents"><div class="t-cell">07:15<br>08:30</div><div class="b-cell"><p class="act">天壇 日の出と朝の人々</p><p class="note">日の出<strong>07:33</strong>。<strong>07:25までに丹陛橋の北端に立つ</strong>。園区は06:30から（淡季）。景点は08:00開門なので、この時間は<strong>七十二長廊の人（太極拳・空竹・剣舞）と丹陛橋から祈年殿</strong>。<strong>70-200を付けて入る</strong></p><div class="sk"><figure><svg viewBox="0 0 300 200" role="img" aria-label="夜明け前の回廊。手前と奥の柱がぼけ、中央に太極拳をする人の姿">
+        <defs><filter id="bl1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.4"/></filter></defs>
+        <rect width="300" height="200" fill="#3A4450"/>
+        <rect x="80" y="34" width="150" height="70" fill="#4E5A68"/>
+        <g filter="url(#bl1)" opacity=".85">
+          <rect x="196" y="34" width="7" height="130" fill="#2E343A"/>
+          <rect x="228" y="36" width="6" height="124" fill="#343B42"/>
+          <circle cx="212" cy="100" r="7" fill="#242A30"/>
+          <path d="M203,152 Q205,114 212,111 Q219,114 221,152 Z" fill="#242A30"/>
+        </g>
+        <rect x="0" y="0" width="300" height="30" fill="#262B30"/>
+        <rect x="0" y="30" width="300" height="5" fill="var(--k-shu-dk)"/>
+        <rect x="22" y="35" width="11" height="135" fill="#2E343A"/>
+        <rect x="76" y="37" width="8" height="131" fill="#343B42"/>
+        <rect x="258" y="35" width="11" height="135" fill="#2E343A"/>
+        <rect x="0" y="170" width="300" height="30" fill="#4A5157"/>
+        <circle cx="150" cy="88" r="9" fill="#14181C"/>
+        <path d="M137,152 Q139,104 150,99 Q161,104 163,152 Z" fill="#14181C"/>
+        <path d="M140,112 L114,103 M160,112 L188,121" stroke="#14181C" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+      </svg><figcaption>長廊の朝の人々<span class="p">70-200 85–135mm · f/2.8 · ISO3200+ · 1/250</span></figcaption></figure><figure><svg viewBox="0 0 300 200" role="img" aria-label="低い朝日が左から差し、右寄りに三重の屋根の祈年殿が立つ構図">
+        <defs><linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#5E86B4"/><stop offset=".62" stop-color="#C98F56"/><stop offset="1" stop-color="#E8A24A"/></linearGradient>
+          <radialGradient id="gsun"><stop offset="0" stop-color="#F0C978" stop-opacity=".9"/><stop offset="1" stop-color="#F0C978" stop-opacity="0"/></radialGradient></defs>
+        <rect width="300" height="200" fill="url(#gsky)"/>
+        <circle cx="42" cy="150" r="26" fill="url(#gsun)"/>
+        <circle cx="42" cy="150" r="10" fill="#F6DCA2"/>
+        <path d="M64,150 L112,152" stroke="var(--k-gold)" stroke-width="1.4" fill="none"/>
+        <path d="M112,152 l-7,-3 v6 z" fill="var(--k-gold)"/>
+        <path d="M152,170 L233,170 L228,158 L157,158 Z" fill="#6A6A62"/>
+        <rect x="172" y="137" width="42" height="21" fill="#4A3A34"/>
+        <path d="M158,138 Q193,118 228,138 Z" fill="#33516F"/>
+        <rect x="180" y="123" width="26" height="14" fill="#4A3A34"/>
+        <path d="M166,124 Q193,106 220,124 Z" fill="#33516F"/>
+        <rect x="186" y="113" width="14" height="10" fill="#4A3A34"/>
+        <path d="M175,114 Q193,98 211,114 Z" fill="#33516F"/>
+        <rect x="191" y="93" width="4" height="8" fill="var(--k-gold)"/>
+        <circle cx="193" cy="91" r="3.6" fill="var(--k-gold-lt)"/>
+        <g stroke="var(--k-gold-lt)" stroke-width="1.7" fill="none" stroke-linecap="round">
+          <path d="M158,138 Q176,127 193,120"/><path d="M166,124 Q180,114 193,108"/><path d="M175,114 Q184,105 193,100"/>
+          <path d="M173,137 V158"/><path d="M181,123 V137"/></g>
+        <path d="M0,170 Q40,160 80,168 Q120,157 170,166 Q220,155 262,164 Q282,160 300,166 L300,200 L0,200 Z" fill="#20262B"/>
+        <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+      </svg><figcaption>日の出の祈年殿<span class="p">70-200 200mm · f/5.6–8 · ISO800 · 1/250 · WB晴天</span></figcaption></figure></div></div></div>
+      <div class="shot" style="display:contents"><div class="t-cell">08:30<br>10:30</div><div class="b-cell"><p class="act">天壇 内部（祈年殿・圜丘壇）</p><p class="note">08:00開門。聯票28元。<strong>ここで24-70に交換</strong>。圜丘壇は天心石に立って見下ろす（白い石なので<strong>+0.7</strong>）</p><div class="sk"><figure><svg viewBox="0 0 300 200" role="img" aria-label="天心石に立って見下ろし、白い石の同心円と放射状の継ぎ目が画面を埋める構図">
+        <rect width="300" height="200" fill="var(--k-stone)"/>
+        <g fill="none" stroke="#9EA29E" stroke-width="1">
+          <circle cx="150" cy="205" r="180" fill="#E4E5E1"/>
+          <circle cx="150" cy="205" r="145" fill="#D8DAD5"/>
+          <circle cx="150" cy="205" r="112" fill="#E8E9E5"/>
+          <circle cx="150" cy="205" r="84" fill="#DDDFDA"/>
+          <circle cx="150" cy="205" r="56" fill="#ECEDE9"/>
+          <circle cx="150" cy="205" r="28" fill="#E0E2DD"/>
+        </g>
+        <g stroke="#A8ACA8" stroke-width=".9" fill="none">
+          <path d="M150,205 L150,25"/><path d="M150,205 L60,49"/><path d="M150,205 L240,49"/>
+          <path d="M150,205 L23,78"/><path d="M150,205 L277,78"/>
+          <path d="M150,205 L-6,115"/><path d="M150,205 L306,115"/></g>
+        <circle cx="150" cy="191" r="13" fill="#F4F5F2" stroke="#A8ACA8" stroke-width="1"/>
+        <rect x="0" y="0" width="300" height="9" fill="var(--k-sky)"/>
+        <rect x="0" y="9" width="300" height="20" fill="#E8E9E5"/>
+        <g fill="#C9CCC7">
+          <rect x="14" y="12" width="5" height="15"/><rect x="48" y="12" width="5" height="15"/>
+          <rect x="82" y="12" width="5" height="15"/><rect x="116" y="12" width="5" height="15"/>
+          <rect x="150" y="12" width="5" height="15"/><rect x="184" y="12" width="5" height="15"/>
+          <rect x="218" y="12" width="5" height="15"/><rect x="252" y="12" width="5" height="15"/>
+          <rect x="283" y="12" width="5" height="15"/></g>
+        <rect x="0" y="27" width="300" height="3" fill="#B6BAB5"/>
+        <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+      </svg><figcaption>圜丘壇の同心円<span class="p">24-70 24mm · f/8 · ISO200 · 1/250 · +0.7</span></figcaption></figure></div></div></div>
+      <div class="mv" style="display:contents"><div class="t-cell">10:30</div><div class="b-cell"><p class="act"><span class="chip mo">DiDi</span>天壇 → 頤和園 北宮門<span class="dur">22km・45-55分</span></p><p class="note">80-110元。<strong>圜丘壇は園の南寄りなので、一番近い門（西門か南門）まで園内を徒歩8-10分</strong>。門を出て大通りに立ってから呼ぶ（園内では拾えない）</p></div></div>
+      <div class="t-cell">11:30</div><div class="b-cell"><p class="act">昼食（北宮門周辺）</p><p class="note"><strong>夕方まで園内にいるので必ず食べる</strong></p></div>
+      <div class="shot" style="display:contents"><div class="t-cell">12:30</div><div class="b-cell"><p class="act">頤和園 入園（聯票50元・予約済み）</p><p class="note">蘇州街 → 仏香閣 → 長廊 → 昆明湖。<strong>北宮門から蘇州街を抜けて万寿山を登り、仏香閣まで徒歩25分（登り）</strong>。<strong>24-70で入る</strong>。長廊の消失点は<strong>28–35mm</strong>（24mmだと奥が小さくなりすぎる）</p><div class="sk"><figure><svg viewBox="0 0 300 200" role="img" aria-label="長い回廊を正面から見た一点透視。柱の列が中央奥の明るい出口に収束する構図">
+        <rect width="300" height="200" fill="#C8C6BE"/>
+        <path d="M0,0 L150,96 L300,0 Z" fill="var(--k-shu-dk)"/>
+        <path d="M0,200 L150,100 L300,200 Z" fill="#B4B2AA"/>
+        <rect x="143" y="88" width="14" height="18" fill="var(--k-stone-lt)"/>
+        <g stroke="#5E2722" stroke-width=".9" fill="none" opacity=".8">
+          <path d="M14,9 L286,9"/><path d="M54,35 L246,35"/><path d="M88,56 L212,56"/><path d="M114,73 L186,73"/></g>
+        <g fill="var(--k-tile)" opacity=".85">
+          <rect x="60" y="31" width="30" height="5"/><rect x="210" y="31" width="30" height="5"/>
+          <rect x="94" y="52" width="22" height="4"/><rect x="184" y="52" width="22" height="4"/></g>
+        <g fill="#8E3A32">
+          <path d="M14,9 h10 v182 h-10 Z"/><path d="M54,35 h8 v129 h-8 Z"/>
+          <path d="M88,56 h6 v85 h-6 Z"/><path d="M114,73 h5 v51 h-5 Z"/><path d="M133,85 h4 v26 h-4 Z"/>
+          <path d="M276,9 h10 v182 h-10 Z"/><path d="M238,35 h8 v129 h-8 Z"/>
+          <path d="M206,56 h6 v85 h-6 Z"/><path d="M181,73 h5 v51 h-5 Z"/><path d="M163,85 h4 v26 h-4 Z"/></g>
+        <g stroke="#9C9A92" stroke-width=".8" fill="none">
+          <path d="M0,200 L150,101"/><path d="M60,200 L150,101"/><path d="M240,200 L150,101"/><path d="M300,200 L150,101"/></g>
+        <circle cx="141" cy="99" r="2.6" fill="#3A3832"/>
+        <path d="M141,102 V112" stroke="#3A3832" stroke-width="2.4" fill="none"/>
+        <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+      </svg><figcaption>長廊728mの消失点<span class="p">24-70 28–35mm · f/8 · ISO800 · 1/125 · −0.3</span></figcaption></figure></div></div></div>
+      <div class="gate" style="display:contents"><div class="t-cell"><span class="chip">関門</span><br>14:30</div><div class="b-cell"><p class="act">仏香閣を出る</p><p class="note">十七孔橋まで2km・30分かかる</p></div></div>
+      <div class="gate" style="display:contents"><div class="t-cell"><span class="chip">関門</span><br>15:00</div><div class="b-cell"><p class="act">十七孔橋に着いて場所を取る</p><p class="note">三脚の列ができる。遅いと前列が埋まる。<strong>閉園は19:00なので16:50まで撮っても追い出されない</strong></p></div></div>
+      <div class="shot" style="display:contents"><div class="t-cell">15:40<br>16:50</div><div class="b-cell"><p class="act">金光穿洞</p><p class="note"><strong>ピークは16:20〜16:50</strong>（日没16:52）。橋をほぼ真横から<strong>70-200の200mm</strong>で圧縮。アーチの内側だけが金色に抜け、石は暗く落とす。<strong>ハイライト重点測光・WB晴天固定・連写</strong>。<strong>レンズ交換は橋に着く前に</strong></p><div class="sk"><figure><svg viewBox="0 0 300 200" role="img" aria-label="橋をほぼ真横から望遠で圧縮し、並んだアーチの内側だけが金色に光り、橋の石は暗く沈む構図">
+        <defs><linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2A2118"/><stop offset="1" stop-color="#7A4E22"/></linearGradient>
+          <radialGradient id="gglow"><stop offset="0" stop-color="#F0C978" stop-opacity=".75"/><stop offset="1" stop-color="#F0C978" stop-opacity="0"/></radialGradient>
+          <linearGradient id="garch" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#FBE2A6"/><stop offset="1" stop-color="#D8902A"/></linearGradient></defs>
+        <rect width="300" height="200" fill="#14181C"/>
+        <rect width="300" height="88" fill="url(#gnd)"/>
+        <circle cx="4" cy="100" r="86" fill="url(#gglow)"/>
+        <rect x="0" y="122" width="300" height="78" fill="#15191D"/>
+        <rect x="0" y="88" width="300" height="34" fill="#23282D"/>
+        <rect x="0" y="78" width="300" height="10" fill="#2E343A"/>
+        <g fill="#1C2024">
+          <rect x="10" y="68" width="4" height="11"/><rect x="42" y="68" width="4" height="11"/>
+          <rect x="74" y="69" width="4" height="10"/><rect x="106" y="70" width="4" height="9"/>
+          <rect x="138" y="71" width="4" height="8"/><rect x="168" y="72" width="3" height="7"/>
+          <rect x="196" y="72" width="3" height="7"/><rect x="222" y="73" width="3" height="6"/>
+          <rect x="246" y="73" width="3" height="6"/><rect x="268" y="74" width="3" height="5"/></g>
+        <g fill="url(#garch)">
+          <path d="M12,122 V109.4 A18,18 0 0 1 48,109.4 V122 Z"/>
+          <path d="M68.5,122 V111.1 A15.5,15.5 0 0 1 99.5,111.1 V122 Z"/>
+          <path d="M117,122 V112.9 A13,13 0 0 1 143,112.9 V122 Z"/>
+          <path d="M158.5,122 V114.6 A10.5,10.5 0 0 1 179.5,114.6 V122 Z"/>
+          <path d="M193,122 V116.4 A8,8 0 0 1 209,116.4 V122 Z"/>
+          <path d="M221,122 V117.8 A6,6 0 0 1 233,117.8 V122 Z"/>
+          <path d="M243.5,122 V118.8 A4.5,4.5 0 0 1 252.5,118.8 V122 Z"/>
+          <path d="M263,122 V119.6 A3.4,3.4 0 0 1 269.8,119.6 V122 Z"/></g>
+        <g fill="var(--k-gold)" opacity=".4">
+          <rect x="21" y="122" width="18" height="34"/><rect x="76" y="122" width="15" height="28"/>
+          <rect x="123" y="122" width="13" height="24"/><rect x="163" y="122" width="11" height="20"/>
+          <rect x="196" y="122" width="8" height="16"/><rect x="224" y="122" width="6" height="13"/></g>
+        <g stroke="var(--k-gold)" stroke-width="1" fill="none" opacity=".3">
+          <path d="M0,134 h300"/><path d="M0,146 h300"/><path d="M0,160 h300"/><path d="M0,176 h300"/></g>
+        <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+      </svg><figcaption>金光穿洞<span class="p">70-200 200mm · f/8 · ISO400 · 1/1000–2000 · ハイライト重点</span></figcaption></figure></div></div></div>
+      <div class="t-cell">16:45</div><div class="b-cell"><p class="act">DiDi を呼ぶ（撮りながら）</p><p class="note">撮り終わる5分前に呼ぶ。終わった直後は人が一斉に動いて配車がつかまらない。降り口は<strong>新建宮門</strong></p></div>
+      <div class="mv" style="display:contents"><div class="t-cell">17:00</div><div class="b-cell"><p class="act"><span class="chip mo">DiDi</span>頤和園 新建宮門 → 便宜坊（崇文門）<span class="dur">25km・50-80分</span></p><p class="note">撮影後、十七孔橋から新建宮門まで徒歩10分。<strong>夕方のラッシュなので読めない</strong>。18:40を過ぎそうなら店に電話。地下鉄は乗換が多く70分以上かかるので車で</p></div></div>
+      <div class="t-cell">18:30<br>20:30</div><div class="b-cell"><p class="act">夕食 北京ダック・便宜坊（崇文門）</p><p class="note">予約済み。<strong>「半只はあるか」を聞く</strong>。120-162元</p></div>
+      <div class="mv" style="display:contents"><div class="t-cell">20:30</div><div class="b-cell"><p class="act"><span class="chip mo">地下鉄</span>崇文門 → 建国門<span class="dur">2駅・5分</span></p><p class="note">2号線（崇文門→北京站→建国門）。徒歩でも2.5km・30分。<strong>行動食はホテル側のコンビニで買う</strong></p></div></div>
+      <div class="t-cell">20:45</div><div class="b-cell"><p class="act">コンビニで行動食（ナッツ・チョコ）</p><p class="note"><strong>長城では昼食の時間がない</strong>。翌朝05:30起床・06:30発</p></div>
+    </div>
+  </section>
+
+  <!-- ─────────── 12/21 ─────────── -->
+  <section id="d21" role="tabpanel" aria-labelledby="t-d21" hidden>
+    <div class="dayhead"><span class="d">12/21</span><span class="t">慕田峪長城 → 景山 → 什刹海</span><span class="n">月・冬至</span></div>
+    <div class="rows">
+      <div class="t-cell">05:30</div><div class="b-cell"><p class="act">起床・防寒装備</p><p class="note">タイツ・厚手ウール靴下・耳あて・ネックウォーマー・カイロを着けてから出る</p></div>
+      <div class="t-cell">06:00</div><div class="b-cell"><p class="act">朝食（ホテル）</p><p class="note">06:20には席を立つ。<strong>昼まで何も食べられないので詰める</strong></p></div>
+      <div class="mv" style="display:contents"><div class="t-cell">06:25</div><div class="b-cell"><p class="act"><span class="chip mo">地下鉄</span>建国門 → 東単 → 灯市口<span class="dur">2駅・乗換1回・15分</span></p><p class="note">1号線で建国門→東単、<strong>東単で5号線に乗換</strong>→灯市口。<span class="ex">C出口</span>からリージェントホテル駐車場まで徒歩5分。<strong>06:40発では07:00に間に合わない</strong>。遅れそうならDiDi（3km・10分・15-20元）</p></div></div>
+      <div class="gate" style="display:contents"><div class="t-cell"><span class="chip">関門</span><br>07:00</div><div class="b-cell"><p class="act">灯市口駅 C出口 集合</p><p class="note"><strong>王府井駅ではない</strong>。リージェントホテル駐車場。<strong>遅れたら置いていかれる</strong></p></div></div>
+      <div class="mv" style="display:contents"><div class="t-cell">07:30<br>09:00</div><div class="b-cell"><p class="act"><span class="chip mo">バス</span>灯市口 → 慕田峪長城<span class="dur">70km・90分</span></p><p class="note">高速で約70km。<strong>車内で3つ済ませる</strong>｜① <strong>スタッフの連絡先</strong>（WeChatか電話）② <strong>缆车 往復140元</strong>を買う ③ 帰りの発車場所・時刻・座席番号</p></div></div>
+      <div class="t-cell">09:00</div><div class="b-cell"><p class="act">入場・園内シャトル</p><p class="note"><strong>城上にトイレはない。ここで必ず行く</strong></p></div>
+      <div class="mv" style="display:contents"><div class="t-cell">09:30</div><div class="b-cell"><p class="act"><span class="chip mo">缆车</span>山麓 → 14号敵楼<span class="dur">15分</span></p><p class="note">往復140元（バス車内で購入）。<strong>70-200を付けて乗る</strong></p></div></div>
+      <div class="shot" style="display:contents"><div class="t-cell">10:00<br>11:40</div><div class="b-cell"><p class="act">14号 ⇔ 20号 を往復</p><p class="note"><strong>降りたら西（左）。案内表示は「正北楼」</strong>。20号＝開放段の最高点1039m。行きは撮りすぎず35-45分で20号へ → 20号で50分粘る → 帰りにゆっくり撮る。<strong>70-200を付けて登り、敵楼の中で24-70に替える</strong>（風のある尾根の上で交換しない）</p><div class="sk"><figure><svg viewBox="0 0 300 200" role="img" aria-label="望遠で圧縮した尾根が三層に重なり、手前の稜線上を城壁と敵楼が走る構図">
+        <rect width="300" height="200" fill="var(--k-haze)"/>
+        <path d="M0,72 Q50,52 100,66 Q150,44 200,62 Q250,50 300,66 L300,200 L0,200 Z" fill="#BCC8D3"/>
+        <path d="M0,100 Q55,80 110,96 Q165,74 215,92 Q260,84 300,96 L300,200 L0,200 Z" fill="#8E9CA8"/>
+        <path d="M0,132 Q60,110 120,128 Q180,104 235,124 Q270,118 300,128 L300,200 L0,200 Z" fill="#5B6670"/>
+        <path d="M0,132 Q60,110 120,128 Q180,104 235,124 Q270,118 300,128" fill="none" stroke="#CFD4D6" stroke-width="2.2"/>
+        <g fill="#CFD4D6">
+          <rect x="52" y="110" width="10" height="8"/><rect x="114" y="121" width="9" height="8"/>
+          <rect x="176" y="100" width="9" height="8"/><rect x="232" y="117" width="8" height="7"/></g>
+        <path d="M0,100 Q55,80 110,96 Q165,74 215,92 Q260,84 300,96" fill="none" stroke="#B4BFC8" stroke-width="1.4" opacity=".7"/>
+        <g fill="#3F4A52" opacity=".75">
+          <path d="M0,160 Q50,150 100,158 Q150,148 200,156 Q250,150 300,158 L300,200 L0,200 Z"/></g>
+        <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+      </svg><figcaption>尾根の圧縮<span class="p">70-200 135–200mm · f/8 · ISO200 · 1/500–1000 · 雪は+0.7</span></figcaption></figure><figure><svg viewBox="0 0 300 200" role="img" aria-label="暗い敵楼の内部をシルエットの額縁にして、アーチ窓の外の明るい城壁を抜いた構図">
+        <defs><clipPath id="cArch"><path d="M95,175 V118 A55,55 0 0 1 205,118 V175 Z"/></clipPath></defs>
+        <rect width="300" height="200" fill="#12161A"/>
+        <g stroke="#1E2429" stroke-width="1" fill="none">
+          <path d="M0,24 h300"/><path d="M0,52 h300"/><path d="M0,80 h300"/><path d="M0,108 h300"/><path d="M0,136 h300"/>
+          <path d="M40,0 V200"/><path d="M250,0 V200"/></g>
+        <g clip-path="url(#cArch)">
+          <rect x="95" y="60" width="110" height="115" fill="var(--k-sky)"/>
+          <path d="M95,124 Q125,110 155,120 Q185,104 205,112 L205,175 L95,175 Z" fill="#93A2AE"/>
+          <path d="M95,150 L150,128 L205,140 L205,175 L95,175 Z" fill="#6E7A84"/>
+          <path d="M95,150 L150,128 L205,140" fill="none" stroke="#CFD4D6" stroke-width="2"/>
+          <rect x="146" y="120" width="11" height="9" fill="#CFD4D6"/>
+        </g>
+        <path d="M95,175 V118 A55,55 0 0 1 205,118 V175" fill="none" stroke="#2E343A" stroke-width="3"/>
+        <rect x="0" y="175" width="300" height="25" fill="#1E2429"/>
+        <path d="M100,175 L200,175 L214,200 L86,200 Z" fill="#30383E" opacity=".8"/>
+        <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+      </svg><figcaption>敵楼の内部<span class="p">24-70 24mm · f/5.6 · ISO800 · 1/30 · ハイライト重点</span></figcaption></figure><figure><svg viewBox="0 0 300 200" role="img" aria-label="足元の煉瓦を画面下に大きく入れ、城壁が右奥の尾根へ収束して消えていく構図">
+        <rect width="300" height="200" fill="var(--k-haze)"/>
+        <path d="M0,92 Q70,74 140,86 Q200,66 250,78 Q275,72 300,80 L300,200 L0,200 Z" fill="#93A2AE"/>
+        <path d="M40,200 L255,82 L262,86 L150,200 Z" fill="#7E8A94"/>
+        <path d="M40,200 L255,82 L249,76 L22,194 Z" fill="#5B6670"/>
+        <path d="M150,200 L262,86 L271,91 L174,200 Z" fill="#67727C"/>
+        <g stroke="#4A5157" stroke-width=".9" fill="none" opacity=".85">
+          <path d="M66,200 L256,86"/><path d="M96,200 L258,88"/><path d="M124,200 L260,90"/>
+          <path d="M52,176 L182,176"/><path d="M68,152 L196,152"/><path d="M84,131 L208,131"/>
+          <path d="M98,114 L218,114"/><path d="M112,101 L228,101"/></g>
+        <g fill="#CFD4D6">
+          <rect x="238" y="70" width="12" height="10"/><rect x="202" y="92" width="9" height="8"/></g>
+        <path d="M30,166 L186,166" stroke="var(--k-gold)" stroke-width="1.4" stroke-dasharray="5 4" fill="none"/>
+        <text x="34" y="161" font-family="Roboto Mono, monospace" font-size="10" fill="#8A6A1E">ピント ≈2m</text>
+        <text x="252" y="64" font-family="Roboto Mono, monospace" font-size="11" fill="#8A6A1E">∞</text>
+        <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+      </svg><figcaption>足元から尾根へ<span class="p">24-70 24mm · f/11 · ISO200 · 1/250 · ピント2m先</span></figcaption></figure></div></div></div>
+      <div class="gate" style="display:contents"><div class="t-cell"><span class="chip">関門</span><br>11:40</div><div class="b-cell"><p class="act">20号を出る</p></div></div>
+      <div class="gate" style="display:contents"><div class="t-cell"><span class="chip">関門</span><br>12:30</div><div class="b-cell"><p class="act">缆车で下山</p><p class="note">下り15分＋シャトル15分。13:30発車</p></div></div>
+      <div class="mv" style="display:contents"><div class="t-cell">14:30<br>15:15</div><div class="b-cell"><p class="act"><span class="chip mo">DiDi</span>恵新西街 → 南鑼鼓巷<span class="dur">8km・20-30分</span></p><p class="note">30-45元。<strong>降車駅が南口（5/10号線）か北口（5号線）かをガイドに確認</strong>。地下鉄なら 5号線で東四 → 6号線で南鑼鼓巷（1駅）・乗換1回・25分。<strong>13:30発・70kmなので到着は読めない。この日いちばん崩れやすい接続</strong></p></div></div>
+      <div class="t-cell">15:00<br>15:30</div><div class="b-cell"><p class="act">昼食 炸醤麺・方磚廠69号（南鑼鼓巷117号）</p><p class="note">30分しかない。<strong>行列が長ければ諦めて景山へ</strong>。代わりは姚記炒肝（鼓楼東大街311号）。<strong>15:40を過ぎたら昼食を捨てて景山へ直行</strong>。長城で食べた行動食が昼食になる</p></div>
+      <div class="mv" style="display:contents"><div class="t-cell">15:30</div><div class="b-cell"><p class="act"><span class="chip mo">徒歩</span>南鑼鼓巷 → 景山公園 東門<span class="dur">1.5km・20分</span></p><p class="note">南鑼鼓巷を南へ出て地安門東大街 → 西へ → 景山東街を南下。<strong>16:00の関門まで余裕は10分しかない</strong>。昼食が押したら<strong>DiDi（10分・15元）</strong>に替える。北東から来るので東門がいちばん近い。入ったら園内の案内で「万春亭」の方向を確認して登る</p></div></div>
+      <div class="gate" style="display:contents"><div class="t-cell"><span class="chip">関門</span><br>16:00</div><div class="b-cell"><p class="act">景山公園に入る</p><p class="note">日没16:53。階段15-20分。<strong>この時刻は動かせない</strong>。門票2元（<strong>万春亭に登るのに別途10元かかるという情報がある</strong>ので小銭を持つ）。閉園20:00・19:30入園終了なので、下りの時間は心配しなくていい</p></div></div>
+      <div class="shot" style="display:contents"><div class="t-cell">16:20<br>17:30</div><div class="b-cell"><p class="act">万春亭から故宮の夕陽</p><p class="note">16:00入園＋階段15-20分なので、立てるのは16:20。16:20〜16:50は<strong>f/5.6–8・ISO400・1/250・−0.3・WB晴天</strong>で金色の屋根。17:00〜17:25は<strong>f/2.8・ISO3200–6400・1/60–1/125</strong>で灯りの点いた薄明。<strong>石の欄干に肘を当てる</strong>（200mmで1/60は手持ちの限界）</p><div class="sk"><figure><svg viewBox="0 0 300 200" role="img" aria-label="万春亭から故宮を望遠で圧縮し、金色の屋根が何層も重なって帯になる構図">
+        <defs><linearGradient id="gsk2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#9FBAD4"/><stop offset="1" stop-color="#F0C978"/></linearGradient></defs>
+        <rect x="0" y="0" width="300" height="74" fill="url(#gsk2)"/>
+        <rect x="0" y="62" width="300" height="12" fill="#D8C4A6" opacity=".8"/>
+        <g fill="#A8B2BB" opacity=".55">
+          <rect x="18" y="64" width="6" height="8"/><rect x="46" y="62" width="5" height="10"/>
+          <rect x="88" y="65" width="7" height="7"/><rect x="140" y="63" width="5" height="9"/>
+          <rect x="196" y="64" width="6" height="8"/><rect x="246" y="62" width="5" height="10"/></g>
+        <rect x="0" y="72" width="300" height="128" fill="#7A6E60"/>
+        <g>
+          <path d="M70,80 L230,80 L220,70 Q150,64 80,70 Z" fill="#C89333"/>
+          <path d="M70,80 L230,80 L220,70 Q150,64 80,70 Z" fill="none" stroke="var(--k-gold-lt)" stroke-width="1.2"/>
+          <path d="M50,98 L250,98 L238,86 Q150,79 62,86 Z" fill="#C89333"/>
+          <path d="M50,98 L250,98 L238,86 Q150,79 62,86 Z" fill="none" stroke="var(--k-gold-lt)" stroke-width="1.2"/>
+          <path d="M35,120 L265,120 L251,106 Q150,97 49,106 Z" fill="#D8A03A"/>
+          <path d="M35,120 L265,120 L251,106 Q150,97 49,106 Z" fill="none" stroke="#F6DCA2" stroke-width="1.6"/>
+          <path d="M20,146 L280,146 L264,130 Q150,120 36,130 Z" fill="#C89333"/>
+          <path d="M20,146 L280,146 L264,130 Q150,120 36,130 Z" fill="none" stroke="var(--k-gold-lt)" stroke-width="1.2"/>
+          <path d="M0,176 L300,176 L282,158 Q150,147 18,158 Z" fill="#B58429"/>
+          <path d="M0,176 L300,176 L282,158 Q150,147 18,158 Z" fill="none" stroke="var(--k-gold)" stroke-width="1.2"/></g>
+        <g fill="#8E4A40">
+          <rect x="54" y="98" width="192" height="8"/><rect x="38" y="120" width="224" height="10"/>
+          <rect x="22" y="146" width="256" height="12"/></g>
+        <rect x="0" y="176" width="300" height="24" fill="#6A5F52"/>
+        <rect x="0" y="0" width="300" height="200" fill="#F0C978" opacity=".07"/>
+        <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+      </svg><figcaption>景山から故宮（金色）<span class="p">70-200 100–200mm · f/5.6–8 · ISO400 · 1/250 · WB晴天</span></figcaption></figure><figure><svg viewBox="0 0 300 200" role="img" aria-label="日没後、同じ構図で屋根が青く沈み、軒先に暖色の灯りが点った構図">
+        <defs><linearGradient id="gsk3" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#16233A"/><stop offset="1" stop-color="#6E4E36"/></linearGradient></defs>
+        <rect x="0" y="0" width="300" height="74" fill="url(#gsk3)"/>
+        <path d="M190,70 L300,70 L300,62 Q250,58 190,64 Z" fill="#C97E30" opacity=".75"/>
+        <rect x="0" y="62" width="300" height="12" fill="#2A3340" opacity=".85"/>
+        <g fill="var(--k-warm)">
+          <circle cx="24" cy="68" r="1.6"/><circle cx="52" cy="66" r="1.6"/><circle cx="94" cy="69" r="1.4"/>
+          <circle cx="146" cy="67" r="1.6"/><circle cx="202" cy="68" r="1.4"/><circle cx="252" cy="66" r="1.6"/></g>
+        <rect x="0" y="72" width="300" height="128" fill="#272B31"/>
+        <g>
+          <path d="M70,80 L230,80 L220,70 Q150,64 80,70 Z" fill="#363C44"/>
+          <path d="M50,98 L250,98 L238,86 Q150,79 62,86 Z" fill="#3A4149"/>
+          <path d="M35,120 L265,120 L251,106 Q150,97 49,106 Z" fill="#40474F"/>
+          <path d="M20,146 L280,146 L264,130 Q150,120 36,130 Z" fill="#3A4149"/>
+          <path d="M0,176 L300,176 L282,158 Q150,147 18,158 Z" fill="#30363D"/></g>
+        <g fill="none" stroke="#6E8CB0" stroke-width="1.1" opacity=".8">
+          <path d="M70,80 L220,70"/><path d="M50,98 L238,86"/><path d="M35,120 L251,106"/>
+          <path d="M20,146 L264,130"/><path d="M0,176 L282,158"/></g>
+        <g fill="var(--k-warm)">
+          <circle cx="60" cy="99" r="1.8"/><circle cx="110" cy="99" r="1.8"/><circle cx="190" cy="99" r="1.8"/><circle cx="240" cy="99" r="1.8"/>
+          <circle cx="44" cy="121" r="2"/><circle cx="104" cy="121" r="2"/><circle cx="196" cy="121" r="2"/><circle cx="256" cy="121" r="2"/>
+          <circle cx="30" cy="147" r="2.2"/><circle cx="96" cy="147" r="2.2"/><circle cx="204" cy="147" r="2.2"/><circle cx="270" cy="147" r="2.2"/>
+          <circle cx="40" cy="177" r="2.4"/><circle cx="150" cy="177" r="2.4"/><circle cx="262" cy="177" r="2.4"/></g>
+        <rect x="0" y="176" width="300" height="24" fill="#22262B"/>
+        <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+      </svg><figcaption>景山から故宮（薄明）<span class="p">70-200 100–200mm · f/2.8 · ISO3200–6400 · 1/60–125</span></figcaption></figure></div></div></div>
+      <div class="mv" style="display:contents"><div class="t-cell">17:30</div><div class="b-cell"><p class="act"><span class="chip mo">徒歩</span>景山公園 → 什刹海 前海<span class="dur">1.5km・20分</span></p><p class="note">西門を出て景山西街を北へ → 地安門西大街を西へ → 前海南沿。階段を下りた直後なので足にくる。地下鉄は遠回り（什刹海站は前海の<strong>北</strong>側）。<strong>この移動中にレンズを一本に決める</strong></p></div></div>
+      <div class="shot" style="display:contents"><div class="t-cell">18:00<br>19:30</div><div class="b-cell"><p class="act">什刹海の夜歩き・冰糖葫蘆</p><p class="note">李記（什刹海南沿）／地安門東大街147号。氷場はまだ開いていない見込み。<strong>景山を下りる時点でレンズを一本に決める</strong>（夜に屋外で交換しない。推奨は70-200）</p><div class="sk"><figure><svg viewBox="0 0 300 200" role="img" aria-label="夜の屋台。f2.8で背景の灯りが丸い玉になり、手前の人物だけが浮かぶ構図">
+        <defs><filter id="bl2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+        <rect width="300" height="200" fill="#12161A"/>
+        <g filter="url(#bl2)">
+          <circle cx="212" cy="58" r="15" fill="#E8A24A" opacity=".75"/>
+          <circle cx="252" cy="80" r="12" fill="#C9553C" opacity=".7"/>
+          <circle cx="186" cy="96" r="10" fill="#D8A03A" opacity=".6"/>
+          <circle cx="276" cy="48" r="9" fill="#E8C56A" opacity=".55"/>
+          <circle cx="238" cy="124" r="13" fill="#B0433A" opacity=".5"/>
+          <circle cx="56" cy="62" r="11" fill="#D8A03A" opacity=".45"/>
+          <circle cx="24" cy="92" r="9" fill="#E8A24A" opacity=".4"/></g>
+        <path d="M34,98 L266,98 L256,88 L44,88 Z" fill="#6E2C26"/>
+        <rect x="34" y="98" width="232" height="4" fill="#8E3A32"/>
+        <rect x="30" y="152" width="240" height="13" fill="#3A3026"/>
+        <rect x="30" y="165" width="240" height="35" fill="#23201B"/>
+        <g stroke="#E8EDEF" stroke-width="1.2" fill="none" opacity=".3">
+          <path d="M176,152 Q182,138 176,126 Q170,116 176,106"/><path d="M196,152 Q202,140 196,130"/></g>
+        <circle cx="108" cy="112" r="10" fill="#15181B"/>
+        <path d="M93,152 Q95,126 108,122 Q121,126 123,152 Z" fill="#15181B"/>
+        <g stroke="var(--k-warm)" stroke-width="1.6" fill="none" stroke-linecap="round">
+          <path d="M116,105 Q120,112 117,119"/><path d="M120,127 Q124,140 123,151"/></g>
+        <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+      </svg><figcaption>什刹海の屋台の人<span class="p">70-200 135mm · f/2.8 · ISO6400 · 1/125</span></figcaption></figure></div></div></div>
+      <div class="t-cell">19:30<br>21:00</div><div class="b-cell"><p class="act">夕食 涮羊肉・鴉児李記（銀錠橋店）</p><p class="note">「一个人」で小さい鍋に。<strong>手切鮮羊肉</strong>を頼む。烤肉季（前海東沿14号）でも可</p></div>
+      <div class="mv" style="display:contents"><div class="t-cell">21:00</div><div class="b-cell"><p class="act"><span class="chip mo">DiDi</span>銀錠橋 → ホテル（建国門）<span class="dur">9km・25-35分</span></p><p class="note">30-40元。<strong>路地には車が入れないので、地安門西大街まで歩いて呼ぶ</strong>。地下鉄なら 什刹海（8号線・徒歩10分）→王府井→1号線→建国門 で約35分。<strong>翌朝06:30起床</strong></p></div></div>
+    </div>
+  </section>
+
+  <!-- ─────────── 12/22 ─────────── -->
+  <section id="d22" role="tabpanel" aria-labelledby="t-d22" hidden>
+    <div class="dayhead"><span class="d">12/22</span><span class="t">故宮 → 王府井 → 帰国</span><span class="n">火</span></div>
+    <div class="rows">
+      <div class="t-cell">06:30</div><div class="b-cell"><p class="act">起床</p></div>
+      <div class="t-cell">07:00</div><div class="b-cell"><p class="act">朝食・荷造り完了</p><p class="note"><strong>ホテルに戻るのは13:30</strong>。出す荷物をここで固める</p></div>
+      <div class="t-cell">07:30</div><div class="b-cell"><p class="act">チェックアウト・荷物をフロントへ</p><p class="note">スーツケースは預けて身軽に出る</p></div>
+      <div class="mv" style="display:contents"><div class="t-cell">07:40</div><div class="b-cell"><p class="act"><span class="chip mo">地下鉄</span>建国門 → 天安門東<span class="dur">3駅・7分</span></p><p class="note">1号線を西へ（建国門→東単→王府井→天安門東）。<span class="ex">B出口</span>が故宮・午門にいちばん近い</p></div></div>
+      <div class="t-cell">08:00</div><div class="b-cell"><p class="act">午門前で開門待ち</p><p class="note"><span class="ex">B出口</span>から端門を抜けて午門まで徒歩5分＋安検10-15分。<strong>開門は08:30</strong>。なお<strong>故宮の予約があれば、その日は天安門広場に別途予約なしで入れる</strong>（公式の案内。現場で通らなければ係員に予約記録を見せる）。<strong>12/19に広場が撮れなかったときの唯一の代替</strong>だが、使うと太和殿の無人の時間を失う</p></div>
+      <div class="shot" style="display:contents"><div class="t-cell">08:30<br>11:30</div><div class="b-cell"><p class="act">故宮博物院（上午の枠）</p><p class="note"><strong>開門一番で太和殿前の広場が空いている</strong>。午門から入り中軸線を北へ。退場は神武門か東華門のみ。展厅内は三脚・自撮り棒・フラッシュ禁止。<strong>24-70で歩き、太和殿で70-200に1回だけ替える</strong></p><div class="sk"><figure><svg viewBox="0 0 300 200" role="img" aria-label="広大な石畳を画面の三分の二に入れ、奥に小さく門、人を点として置いた構図">
+        <rect x="0" y="0" width="300" height="60" fill="var(--k-sky)"/>
+        <rect x="0" y="60" width="300" height="140" fill="#C3C4BE"/>
+        <path d="M60,48 L240,48 L228,36 Q150,29 72,36 Z" fill="#B58429"/>
+        <path d="M60,48 L240,48 L228,36 Q150,29 72,36 Z" fill="none" stroke="var(--k-gold-lt)" stroke-width="1"/>
+        <rect x="66" y="48" width="168" height="14" fill="#8E4A40"/>
+        <g fill="#3A2420">
+          <path d="M112,62 V54 a6,6 0 0 1 12,0 V62 Z"/><path d="M144,62 V54 a6,6 0 0 1 12,0 V62 Z"/>
+          <path d="M176,62 V54 a6,6 0 0 1 12,0 V62 Z"/></g>
+        <rect x="56" y="62" width="188" height="3" fill="#9A9B95"/>
+        <g stroke="#ABACA6" stroke-width=".9" fill="none">
+          <path d="M-70,200 L150,62"/><path d="M-10,200 L150,62"/><path d="M50,200 L150,62"/>
+          <path d="M110,200 L150,62"/><path d="M190,200 L150,62"/><path d="M250,200 L150,62"/>
+          <path d="M310,200 L150,62"/><path d="M370,200 L150,62"/>
+          <path d="M0,78 h300"/><path d="M0,98 h300"/><path d="M0,124 h300"/><path d="M0,156 h300"/><path d="M0,194 h300"/></g>
+        <g fill="#4A4C48">
+          <circle cx="118" cy="90" r="1.8"/><rect x="117" y="92" width="2.4" height="6"/>
+          <circle cx="196" cy="114" r="2.4"/><rect x="194.5" y="117" width="3.2" height="9"/>
+          <circle cx="88" cy="150" r="3.6"/><rect x="85.5" y="154" width="5" height="15"/></g>
+        <g fill="#9A9B95" opacity=".7">
+          <ellipse cx="124" cy="98" rx="6" ry="1.4"/><ellipse cx="206" cy="126" rx="9" ry="2"/><ellipse cx="102" cy="169" rx="15" ry="3"/></g>
+        <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+      </svg><figcaption>太和門広場の空虚<span class="p">24-70 24mm · f/8–11 · ISO200 · 1/250 · +0.3</span></figcaption></figure><figure><svg viewBox="0 0 300 200" role="img" aria-label="見上げた屋根の垂脊が対角線に走り、その上に10体の脊獣が一列に並ぶ構図">
+        <rect width="300" height="200" fill="#C3D4E4"/>
+        <path d="M14,166 L296,58 L300,64 L300,200 L0,200 L0,172 Z" fill="#2E343A"/>
+        <g stroke="#3E454C" stroke-width="1.1" fill="none">
+          <path d="M0,186 L300,78"/><path d="M0,200 L300,92"/><path d="M26,200 L300,106"/>
+          <path d="M70,200 L300,120"/><path d="M118,200 L300,136"/><path d="M172,200 L300,154"/></g>
+        <path d="M8,156 L288,48 L296,58 L14,166 Z" fill="#565E66"/>
+        <path d="M8,156 L288,48" fill="none" stroke="#7C848C" stroke-width="1.2"/>
+        <g fill="#1E242A">
+          <ellipse cx="40" cy="140" rx="4" ry="5.4"/><circle cx="43" cy="133" r="2.6"/>
+          <ellipse cx="65" cy="131" rx="3.9" ry="5.2"/><circle cx="68" cy="124" r="2.5"/>
+          <ellipse cx="90" cy="122" rx="3.8" ry="5"/><circle cx="93" cy="116" r="2.4"/>
+          <ellipse cx="115" cy="113" rx="3.7" ry="4.9"/><circle cx="118" cy="107" r="2.3"/>
+          <ellipse cx="140" cy="104" rx="3.6" ry="4.7"/><circle cx="143" cy="98" r="2.2"/>
+          <ellipse cx="165" cy="95" rx="3.4" ry="4.5"/><circle cx="168" cy="89" r="2.1"/>
+          <ellipse cx="190" cy="86" rx="3.3" ry="4.3"/><circle cx="193" cy="81" r="2"/>
+          <ellipse cx="215" cy="77" rx="3.1" ry="4.1"/><circle cx="218" cy="72" r="1.9"/>
+          <ellipse cx="240" cy="68" rx="3" ry="3.9"/><circle cx="243" cy="63" r="1.8"/>
+          <ellipse cx="265" cy="59" rx="2.8" ry="3.7"/><circle cx="268" cy="54" r="1.7"/></g>
+        <g fill="#1E242A">
+          <ellipse cx="18" cy="150" rx="5" ry="4"/><circle cx="21" cy="143" r="3"/>
+          <path d="M12,154 q6,4 12,0 z"/></g>
+        <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+      </svg><figcaption>太和殿の脊獣10体<span class="p">70-200 200mm+DX · f/5.6–8 · ISO400 · 1/500 · +0.7〜1.0</span></figcaption></figure><figure><svg viewBox="0 0 300 200" role="img" aria-label="朱色の壁と黄色い瓦に挟まれた細い路地。斜光の硬い影が対角線に落ちる構図">
+        <path d="M0,0 L140,96 L196,96 L300,0 Z" fill="var(--k-sky)"/>
+        <path d="M0,200 L140,112 L196,112 L300,200 Z" fill="#B4B2AA"/>
+        <path d="M0,0 L140,96 L140,112 L0,200 Z" fill="var(--k-shu)"/>
+        <path d="M300,0 L196,96 L196,112 L300,200 Z" fill="var(--k-shu-lt)"/>
+        <path d="M0,0 L140,96 L140,101 L0,12 Z" fill="var(--k-tile)"/>
+        <path d="M300,0 L196,96 L196,101 L300,12 Z" fill="#D8B23A"/>
+        <rect x="140" y="96" width="56" height="16" fill="#6E5A3E"/>
+        <path d="M160,112 V102 a8,8 0 0 1 16,0 V112 Z" fill="#2A2420"/>
+        <path d="M44,200 L152,112 L196,112 L124,200 Z" fill="#6E6A62" opacity=".55"/>
+        <path d="M0,118 L0,200 L36,200 L138,114 Z" fill="#7A332C" opacity=".5"/>
+        <g stroke="#8A3A32" stroke-width=".8" fill="none" opacity=".6">
+          <path d="M0,46 L140,100"/><path d="M0,96 L140,106"/><path d="M0,146 L140,110"/></g>
+        <g stroke="#C45A4E" stroke-width=".8" fill="none" opacity=".5">
+          <path d="M300,46 L196,100"/><path d="M300,96 L196,106"/><path d="M300,146 L196,110"/></g>
+        <circle cx="166" cy="104" r="2.4" fill="#2A2420"/>
+        <path d="M166,107 V116" stroke="#2A2420" stroke-width="2.2" fill="none"/>
+        <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+      </svg><figcaption>東六宮の赤い路地<span class="p">24-70 24–35mm · f/8 · ISO200 · 1/250 · −0.3〜0.7</span></figcaption></figure></div></div></div>
+      <div class="gate" style="display:contents"><div class="t-cell"><span class="chip">関門</span><br>11:30</div><div class="b-cell"><p class="act">東華門を出る</p><p class="note"><strong>神武門（北）ではなく東華門（東）。</strong>王府井まで徒歩12分で、最後のカット（東六宮）の真横にある。<strong>午門から神武門まで中軸線で約1km</strong>、東華門へ回ると+400m・5分。<strong>過ぎたら王府井を捨ててホテルへ直行</strong>。土産は空港でも買える</p></div></div>
+      <div class="t-cell">12:00<br>12:50</div><div class="b-cell"><p class="act">王府井で昼食＋土産</p><p class="note"><strong>肉製品は買わない</strong>（最大3年の拘禁刑／300万円の罰金）。北京ダック・肉入りと卵黄入りの月餅・ソーセージ・ジャーキーは不可。茶葉・菓子・雑貨は可</p></div>
+      <div class="mv" style="display:contents"><div class="t-cell">12:50</div><div class="b-cell"><p class="act"><span class="chip mo">地下鉄</span>王府井 → 建国門<span class="dur">2駅・5分</span></p><p class="note">1号線（王府井→東単→建国門）。王府井站は1号線と8号線。<strong>12:50を過ぎたら土産を切り上げる</strong></p></div></div>
+      <div class="t-cell">13:15</div><div class="b-cell"><p class="act">ホテルで荷物回収・ロビーで待機</p><p class="note">出す荷物をまとめ、送迎をロビーで待つ</p></div>
+      <div class="gate" style="display:contents"><div class="t-cell"><span class="chip">要確認</span><br>14:00</div><div class="b-cell"><p class="act">送迎（予約済み）→ PEK T3</p><p class="note">45-50分とあるが火曜の午後は<strong>60-75分</strong>。到着15:15で、<strong>カウンター閉鎖15:40まで余裕25分しかない</strong>。<strong>13:30に前倒しできないか問い合わせる</strong>。来なければ地下鉄で約1時間（建国門→東直門→機場線→T3・28元）</p></div></div>
+      <div class="t-cell">15:00<br>15:15</div><div class="b-cell"><p class="act">PEK T3 ／ <strong>JALのカウンター</strong></p><p class="note">中国東方航空ではない。往復ともT3で確定。<strong>着いたら真っ先にチェックイン</strong>。出国審査と安検に45-60分かかる</p></div>
+      <div class="gate" style="display:contents"><div class="t-cell"><span class="chip">関門</span><br>15:40</div><div class="b-cell"><p class="act">カウンター閉鎖</p><p class="note">最初にチェックインを済ませる</p></div></div>
+      <div class="t-cell">16:40</div><div class="b-cell"><p class="act">JL022（MU4201）北京 → 羽田</p><p class="note">機内食は18:20頃（日本時間）＝この日の夕食</p></div>
+      <div class="t-cell">21:00</div><div class="b-cell"><p class="act">羽田 T3 着（日本時間）</p><p class="note">Visit Japan Web の QR で電子申告ゲートへ</p></div>
+      <div class="mv" style="display:contents"><div class="t-cell">22:20</div><div class="b-cell"><p class="act"><span class="chip mo">リムジン</span>羽田 T3 → 立川<span class="dur">85分</span></p><p class="note">21:20/21:50/22:20/22:50発。<strong>1階 到着ロビーのバス乗り場</strong>。<strong>現金か交通系ICのみ</strong>。入国が早く済めば21:50発に乗れる</p></div></div>
+      <div class="gate" style="display:contents"><div class="t-cell"><span class="chip">要確認</span><br>23:45</div><div class="b-cell"><p class="act">立川 → 自宅</p><p class="note">立川23:45着。<strong>青梅線の最終（立川発 昭島方面）に間に合うかを出発前に調べておく</strong>。間に合わなければタクシー（約7km・深夜割増で3,500-4,500円）。<strong>翌23日は通常出社</strong></p></div></div>
+    </div>
+  </section>
+
+  <!-- ─────────── 鉄則・緊急 ─────────── -->
+  <section id="base" role="tabpanel" aria-labelledby="t-base" hidden>
+    <div class="block warn">
+      <h2>毎日これだけは</h2>
+      <ul class="rules">
+        <li><span class="mk">1</span><span><strong>ホテルのWi-Fiに繋がない。</strong>金盾の内側なのでGoogleマップもGmailも開かなくなる。trifaのデータのまま使う</span></li>
+        <li><span class="mk">2</span><span><strong>Zfは機内モードON。</strong>切るとBluetoothが接続を維持して、使っていなくても電池が空になる</span></li>
+        <li><span class="mk">3</span><span><strong>予備電池とモバイルバッテリーは上着の内ポケット。</strong>外ポケットでは外気温と同じになり入れ替えの意味がない</span></li>
+        <li><span class="mk">4</span><span><strong>パスポート原本を必ず持つ。</strong>天安門・故宮・頤和園はすべて実名制</span></li>
+        <li><span class="mk">5</span><span><strong>ティッシュ。</strong>公衆トイレに紙がないことが多い</span></li>
+        <li><span class="mk">6</span><span><strong>au はデータローミングOFF、trifa はON。</strong>切る側を間違えやすい</span></li>
+        <li><span class="mk">7</span><span><strong>室内に入ってすぐカメラを開けない。</strong>屋外でチャック袋に密閉し、1時間置いてから開ける</span></li>
+        <li><span class="mk">8</span><span><strong>出口の番号は駅の案内で最終確認。</strong>このカードの出口（天壇東門 <strong>A2</strong>・天安門東 <strong>B</strong>・灯市口 <strong>C</strong>）は下調べの値で、工事や改番で変わる。<strong>高德地図（Amap）の「出口」表示</strong>が確実</span></li>
+        <li><span class="mk">9</span><span><strong>毎晩、SDの残量とバッテリー2本を確認。</strong>RAWは1枚約30MB、連写を入れると1日700-900枚＝25GB前後。<strong>4日で100GB近く使うので128GB以上のカードが要る</strong></span></li>
+        <li><span class="mk">10</span><span><strong>カメラを置くなら、落ちる余地をゼロにする。</strong>落とした時点で終わりで、<strong>北京に修理はない</strong>（翌日以降のカットが全部消える）。①<strong>関節のない面で受ける</strong>（丸めた布・バッグ。三脚と雲台は倒れる機構を持っている）②<strong>落差のない床か地面だけ</strong>。欄干・城壁の垛口・箭窗の敷居は、排水のため外下がりに作られているので使わない ③高い面に置くときだけ<strong>ストラップを留める</strong>——そばにいるなら靴で踏む、離れるならバッグを重しにする。<strong>たるみの長さがそのまま落下距離</strong>なので10cmまで詰める</span></li>
+      </ul>
+    </div>
+
+
+    <div class="block">
+      <h2>支払いの段取り</h2>
+      <ul class="rules">
+        <li><span class="mk">·</span><span><strong>DiDi は支付宝のミニプログラムから呼ぶ。</strong>上海で使えた口座が北京でもそのまま使える（全国共通）。出発前に支付宝を開いて、<strong>紐づけたカードの有効期限と実名認証が生きているかだけ見ておく</strong></span></li>
+        <li><span class="mk">·</span><span><strong>地下鉄は Visa / Mastercard のタッチ決済。</strong>2024年9月から全27路線・490駅の改札で対応していて、切符も一卡通も要らない。<strong>機場線だけ対応が確認できていない</strong>ので、そこは支付宝の乗車コードか現金で</span></li>
+        <li><span class="mk">·</span><span><strong>現金は500〜800元。</strong>門票（天壇28元・頤和園50元・景山2元）・缆车140元・小吃・屋台は<strong>カードが通らないことがある</strong></span></li>
+        <li><span class="mk">·</span><span><strong>払えなくなったときの順番</strong>｜タッチ決済 → 支付宝 → 現金。<strong>手段が3本あるので、1つ落ちても行程は止まらない</strong></span></li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h2>開園・閉園（冬季＝淡季）</h2>
+      <dl class="hrs">
+        <dt>天壇公園</dt><dd>大門 <b>06:30–21:00</b>／祈年殿・圜丘壇は <b>08:00–17:00</b>（<b>16:30</b>で入れなくなる）。聯票28元。<span class="cl">月曜は景点が休み</span>（12/20は日曜なので可）</dd>
+        <dt>頤和園</dt><dd>大門 <b>06:30–19:00</b>（<b>18:00</b>で入園終了）／仏香閣・蘇州街は <b>08:30–17:00</b>（<b>16:30</b>で入れなくなる）。聯票50元。<strong>閉園19:00なので16:50まで撮っても追い出されない</strong>。<span class="cl">月曜は園中園が休み</span>（12/20は日曜なので可）</dd>
+        <dt>故宮博物院</dt><dd><b>08:30–16:30</b>（<b>15:30</b>で券が止まる）。<span class="cl">月曜休館</span>（12/22は火曜なので可）</dd>
+        <dt>景山公園</dt><dd><b>06:30–20:00</b>（<b>19:30</b>で入園終了）。17:30に下りるのは余裕がある</dd>
+        <dt>慕田峪長城</dt><dd>ツアーの時刻に従う。缆车は淡季 <b>08:30</b>頃〜<b>16:30</b>頃</dd>
+      </dl>
+    </div>
+
+    <div class="block">
+      <h2>光が出なかったら（スモッグ・曇天）</h2>
+      <ul class="rules">
+        <li><span class="mk">·</span><span><strong>前夜にAQIを見る。</strong>150を超えたら遠景は抜けない。北京の12月は数日続くことがある</span></li>
+        <li><span class="mk">·</span><span><strong>消えるカット</strong>｜金光穿洞・景山からの故宮・尾根の圧縮。<strong>逆光と遠景はどうにもならないので粘らない</strong></span></li>
+        <li><span class="mk">·</span><span><strong>曇りでも成立するカット</strong>｜天壇 七十二長廊の人・什刹海の屋台・東六宮の朱壁・銭市胡同。<strong>人と色で撮る</strong></span></li>
+        <li><span class="mk">·</span><span><strong>70-200の遠景を捨てて24-70の近景に全振り。</strong>WBは曇天に（晴天固定のままだと朱壁が青く沈む）</span></li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h2>緊急連絡先</h2>
+      <div class="tel"><span class="lbl">救急車／警察／消防（そのままダイヤル）</span>
+        <div class="telrow"><span class="num">120 / 110 / 119</span></div></div>
+      <div class="tel"><span class="lbl">楽天カード 保険デスク（コレクトコール）</span>
+        <div class="telrow"><span class="num">81-18-888-9289</span><button class="copy" data-copy="81-18-888-9289">コピー</button></div></div>
+      <div class="tel"><span class="lbl">カード紛失・盗難（コレクトコール・24時間）</span>
+        <div class="telrow"><span class="num">81-92-474-9256</span><button class="copy" data-copy="81-92-474-9256">コピー</button></div></div>
+      <div class="tel"><span class="lbl">在中国日本国大使館（北京・中国国内番号）</span>
+        <div class="telrow"><span class="num">86-10-8531-9800</span><button class="copy" data-copy="+861085319800">コピー</button></div></div>
+      <div class="tel"><span class="lbl">日本へかけるとき</span>
+        <div class="telrow"><span class="num">+81 ＋ 先頭の0を取る</span></div>
+        <p class="note" style="margin:0">090-1234-5678 → +819012345678。auの音声ローミングは申込不要で使える（発信175円/分・着信145-155円/分）。妻への連絡はLINE通話が無料</p></div>
+    </div>
+
+    <div class="block">
+      <h2>見せれば通じる中国語</h2>
+      <div class="cn">
+        <div><span class="han">一个人<span class="gloss">一人です</span></span><button class="copy" data-copy="一个人">コピー</button></div>
+        <div><span class="han">可以拍照吗？<span class="gloss">写真を撮ってもいいですか</span></span><button class="copy" data-copy="可以拍照吗？">コピー</button></div>
+        <div><span class="han">能帮我拍张照吗？<span class="gloss">写真を撮ってもらえますか</span></span><button class="copy" data-copy="能帮我拍张照吗？">コピー</button></div>
+        <div><span class="han">只按这个按钮就可以<span class="gloss">このボタンだけ押してください</span></span><button class="copy" data-copy="只按这个按钮就可以">コピー</button></div>
+        <div><span class="han">半只烤鸭<span class="gloss">北京ダック 半羽</span></span><button class="copy" data-copy="半只烤鸭">コピー</button></div>
+        <div><span class="han">手切鲜羊肉<span class="gloss">手切りの生羊肉</span></span><button class="copy" data-copy="手切鲜羊肉">コピー</button></div>
+        <div><span class="han">炸酱面<span class="gloss">ジャージャー麺</span></span><button class="copy" data-copy="炸酱面">コピー</button></div>
+        <div><span class="han">结账<span class="gloss">会計</span></span><button class="copy" data-copy="结账">コピー</button></div>
+        <div><span class="han">北京新大谷饭店长富宫<span class="gloss">ホテル名／建国门外大街26号</span></span><button class="copy" data-copy="北京新大谷饭店长富宫 建国门外大街26号">コピー</button></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>持って出るもの（毎朝）</h2>
+      <ul class="rules">
+        <li><span class="mk">·</span><span>パスポート原本・予約QRのスクショ</span></li>
+        <li><span class="mk">·</span><span>予備EN-EL15c・モバイルバッテリー（内ポケット）</span></li>
+        <li><span class="mk">·</span><span>チャック袋・ティッシュ・カイロ・現金</span></li>
+        <li><span class="mk">·</span><span>タッチ決済カード2枚（別々の場所に）</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <p class="foot">時刻はすべて北京時間（日本より1時間遅い）。連絡はLINE通話（無料）。緊急連絡先は上の「緊急連絡先」にある。</p>
+</div>
+
+<script>
+(function(){
+  var ids = ["d19","d20","d21","d22","base"];
+
+  function show(id){
+    if (ids.indexOf(id) < 0) id = ids[0];
+    ids.forEach(function(x){
+      document.getElementById(x).hidden = (x !== id);
+      var tab = document.getElementById("t-" + x);
+      tab.setAttribute("aria-selected", x === id ? "true" : "false");
+    });
+    try { if (location.hash.slice(1) !== id) history.replaceState(null, "", "#" + id); } catch (e) {}
+  }
+
+  ids.forEach(function(x){
+    document.getElementById("t-" + x).addEventListener("click", function(){
+      show(x);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  // 旅行中はその日のタブを開く。それ以外は初日。
+  function initial(){
+    var h = location.hash.slice(1);
+    if (ids.indexOf(h) >= 0) return h;
+    var n = new Date();
+    if (n.getFullYear() === 2026 && n.getMonth() === 11) {
+      var d = n.getDate();
+      if (d >= 19 && d <= 22) return "d" + d;
+    }
+    return "d19";
+  }
+  show(initial());
+  window.addEventListener("hashchange", function(){ show(location.hash.slice(1)); });
+
+  // コピー（失敗したら選択に落とす）
+  document.querySelectorAll(".copy").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var text = btn.getAttribute("data-copy");
+      var done = function(){
+        var old = btn.textContent;
+        btn.textContent = "コピーした";
+        setTimeout(function(){ btn.textContent = old; }, 1400);
+      };
+      try {
+        navigator.clipboard.writeText(text).then(done, function(){ select(btn); });
+      } catch (e) { select(btn); }
+    });
+  });
+  function select(btn){
+    var node = btn.parentNode.querySelector(".num, .han");
+    if (!node) return;
+    var r = document.createRange();
+    r.selectNodeContents(node);
+    var s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+    btn.textContent = "選択した";
+  }
+})();
+</script>
+
+</body>
+</html>
