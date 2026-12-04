@@ -21,6 +21,9 @@
   --shu-wash:#FBEDEB;
   --kin-wash:#FAF3E4;
   --ruri-wash:#EAEFF7;
+  --haku:#3C5343;       /* 古柏 — 地図の木立 */
+  --map-land:#E7ECE5; --map-water:#C6DCE7; --map-hill:#C9D7C1;
+  --map-wall:#97A1AB; --map-ink:#2A323B; --map-faint:#AAB4BE;
   --f-disp:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
   --f-num:"Roboto Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   /* 構図スケッチの中の色。写真と同じ扱いなのでテーマで反転させない */
@@ -37,6 +40,9 @@
     --bg:#11151B; --surface:#191E26; --ink:#E7EAEF; --muted:#9AA3B1; --rule:#2C333D;
     --ruri:#8EAEDF; --shu:#F0796A; --kin:#DCA945;
     --shu-wash:#2B1A18; --kin-wash:#272015; --ruri-wash:#17202E;
+    --haku:#82A48A;
+    --map-land:#212830; --map-water:#1D3746; --map-hill:#253227;
+    --map-wall:#4C5661; --map-ink:#DCE1E8; --map-faint:#6B7784;
     color-scheme:dark;
   }
 }
@@ -44,6 +50,9 @@
   --bg:#11151B; --surface:#191E26; --ink:#E7EAEF; --muted:#9AA3B1; --rule:#2C333D;
   --ruri:#8EAEDF; --shu:#F0796A; --kin:#DCA945;
   --shu-wash:#2B1A18; --kin-wash:#272015; --ruri-wash:#17202E;
+  --haku:#82A48A;
+  --map-land:#212830; --map-water:#1D3746; --map-hill:#253227;
+  --map-wall:#4C5661; --map-ink:#DCE1E8; --map-faint:#6B7784;
   color-scheme:dark;
 }
 
@@ -185,6 +194,42 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
 .warn h2{color:var(--shu)}
 .foot{color:var(--muted); font-size:12px; margin-top:22px; text-align:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ── 順路タブ ── 園内の地図と歩く順番。地図は対象から色を取る */
+.rl{font-size:13px; color:var(--muted); margin:0 0 4px}
+.rl a{color:var(--ruri)}
+.mapbox{margin:4px -4px 8px}
+.mapbox svg{display:block; width:100%; height:auto}
+.mlg{display:flex; flex-wrap:wrap; gap:5px 14px; font-size:11.5px; color:var(--muted); margin:0 0 12px}
+.mlg span{display:inline-flex; align-items:center; gap:5px}
+.mlg i{width:11px; height:11px; border-radius:2px; flex:none}
+
+.rt{list-style:none; margin:0; padding:0}
+.rt li{
+  display:grid; grid-template-columns:22px 56px 1fr; gap:10px;
+  padding:10px 0; border-top:1px solid var(--rule); align-items:start; font-size:14px;
+}
+.rt li:first-child{border-top:0}
+.rt .pin{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:21px; height:21px; border-radius:50%; background:var(--kin); color:#fff;
+  font-family:var(--f-num); font-size:11.5px; font-weight:700; margin-top:1px;
+}
+.rt .pin.nn{background:transparent; border:1px dashed var(--rule); color:var(--muted); font-weight:500}
+.rt .tt{
+  font-family:var(--f-num); font-size:12.5px; font-weight:700; color:var(--muted);
+  font-variant-numeric:tabular-nums; padding-top:3px; white-space:nowrap;
+}
+.rt .bb{min-width:0}
+.rt .bb .note{display:block; margin-top:2px!important}
+.rt li.key{background:var(--kin-wash)}
+.rt li.key .tt{color:var(--kin)}
+.rsub{
+  font-family:var(--f-num); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted); font-weight:500; margin:18px 0 9px;
+}
+.drop .mk{color:var(--muted)}
+.drop li strong{color:var(--muted); text-decoration:line-through; text-decoration-thickness:1px}
 </style>
 </head>
 <body>
@@ -200,6 +245,7 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
     <button class="tab" role="tab" id="t-d20" aria-controls="d20" aria-selected="false">12/20 日</button>
     <button class="tab" role="tab" id="t-d21" aria-controls="d21" aria-selected="false">12/21 月</button>
     <button class="tab" role="tab" id="t-d22" aria-controls="d22" aria-selected="false">12/22 火</button>
+    <button class="tab" role="tab" id="t-route" aria-controls="route" aria-selected="false">順路</button>
     <button class="tab" role="tab" id="t-base" aria-controls="base" aria-selected="false">鉄則・緊急</button>
   </div>
 
@@ -244,6 +290,7 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
   <!-- ─────────── 12/20 ─────────── -->
   <section id="d20" role="tabpanel" aria-labelledby="t-d20" hidden>
     <div class="dayhead"><span class="d">12/20</span><span class="t">天壇 → 頤和園・金光穿洞</span><span class="n">日</span></div>
+    <p class="rl">園内をどの順で歩くかは <a href="#route"><strong>順路タブ</strong></a> に地図がある。</p>
     <div class="rows">
       <div class="t-cell">05:45</div><div class="b-cell"><p class="act">起床・防寒</p></div>
       <div class="t-cell">06:15</div><div class="b-cell"><p class="act">朝食（ホテル・06:00開始）</p><p class="note">30分で切り上げる。<strong>06:45に出る</strong></p></div>
@@ -621,6 +668,217 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
   </section>
 
   <!-- ─────────── 鉄則・緊急 ─────────── -->
+  <section id="route" role="tabpanel" aria-labelledby="t-route" hidden>
+    <div class="dayhead"><span class="d">12/20</span><span class="t">園内の順路（天壇・頤和園）</span><span class="n">日</span></div>
+    <p class="rl">どちらも<strong>一度も引き返さない順路</strong>。朝は東から入って西へ抜け、午後は北から入って東へ抜ける。番号は地図のピンと対応している。</p>
+
+    <div class="block">
+      <h2>天壇公園 ── 東門から入って西門へ抜ける</h2>
+      <div class="mapbox">
+      <svg viewBox="0 0 600 660" role="img" aria-label="天壇公園の順路図">
+        <!-- 外壇：南は方形、北は円く（天円地方） -->
+        <path d="M55,620 L55,300 Q55,70 300,70 Q545,70 545,300 L545,620 Z"
+              fill="var(--map-land)" stroke="var(--map-wall)" stroke-width="3"/>
+        <path d="M150,560 L150,320 Q150,150 330,150 Q500,150 500,320 L500,560 Z"
+              fill="none" stroke="var(--map-faint)" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <g fill="var(--haku)" opacity="0.5">
+          <circle cx="120" cy="330" r="9"/><circle cx="148" cy="372" r="7"/>
+          <circle cx="112" cy="408" r="8"/><circle cx="160" cy="300" r="6"/>
+          <circle cx="196" cy="188" r="8"/><circle cx="238" cy="150" r="6"/>
+          <circle cx="128" cy="470" r="7"/><circle cx="172" cy="508" r="6"/>
+          <circle cx="248" cy="560" r="7"/><circle cx="196" cy="582" r="6"/>
+        </g>
+        <rect x="378" y="232" width="24" height="238" rx="3" fill="var(--shu)" opacity="0.28"/>
+        <rect x="378" y="232" width="24" height="238" rx="3" fill="none" stroke="var(--shu)" stroke-width="1.4"/>
+        <rect x="402" y="176" width="108" height="13" rx="3" fill="var(--shu)" opacity="0.4"/>
+        <circle cx="390" cy="196" r="31" fill="var(--ruri)" opacity="0.30"/>
+        <circle cx="390" cy="196" r="31" fill="none" stroke="var(--ruri)" stroke-width="2.4"/>
+        <circle cx="390" cy="196" r="17" fill="none" stroke="var(--ruri)" stroke-width="1.6"/>
+        <circle cx="390" cy="498" r="26" fill="none" stroke="var(--ruri)" stroke-width="2.2"/>
+        <circle cx="390" cy="498" r="11" fill="var(--ruri)" opacity="0.32"/>
+        <circle cx="390" cy="574" r="25" fill="var(--map-land)" stroke="var(--map-wall)" stroke-width="2"/>
+        <circle cx="390" cy="574" r="16" fill="none" stroke="var(--map-wall)" stroke-width="1.4"/>
+        <circle cx="390" cy="574" r="7" fill="var(--kin)" opacity="0.65"/>
+        <rect x="200" y="400" width="92" height="78" fill="none" stroke="var(--map-water)" stroke-width="5"/>
+        <rect x="210" y="410" width="72" height="58" fill="var(--map-land)" stroke="var(--map-wall)" stroke-width="1.8"/>
+        <circle cx="206" cy="238" r="9" fill="none" stroke="var(--map-wall)" stroke-width="1.6"/>
+        <circle cx="222" cy="238" r="9" fill="none" stroke="var(--map-wall)" stroke-width="1.6"/>
+        <g fill="var(--map-ink)" font-family="Zen Kaku Gothic New" font-size="17">
+          <rect x="536" y="186" width="18" height="30" rx="2" fill="var(--map-wall)"/>
+          <text x="528" y="178" text-anchor="end">東門</text>
+          <rect x="46" y="398" width="18" height="30" rx="2" fill="var(--map-wall)"/>
+          <text x="72" y="392">西門</text>
+          <rect x="285" y="62" width="30" height="16" rx="2" fill="var(--map-wall)"/>
+          <text x="300" y="52" text-anchor="middle">北門</text>
+          <rect x="375" y="612" width="30" height="16" rx="2" fill="var(--map-wall)"/>
+          <text x="390" y="650" text-anchor="middle">南門</text>
+        </g>
+        <g fill="var(--map-ink)" font-family="Zen Kaku Gothic New" font-size="18">
+          <text x="390" y="140" text-anchor="middle">祈年殿</text>
+          <text x="456" y="166" text-anchor="middle" font-size="15" fill="var(--muted)">七十二長廊</text>
+          <text x="364" y="356" text-anchor="end" font-size="16" fill="var(--muted)">丹陛橋</text>
+          <text x="420" y="492" font-size="17">皇穹宇・回音壁</text>
+          <text x="422" y="580" font-size="17">圜丘壇</text>
+          <text x="246" y="396" text-anchor="middle" font-size="17">斎宮</text>
+          <text x="214" y="222" text-anchor="middle" font-size="14" fill="var(--muted)">双環万寿亭</text>
+          <text x="112" y="266" font-size="14" fill="var(--haku)">古柏林</text>
+          <text x="436" y="306" font-size="13" fill="var(--muted)">七星石 ↓東南</text>
+        </g>
+        <path d="M534,201 L512,190 L404,183 L390,232"
+              fill="none" stroke="var(--kin)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M390,240 L390,470 L390,548" fill="none" stroke="var(--kin)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M402,560 L418,520 L404,504"
+              fill="none" stroke="var(--kin)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M376,486 L352,400 L368,240 L390,228"
+              fill="none" stroke="var(--kin)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M362,206 L300,330 L292,430"
+              fill="none" stroke="var(--kin)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M200,436 L64,418" fill="none" stroke="var(--kin)" stroke-width="5" stroke-linecap="round"/>
+        <g font-family="Roboto Mono" font-size="17" font-weight="500" text-anchor="middle">
+          <circle cx="534" cy="201" r="15" fill="var(--kin)"/><text x="534" y="207" fill="#fff">1</text>
+          <circle cx="452" cy="186" r="15" fill="var(--kin)"/><text x="452" y="192" fill="#fff">2</text>
+          <circle cx="390" cy="248" r="15" fill="var(--kin)"/><text x="390" y="254" fill="#fff">3</text>
+          <circle cx="390" cy="574" r="15" fill="var(--kin)"/><text x="390" y="580" fill="#fff">4</text>
+          <circle cx="390" cy="498" r="15" fill="var(--kin)"/><text x="390" y="504" fill="#fff">5</text>
+          <circle cx="390" cy="196" r="15" fill="var(--kin)"/><text x="390" y="202" fill="#fff">6</text>
+          <circle cx="246" cy="440" r="15" fill="var(--kin)"/><text x="246" y="446" fill="#fff">7</text>
+          <circle cx="76" cy="420" r="15" fill="var(--kin)"/><text x="76" y="426" fill="#fff">8</text>
+        </g>
+        <g>
+          <path d="M556,600 L520,566" stroke="var(--kin)" stroke-width="2.4" stroke-dasharray="6 5"/>
+          <circle cx="562" cy="606" r="11" fill="var(--kin)" opacity="0.55"/>
+          <text x="548" y="636" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="13" fill="var(--kin)">日の出 南東</text>
+        </g>
+      </svg>
+      </div>
+      <div class="mlg">
+        <span><i style="background:var(--kin)"></i>順路</span>
+        <span><i style="background:var(--ruri);opacity:.5"></i>瑠璃瓦の建物</span>
+        <span><i style="background:var(--shu);opacity:.4"></i>参道・長廊</span>
+        <span><i style="background:var(--haku);opacity:.5"></i>古柏林</span>
+      </div>
+      <ol class="rt">
+        <li><span class="pin">1</span><span class="tt">07:15</span><span class="bb"><strong>東門から入る</strong>（5号線 天壇東門 <strong>A2出口</strong>）<span class="note">入園10元＋聯票28元。園区は06:30から。景点（祈年殿・圜丘壇）は08:00開門なので、まだ入れない</span></span></li>
+        <li class="key"><span class="pin">2</span><span class="tt">07:15<br>07:25</span><span class="bb"><strong>七十二長廊 ── 朝の人々</strong><span class="note">合唱・トランプ・空竹・剣舞。北京の朝が全部ここにある。<strong>歩きながら撮って丹陛橋へ向かう</strong>。70-200を付けて入る。声をかけるなら 我可以拍张照吗？</span></span></li>
+        <li class="key"><span class="pin">3</span><span class="tt">07:25<br>08:00</span><span class="bb"><strong>丹陛橋の北端 ── 日の出 07:33</strong><span class="note">太陽は南東から昇るので、ここから北を向くと祈年殿の正面が低い光で照らされる。<strong>本日1枚目</strong></span></span></li>
+        <li><span class="pin nn">·</span><span class="tt">08:00<br>08:30</span><span class="bb">丹陛橋を南へ400m<span class="note">皇帝が圜丘へ向かった参道。周囲より高く、両側が木立に沈んで見える</span></span></li>
+        <li class="key"><span class="pin">4</span><span class="tt">08:30<br>09:00</span><span class="bb"><strong>圜丘壇</strong><span class="note">冬至の祭天はここ。中央の天心石に立つ。敷石は 9・18・27…と9の倍数。<strong>開門直後なので空いている</strong></span></span></li>
+        <li><span class="pin">5</span><span class="tt">09:00<br>09:25</span><span class="bb">皇穹宇・回音壁<span class="note">壁に沿って声が回る</span></span></li>
+        <li class="key"><span class="pin">6</span><span class="tt">09:30<br>10:10</span><span class="bb"><strong>祈年殿</strong><span class="note">柱を数える。内4＝四季／中12＝十二か月／外12＝十二時辰／計28＝二十八宿。東南に<strong>七星石（8個ある）</strong></span></span></li>
+        <li><span class="pin">7</span><span class="tt">10:10<br>10:25</span><span class="bb">斎宮<span class="note">皇帝が祭天前に斎戒した建物。濠に囲まれ、ほぼ無人。<strong>西門へ向かう途中にある</strong></span></span></li>
+        <li><span class="pin">8</span><span class="tt">10:30</span><span class="bb"><strong>西門から出る → DiDi</strong><span class="note">頤和園 北宮門まで22km・45〜55分。北門から出てもよい</span></span></li>
+      </ol>
+      <h3 class="rsub">見落としやすいもの</h3>
+      <ul class="rules">
+        <li><span class="mk">·</span><span><strong>外壁の形</strong>｜南の角は直角、北の角は丸い。<strong>天円地方</strong>をそのまま壁にしてある（上の地図の輪郭がそうなっている）</span></li>
+        <li><span class="mk">·</span><span><strong>屋根が青い</strong>｜北京の皇城で青い瓦はここだけ。天の色なので、皇帝の黄色を使わない</span></li>
+        <li><span class="mk">·</span><span><strong>古柏</strong>｜西と北の木立は樹齢600年。<strong>建物より木のほうが古い</strong>（祈年殿は1890年の再建）</span></li>
+      </ul>
+      <h3 class="rsub">行かないもの</h3>
+      <ul class="rules drop">
+        <li><span class="mk">·</span><span><strong>科普園・自然博物館</strong>｜公園の北西。時間が足りない</span></li>
+        <li><span class="mk">·</span><span><strong>南門方面</strong>｜圜丘から南は何もない。圜丘で折り返す</span></li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h2>頤和園 ── 北宮門から入って新建宮門へ抜ける</h2>
+      <div class="mapbox">
+      <svg viewBox="0 0 640 620" role="img" aria-label="頤和園の順路図">
+        <path d="M95,560 L95,210 Q95,95 200,78 L420,62 Q560,58 580,150 L592,470 Q588,556 500,562 Z"
+              fill="var(--map-land)" stroke="var(--map-wall)" stroke-width="3"/>
+        <path d="M165,112 Q300,86 430,104 Q380,132 300,126 Q220,132 165,112 Z"
+              fill="var(--map-water)" opacity="0.75"/>
+        <text x="300" y="98" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="14" fill="var(--muted)">後湖・蘇州街</text>
+        <ellipse cx="292" cy="178" rx="152" ry="56" fill="var(--map-hill)" stroke="var(--haku)" stroke-width="1.8"/>
+        <text x="180" y="186" font-family="Zen Kaku Gothic New" font-size="17" fill="var(--haku)">万寿山</text>
+        <path d="M118,252 Q120,520 300,548 Q500,540 556,470 L552,262 Q320,236 118,252 Z" fill="var(--map-water)"/>
+        <text x="420" y="330" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="19" fill="var(--ruri)">昆明湖</text>
+        <path d="M152,266 Q180,380 262,480 Q286,520 300,544" fill="none" stroke="var(--map-land)" stroke-width="7"/>
+        <path d="M152,266 Q180,380 262,480 Q286,520 300,544"
+              fill="none" stroke="var(--haku)" stroke-width="1.6" stroke-dasharray="7 5"/>
+        <text x="150" y="400" font-family="Zen Kaku Gothic New" font-size="15" fill="var(--haku)">西堤</text>
+        <rect x="188" y="244" width="198" height="13" rx="3" fill="var(--shu)" opacity="0.45"/>
+        <rect x="188" y="244" width="198" height="13" rx="3" fill="none" stroke="var(--shu)" stroke-width="1.3"/>
+        <text x="286" y="282" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="16" fill="var(--shu)">長廊 728m</text>
+        <rect x="276" y="146" width="32" height="40" rx="2" fill="var(--shu)" opacity="0.35"/>
+        <rect x="276" y="146" width="32" height="40" rx="2" fill="none" stroke="var(--shu)" stroke-width="2.2"/>
+        <text x="292" y="136" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="18" fill="var(--map-ink)">仏香閣</text>
+        <path d="M158,240 l26,0 l0,12 l-26,0 z" fill="none" stroke="var(--map-faint)" stroke-width="1.6"/>
+        <text x="142" y="236" text-anchor="end" font-size="13" font-family="Zen Kaku Gothic New" fill="var(--map-faint)">石舫</text>
+        <ellipse cx="438" cy="416" rx="38" ry="27" fill="var(--map-land)" stroke="var(--map-wall)" stroke-width="2"/>
+        <text x="438" y="421" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="14" fill="var(--map-ink)">南湖島</text>
+        <g stroke="var(--kin)" stroke-width="3"><line x1="476" y1="408" x2="540" y2="394"/></g>
+        <g fill="none" stroke="var(--kin)" stroke-width="1.6" opacity="0.9">
+          <path d="M482,410 a6,6 0 0 1 12,-2"/><path d="M498,407 a6,6 0 0 1 12,-2"/>
+          <path d="M514,403 a6,6 0 0 1 12,-2"/><path d="M530,400 a6,6 0 0 1 11,-2"/>
+        </g>
+        <text x="508" y="444" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="17" fill="var(--kin)" font-weight="700">十七孔橋</text>
+        <circle cx="452" cy="140" r="14" fill="none" stroke="var(--map-faint)" stroke-width="1.6"/>
+        <text x="472" y="134" font-size="13" font-family="Zen Kaku Gothic New" fill="var(--map-faint)">諧趣園</text>
+        <g fill="var(--map-ink)" font-family="Zen Kaku Gothic New" font-size="17">
+          <rect x="276" y="62" width="32" height="16" rx="2" fill="var(--map-wall)"/>
+          <text x="292" y="52" text-anchor="middle">北宮門</text>
+          <rect x="574" y="214" width="16" height="30" rx="2" fill="var(--map-wall)"/>
+          <text x="566" y="208" text-anchor="end">東宮門</text>
+          <rect x="580" y="374" width="16" height="30" rx="2" fill="var(--map-wall)"/>
+          <text x="572" y="368" text-anchor="end" fill="var(--kin)" font-weight="700">新建宮門</text>
+          <rect x="88" y="452" width="16" height="30" rx="2" fill="var(--map-wall)"/>
+          <text x="112" y="446">西門</text>
+        </g>
+        <path d="M292,80 L292,112 L292,150" fill="none" stroke="var(--kin)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M292,190 L292,250" fill="none" stroke="var(--kin)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M292,252 L386,252" fill="none" stroke="var(--kin)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M388,254 Q500,268 536,330 L540,386"
+              fill="none" stroke="var(--kin)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M546,392 L582,382"
+              fill="none" stroke="var(--kin)" stroke-width="5" stroke-linecap="round" stroke-dasharray="7 6"/>
+        <g font-family="Roboto Mono" font-size="17" font-weight="500" text-anchor="middle">
+          <circle cx="292" cy="80" r="15" fill="var(--kin)"/><text x="292" y="86" fill="#fff">1</text>
+          <circle cx="292" cy="116" r="15" fill="var(--kin)"/><text x="292" y="122" fill="#fff">2</text>
+          <circle cx="292" cy="166" r="15" fill="var(--kin)"/><text x="292" y="172" fill="#fff">3</text>
+          <circle cx="292" cy="250" r="15" fill="var(--kin)"/><text x="292" y="256" fill="#fff">4</text>
+          <circle cx="386" cy="252" r="15" fill="var(--kin)"/><text x="386" y="258" fill="#fff">5</text>
+          <circle cx="540" cy="392" r="15" fill="var(--kin)"/><text x="540" y="398" fill="#fff">6</text>
+        </g>
+        <g>
+          <circle cx="122" cy="556" r="12" fill="var(--kin)" opacity="0.55"/>
+          <path d="M136,550 L300,470" stroke="var(--kin)" stroke-width="2.4" stroke-dasharray="6 5"/>
+          <path d="M310,466 L470,414" stroke="var(--kin)" stroke-width="2.4" stroke-dasharray="6 5"/>
+          <text x="196" y="590" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="13" fill="var(--kin)">夕陽 南西 → 橋の穴を抜ける</text>
+        </g>
+      </svg>
+      </div>
+      <div class="mlg">
+        <span><i style="background:var(--kin)"></i>順路</span>
+        <span><i style="background:var(--map-water)"></i>昆明湖</span>
+        <span><i style="background:var(--map-hill)"></i>万寿山</span>
+        <span><i style="background:var(--shu);opacity:.45"></i>長廊・楼閣</span>
+      </div>
+      <ol class="rt">
+        <li><span class="pin">1</span><span class="tt">12:30</span><span class="bb"><strong>北宮門から入る</strong>（DiDiで到着）<span class="note">聯票50元・予約済み。ここから仏香閣まで登り</span></span></li>
+        <li><span class="pin">2</span><span class="tt">12:30<br>12:45</span><span class="bb">蘇州街<span class="note">橋の上から見下ろすだけでよい。1990年の再建</span></span></li>
+        <li class="key"><span class="pin">3</span><span class="tt">12:45<br>14:30</span><span class="bb"><strong>四大部洲 → 仏香閣</strong><span class="note">北麓のチベット式建築群は中軸線の人が通らないので<strong>ほぼ無人</strong>。仏香閣まで徒歩25分の登り。24-70で入る。<strong>14:30に必ず降りる</strong></span></span></li>
+        <li class="key"><span class="pin">4</span><span class="tt">14:30<br>14:50</span><span class="bb"><strong>長廊を東へ 728m</strong><span class="note">絵が約14,000枚、同じものは一枚もない。消失点は<strong>28–35mm</strong>。橋まで2km・30分なので<strong>立ち止まれるのは10分まで</strong></span></span></li>
+        <li><span class="pin">5</span><span class="tt">14:50<br>15:00</span><span class="bb">東岸を南下（文昌閣・銅牛）<span class="note">湖を右手に見ながら、十七孔橋の東端へ</span></span></li>
+        <li><span class="pin nn">·</span><span class="tt">15:00<br>15:40</span><span class="bb"><strong>場所を取る／レンズ交換</strong><span class="note">三脚の列ができる。遅いと前列が埋まる。<strong>70-200に替えるのは橋に着く前に</strong></span></span></li>
+        <li class="key"><span class="pin">6</span><span class="tt">15:40<br>16:50</span><span class="bb"><strong>十七孔橋 ── 金光穿洞</strong><span class="note">ピークは<strong>16:20〜16:50</strong>（日没16:52）。橋をほぼ真横から200mmで圧縮。<strong>閉園19:00なので16:50まで粘れる</strong></span></span></li>
+        <li><span class="pin nn">·</span><span class="tt">17:00</span><span class="bb"><strong>新建宮門から出る → DiDi</strong><span class="note">橋の東端から徒歩10分。橋にいちばん近い門</span></span></li>
+      </ol>
+      <h3 class="rsub">捨てるもの（これが重要）</h3>
+      <ul class="rules drop">
+        <li><span class="mk">·</span><span><strong>石舫</strong>｜長廊の<strong>西</strong>端。進行方向と逆で往復30分。有名だが、石でできた船</span></li>
+        <li><span class="mk">·</span><span><strong>西堤</strong>｜湖の西側。六つの橋が美しく写真家の本命だが<strong>往復1.5〜2時間</strong>。金光穿洞と両立しない</span></li>
+        <li><span class="mk">·</span><span><strong>諧趣園</strong>｜北東の外れ。順路から外れる</span></li>
+      </ul>
+      <h3 class="rsub">この順路の性質</h3>
+      <ul class="rules">
+        <li><span class="mk">·</span><span><strong>一度も引き返さない。</strong>北から山を越え、湖の北岸を東へ、そのまま南東の橋に降りて、すぐ横の門から出る</span></li>
+        <li><span class="mk">·</span><span><strong>唯一の登りが 1→3 の区間。</strong>ここで時間を使いすぎると15:00に間に合わない</span></li>
+      </ul>
+    </div>
+  </section>
+
   <section id="base" role="tabpanel" aria-labelledby="t-base" hidden>
     <div class="block warn">
       <h2>毎日これだけは</h2>
@@ -716,7 +974,7 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
 
 <script>
 (function(){
-  var ids = ["d19","d20","d21","d22","base"];
+  var ids = ["d19","d20","d21","d22","route","base"];
 
   function show(id){
     if (ids.indexOf(id) < 0) id = ids[0];
