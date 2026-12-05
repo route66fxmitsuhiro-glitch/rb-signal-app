@@ -152,6 +152,13 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
 .sk figure{margin:0; flex:1 1 150px; max-width:230px; min-width:0}
 .sk svg{display:block; width:100%; height:auto; aspect-ratio:3/2; border:1px solid var(--rule)}
 .sk figcaption{font-size:11.5px; font-weight:500; line-height:1.45; margin-top:4px; color:var(--ink)}
+    .ftab{width:100%; border-collapse:collapse; margin:10px 0 2px; font-size:13.5px}
+    .ftab th,.ftab td{border-bottom:1px solid var(--rule); padding:7px 8px 7px 0; text-align:left; vertical-align:top}
+    .ftab th{font-size:11.5px; font-weight:700; color:var(--muted); letter-spacing:.06em; white-space:nowrap}
+    .ftab td.n{font-family:var(--f-num); font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:700}
+    .ftab td.d{font-family:var(--f-num); font-variant-numeric:tabular-nums; font-size:12px; color:var(--muted)}
+    .ftab tr.hi td{color:var(--shu)}
+    @media (max-width:430px){.ftab{font-size:12.5px} .ftab td.d{font-size:11px}}
 .rwx{display:inline-block; font-family:var(--f-num); font-size:9px; font-weight:700; letter-spacing:.05em; border:1px solid currentColor; border-radius:3px; padding:0 4px; white-space:nowrap}
     .rwx.r{color:var(--shu)}
     .rwx.s{color:var(--ink); opacity:.75}
@@ -243,7 +250,7 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
 <body>
 <div class="wrap">
   <div class="head">
-    <p class="kicker">2026.12.19 — 12.22 / BEIJING &middot; v45 &middot; 2026-12-05 更新</p>
+    <p class="kicker">2026.12.19 — 12.22 / BEIJING &middot; v46 &middot; 2026-12-05 更新</p>
     <h1>北京 現場カード</h1>
     <p class="sub"><strong>日本国内は日本時間、中国国内は北京時間</strong>（日本より1時間遅い）。切り替わるのは<strong>12/19の12:00（PEK T3着）</strong>と<strong>12/22の帰りの機内</strong>——12/22は「16:40 北京発」が北京時間、「21:00 羽田着」が日本時間。<strong style="color:var(--shu)">朱の行は関門</strong>で、過ぎたら先を捨てて次へ進む。<strong style="color:var(--kin)">金色の行は撮影</strong>で、構図スケッチと設定が入っている。<strong style="color:var(--ruri)">藍の行は移動</strong>で、手段・所要時間・出口が入っている。</p>
   </div>
@@ -682,7 +689,7 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
   <!-- ─────────── 鉄則・緊急 ─────────── -->
   <section id="route" role="tabpanel" aria-labelledby="t-route" hidden>
     <div class="dayhead"><span class="d">順路</span><span class="t">園内の歩き方（8枚）＋広さと疲労度</span><span class="n">12/20・21・22</span></div>
-    <p class="rl">訪れる順に<strong>天安門広場 → 前門（12/19）→ 天壇 → 頤和園（12/20）→ 長城 → 什刹海 → 景山（12/21）→ 故宮（12/22）</strong>の8枚。いずれも<strong>一度も引き返さない順路</strong>で、番号は地図のピンと対応している。長城だけは平面ではなく断面図。最初に<strong>広さの見当</strong>と<strong>登りの見当（疲労度の点数）</strong>、最後に<strong>店の見つけ方</strong>を置いた。</p>
+    <p class="rl">訪れる順に<strong>天安門広場 → 前門（12/19）→ 天壇 → 頤和園（12/20）→ 長城 → 什刹海 → 景山（12/21）→ 故宮（12/22）</strong>の8枚。いずれも<strong>一度も引き返さない順路</strong>で、番号は地図のピンと対応している。長城だけは平面ではなく断面図。最初に<strong>広さの見当</strong>、そのあと図が8枚、<strong>店の見つけ方</strong>と続いて、<strong>いちばん下が登りの見当と疲労度（参考）</strong>。</p>
       <div class="block">
         <h2>広さの見当 ── 昭和記念公園を1とすると</h2>
         <p class="rl">国営昭和記念公園は<strong>総面積180ha（うち開園169.4ha）＝1.8km&sup2;</strong>（国土交通省の事業概要）。これを1として並べると、<strong>どこで何分歩くことになるかが想像できる</strong>。北京側は<strong>北京市公園名録（2024年度）</strong>と各園の公表値。</p>
@@ -698,39 +705,11 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
         <ul class="rules">
           <li><span class="mk">&middot;</span><span><strong>1倍を超えるのは天壇と頤和園だけ。</strong>この2つを同じ日（12/20）に回すので、<strong>合わせて昭和記念公園3個ぶんを1日で歩く</strong>。これが12/20がいちばん疲れる日になる理由で、<strong>金光穿洞の2時間20分の待機はむしろ休憩になる</strong></span></li>
           <li><span class="mk">&middot;</span><span><strong>故宮は広さより一方通行が効く。</strong>4割しかないのに3時間かけるのは、<strong>引き返せないので取りこぼしが効かない</strong>から。広さで時間を見積もると足りなくなる</span></li>
-          <li><span class="mk">&middot;</span><span><strong>疲れるのは面積ではなく登り。</strong>面積が1.7倍でも、歩く距離と登る高さは別の数字になる——<strong>12/20は約6.5km・登り80m、12/21は約8.5km・登り445m</strong>。<strong>次の節で高低差と疲労度を点数にした</strong></span></li>
+          <li><span class="mk">&middot;</span><span><strong>疲れるのは面積ではなく登り。</strong>面積が1.7倍でも、歩く距離と登る高さは別の数字になる——<strong>12/20は約6.5km・登り80m、12/21は約8.5km・登り445m</strong>。<strong>このタブのいちばん下に、高低差と疲労度の点数を置いた</strong></span></li>
           <li><span class="mk">&middot;</span><span><strong>長城と前門は面積で比べない。</strong>長城は<strong>登り50-60分の高低差</strong>、前門は<strong>通りの長さ</strong>（大柵欄街275m・鮮魚口街225m・銭市胡同55m）で考える。<strong>昭和記念公園に相当するものがない</strong></span></li>
         </ul>
       </div>
 
-    <div class="block">
-        <h2>登りの見当と疲労度 ── 点数にする</h2>
-        <p class="rl">国営昭和記念公園は<strong>国土交通省の公式ページに「園内はほぼ平坦な地形」</strong>と書かれている（旧立川飛行場の跡地）。<strong>つまり基準に高低差がない</strong>ので、北京側の登りはそのまま「増えるぶん」になる。まず<strong>登る高さの合計</strong>、次に<strong>距離と時間と登りをまとめた点数</strong>を出した。</p>
-        <dl class="hrs">
-          <dt>慕田峪 14→20号</dt><dd><b>約400m</b>（ビルの<b>114階</b>ぶん）。<strong>20号は海抜1039m、14号からの上昇は399m</strong>と中国側の攻略記事にある（<strong>14号の海抜そのものは確認できていない</strong>。別の記事は西段の落差を600m以上としており、これは山麓からの値と思われる）。<strong>スカイツリーの天望デッキ（350m）を越えて天望回廊（450m）の手前まで、階段で登るのと同じ高さ</strong></dd>
-          <dt>頤和園（万寿山）</dt><dd><b>約60m</b>（<b>17階</b>ぶん）。<strong>万寿山は高さ58.59m・海抜108.94m</strong>。北宮門から登って仏香閣へ出て、長廊へ下りるので<strong>登り60m＋下り60m</strong></dd>
-          <dt>景山（万春亭）</dt><dd><b>約45m</b>（<b>13階</b>ぶん）。<strong>高さ45.7mの人工の丘</strong>（故宮の濠を掘った土を盛ったもの）。<strong>階段で一気に登るので、距離は短いのに息が上がる</strong></dd>
-          <dt>天壇</dt><dd><b>約20m</b>（<b>6階</b>ぶん・概算）。圜丘壇の三層と祈年殿の石段だけ。<strong>実質は平坦</strong></dd>
-          <dt>故宮</dt><dd><b>約15m</b>（<b>4階</b>ぶん・概算）。三大殿の台基の上り下りだけ。<strong>実質は平坦</strong></dd>
-          <dt>昭和記念公園</dt><dd><b>ほぼ0</b>。こもれびの丘のような築山があるだけ（高さは公式データに記載なし）</dd>
-        </dl>
-        <h3 class="rsub">疲労度の点数（ルート定数）</h3>
-        <p class="rl">登山で使う<strong>ルート定数</strong>の式に、このカードの区間距離と上の高低差を入れた。<strong>1.8×行動時間(h) ＋ 0.3×距離(km) ＋ 10×累積登り(km) ＋ 0.6×累積下り(km)</strong>。<strong>昭和記念公園を5km・2時間歩くと5点</strong>になるので、それを1とした。</p>
-        <dl class="hrs">
-          <dt>12/21 長城・景山・什刹海</dt><dd><b>21点</b>＝<b>約4倍</b>。歩行7.4h／8.5km／登り445m。<strong>21点のうち4.7点が登り下りの項</strong>——<strong>この日が最大なのは距離でも時間でもなく、長城の400m</strong></dd>
-          <dt>12/20 天壇・頤和園</dt><dd><b>16点</b>＝<b>約3倍</b>。歩行7.2h／6.5km／登り80m。<strong>南湖島の待機2時間20分は、歩いていないので式から除いてある</strong>——<strong>真冬に2時間20分立ち続けるのは点数に出ない別種の消耗</strong>なので、体感はこれより重い</dd>
-          <dt>12/19 天安門・前門</dt><dd><b>10点</b>＝<b>約2倍</b>。歩行4.8h／3.7km／登り0m。<strong>ただし03:00起床と飛行機が乗っている</strong>ので、点数より重く感じる日</dd>
-          <dt>12/22 故宮・王府井</dt><dd><b>9点</b>＝<b>約1.8倍</b>。歩行4.6h／2.4km／登り15m。<strong>4日でいちばん軽い</strong>ので、前日の疲れが残っていても回る</dd>
-          <dt>昭和記念公園</dt><dd><b>5点</b>＝基準（5km・2時間・起伏なし）</dd>
-        </dl>
-        <h3 class="rsub">この点数から決まること</h3>
-        <ul class="rules">
-          <li><span class="mk">&middot;</span><span><strong>長城の400mは、他の全部を足しても届かない。</strong>天壇20m＋故宮15m＋景山45m＋頤和園60m＝140mで、<strong>長城はその約3倍</strong>。<strong>「20号は行けたら儲け」という扱いにしてあるのはこの数字のため</strong></span></li>
-          <li><span class="mk">&middot;</span><span><strong>重い日（16点）と最重の日（21点）が連続する。</strong>12/20の夜に<strong>20:15にコンビニを済ませて早く寝る</strong>と書いてあるのはこのため。<strong>12/20の夜が4日間でいちばん大事な睡眠</strong></span></li>
-          <li><span class="mk">&middot;</span><span><strong>景山は「短いのにきつい」側。</strong>園内1km・45分なのに<strong>45mを階段で一気に登る</strong>。<strong>12/21の夕方、長城で400m登った脚でここを登る</strong>——<strong>階段15-20分という見積りは、疲れていなければの値</strong>。だから<strong>16:00の入園を動かせない関門にしてある</strong></span></li>
-          <li><span class="mk">&middot;</span><span><strong>数字の出どころ。</strong><strong>45.7m（景山）・58.59m（万寿山）・399m（14→20号）・「ほぼ平坦」（昭和記念公園）は出典のある値</strong>。<strong>天壇20mと故宮15mは石段を目で数えた概算</strong>。距離はこのカードの区間距離の合計で、<strong>行動時間は座っている移動（バス・地下鉄・DiDi）を除いてある</strong></span></li>
-        </ul>
-      </div>
     <div class="block">
       <h2>天安門広場 ── 東から入って南へ抜ける</h2>
       <p class="rl">広場は<strong>長安街の南側</strong>。駅から出るときに北側へ出ると、長安街を地上で渡れず遠回りになる。入ったら<strong>北を向いて撮り、そのまま南へ抜けて正陽門へ出る</strong>。<strong>広さは約44ha＝昭和記念公園の約4分の1</strong>（880m&times;500m）なので、1時間で抜けられる。</p>
@@ -1539,6 +1518,36 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
         <li><span class="mk">7</span><span><strong>天興居（鮮魚口街95号）</strong>｜炒肝と包子の老字号。<strong>鮮魚口街で番地が確認できる唯一の飲食店</strong>なので、夕食が決まらないときの基準点になる</span></li>
         <li><span class="mk">8</span><span><strong>似た名前の別の店に入らない</strong>｜<strong>大柵欄街18号の「聚宝涮」は、鮮魚口街の「聚宝源」ではない</strong>（点評に「聚宝源じゃないよ」と書かれている）。<strong>便宜坊は崇文門に2軒</strong>（国瑞城4階＝哈徳門店／新世界百貨青春館3階＝新世界店）。<strong>方砖厂69号炸酱面は本家が方砖厂胡同1号、支店が前門大街45号と外交部街</strong></span></li>
         <li><span class="mk">9</span><span><strong>共通の鉄則</strong>｜<strong>日本の漢字と英語では高德に出ない</strong>。検索タブの簡体字をコピーして貼る。<strong>番地より通りの名前を先に合わせる</strong>（番地は変わるが通りは変わらない）。<strong>店名＋通り名</strong>の2語で引くのが最も当たる</span></li>
+      </ul>
+    </div>
+    <div class="block">
+      <h2>登りの見当と疲労度 ── 点数にする（参考）</h2>
+      <p class="rl">国営昭和記念公園は<strong>国土交通省の公式ページに「園内はほぼ平坦な地形」</strong>と書かれている（旧立川飛行場の跡地）。<strong>つまり基準に高低差がない</strong>ので、北京側の登りはそのまま「増えるぶん」になる。まず<strong>登る高さの合計</strong>、次に<strong>距離と時間と登りをまとめた点数</strong>を出した。<strong>どちらも行程を決めるための数字ではなく、きつさを事前に想像するための参考</strong>。</p>
+      <dl class="hrs">
+        <dt>慕田峪 14→20号</dt><dd><b>約400m</b>（ビルの<b>114階</b>ぶん）。<strong>20号は海抜1039m、14号からの上昇は399m</strong>と中国側の攻略記事にある（<strong>14号の海抜そのものは確認できていない</strong>。別の記事は西段の落差を600m以上としており、これは山麓からの値と思われる）。<strong>スカイツリーの天望デッキ（350m）を越えて天望回廊（450m）の手前まで、階段で登るのと同じ高さ</strong></dd>
+        <dt>頤和園（万寿山）</dt><dd><b>約60m</b>（<b>17階</b>ぶん）。<strong>万寿山は高さ58.59m・海抜108.94m</strong>。北宮門から登って仏香閣へ出て、長廊へ下りるので<strong>登り60m＋下り60m</strong></dd>
+        <dt>景山（万春亭）</dt><dd><b>約45m</b>（<b>13階</b>ぶん）。<strong>高さ45.7mの人工の丘</strong>（故宮の濠を掘った土を盛ったもの）。<strong>階段で一気に登るので、距離は短いのに息が上がる</strong></dd>
+        <dt>天壇</dt><dd><b>約20m</b>（<b>6階</b>ぶん・概算）。圜丘壇の三層と祈年殿の石段だけ。<strong>実質は平坦</strong></dd>
+        <dt>故宮</dt><dd><b>約15m</b>（<b>4階</b>ぶん・概算）。三大殿の台基の上り下りだけ。<strong>実質は平坦</strong></dd>
+        <dt>昭和記念公園</dt><dd><b>ほぼ0</b>。こもれびの丘のような築山があるだけ（高さは公式データに記載なし）</dd>
+      </dl>
+      <h3 class="rsub">日別の疲労度</h3>
+      <p class="rl">登山で使う<strong>ルート定数</strong>の式に、このカードの区間距離と上の高低差を入れた。<strong>1.8×行動時間 ＋ 0.3×距離 ＋ 10×累積登り ＋ 0.6×累積下り</strong>——<strong>行動時間は「時間」単位、距離と登り下りは km 単位</strong>で入れる。<strong>登りだけ係数が10なのは、1km登るのが10km歩くのに相当するという意味</strong>。<strong>昭和記念公園を5km・2時間歩くと5点</strong>になるので、それを1とした。</p>
+        <table class="ftab">
+          <tr><th>日</th><th>点数</th><th>倍率</th><th>歩行時間／距離／登り</th></tr>
+          <tr class="hi"><td><strong>12/21</strong> 長城・景山・什刹海</td><td class="n">21点</td><td class="n">約4倍</td><td class="d">7時間24分／8.5km／登り445m</td></tr>
+          <tr><td><strong>12/20</strong> 天壇・頤和園</td><td class="n">16点</td><td class="n">約3倍</td><td class="d">7時間12分／6.5km／登り80m</td></tr>
+          <tr><td><strong>12/19</strong> 天安門・前門</td><td class="n">10点</td><td class="n">約2倍</td><td class="d">4時間48分／3.7km／登り0m</td></tr>
+          <tr><td><strong>12/22</strong> 故宮・王府井</td><td class="n">9点</td><td class="n">約1.8倍</td><td class="d">4時間36分／2.4km／登り15m</td></tr>
+          <tr><td>昭和記念公園</td><td class="n">5点</td><td class="n">1</td><td class="d">2時間／5km／起伏なし</td></tr>
+        </table>
+      <h3 class="rsub">この点数から決まること</h3>
+      <ul class="rules">
+        <li><span class="mk">&middot;</span><span><strong>長城の400mは、他の全部を足しても届かない。</strong>天壇20m＋故宮15m＋景山45m＋頤和園60m＝140mで、<strong>長城はその約3倍</strong>。<strong>「20号は行けたら儲け」という扱いにしてあるのはこの数字のため</strong></span></li>
+        <li><span class="mk">&middot;</span><span><strong>重い日（16点）と最重の日（21点）が連続する。</strong>12/20の夜に<strong>20:15にコンビニを済ませて早く寝る</strong>と書いてあるのはこのため。<strong>12/20の夜が4日間でいちばん大事な睡眠</strong></span></li>
+        <li><span class="mk">&middot;</span><span><strong>景山は「短いのにきつい」側。</strong>園内1km・45分なのに<strong>45mを階段で一気に登る</strong>。<strong>12/21の夕方、長城で400m登った脚でここを登る</strong>——<strong>階段15-20分という見積りは、疲れていなければの値</strong>。だから<strong>16:00の入園を動かせない関門にしてある</strong></span></li>
+        <li><span class="mk">&middot;</span><span><strong>12/20の点数は実感より低く出る。</strong><strong>南湖島の待機2時間20分は、歩いていないのでこの式から除いてある</strong>——<strong>真冬に2時間20分立ち続けるのは点数に出ない別種の消耗</strong>。12/19も<strong>03:00起床と飛行機</strong>が乗っているので、10点より重く感じる</span></li>
+        <li><span class="mk">&middot;</span><span><strong>数字の出どころ。</strong><strong>45.7m（景山）・58.59m（万寿山）・399m（14→20号）・「ほぼ平坦」（昭和記念公園）は出典のある値</strong>。<strong>天壇20mと故宮15mは石段を目で数えた概算</strong>。距離はこのカードの区間距離の合計で、<strong>行動時間は座っている移動（バス・地下鉄・DiDi）を除いてある</strong></span></li>
       </ul>
     </div>
   </section>
