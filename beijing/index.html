@@ -246,6 +246,7 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
     <button class="tab" role="tab" id="t-d21" aria-controls="d21" aria-selected="false">12/21 月</button>
     <button class="tab" role="tab" id="t-d22" aria-controls="d22" aria-selected="false">12/22 火</button>
     <button class="tab" role="tab" id="t-route" aria-controls="route" aria-selected="false">順路</button>
+    <button class="tab" role="tab" id="t-map" aria-controls="map" aria-selected="false">検索</button>
     <button class="tab" role="tab" id="t-base" aria-controls="base" aria-selected="false">鉄則・緊急</button>
   </div>
 
@@ -882,6 +883,99 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
     </div>
   </section>
 
+  <section id="map" role="tabpanel" aria-labelledby="t-map" hidden>
+    <div class="dayhead"><span class="d">検索</span><span class="t">高德地図とDiDiに入れる文字列</span><span class="n">簡体字</span></div>
+    <p class="rl">日本の漢字では出ない（頤和園→颐和园、鴉児李記→鸦儿李记）。<strong>ここからコピーして貼る</strong>。DiDi の発着点指定にもそのまま使える。</p>
+
+    <div class="block warn">
+      <h2>一発で出すコツ</h2>
+      <ul class="rules">
+        <li><span class="mk">1</span><span><strong>店名は「店名＋地名」で絞る。</strong>チェーンは市内に何十軒もあるので、店名だけだと遠い店が先に出る</span></li>
+        <li><span class="mk">2</span><span><strong>公園の門は「公园名＋门」。</strong>「天坛公园东门」で門そのものが出る。「天坛」だけだと広大な園の中心を指す</span></li>
+        <li><span class="mk">3</span><span><strong>地下鉄駅は「駅名＋站」。</strong>「站」を付けないと同名の地名や商業施設に流れる</span></li>
+        <li><span class="mk">4</span><span><strong>空港は「首都机场T3航站楼」。</strong>「北京首都国际机场」だと広すぎて乗車地が定まらない</span></li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h2>12/19 土 ── 到着・天安門広場・前門</h2>
+      <div class="cn">
+        <div><span class="han">首都机场T3航站楼<span class="gloss">PEK 第3ターミナル ── <strong>DiDi 乗車地</strong></span></span><button class="copy" data-copy="首都机场T3航站楼">コピー</button></div>
+        <div><span class="han">建国门站<span class="gloss">ホテル最寄り ── <strong>DiDi 降車地</strong>。ホテル名の簡体字が分かればそちらを優先</span></span><button class="copy" data-copy="建国门站">コピー</button></div>
+        <div><span class="han">天安门东站<span class="gloss">地下鉄1号線。広場へは B出口</span></span><button class="copy" data-copy="天安门东站">コピー</button></div>
+        <div><span class="han">天安门广场<span class="gloss">天安門広場</span></span><button class="copy" data-copy="天安门广场">コピー</button></div>
+        <div><span class="han">前门大街<span class="gloss">前門大街</span></span><button class="copy" data-copy="前门大街">コピー</button></div>
+        <div><span class="han">大栅栏<span class="gloss">大柵欄（商店街）</span></span><button class="copy" data-copy="大栅栏">コピー</button></div>
+        <div><span class="han">钱市胡同<span class="gloss">銭市胡同 ── 幅70cmの路地・24mm</span></span><button class="copy" data-copy="钱市胡同">コピー</button></div>
+        <div><span class="han">门钉肉饼 鲜鱼口<span class="gloss">門釘肉餅（鮮魚口街103号）</span></span><button class="copy" data-copy="门钉肉饼 鲜鱼口">コピー</button></div>
+        <div><span class="han">宣文楼老北京炸酱面<span class="gloss">炸醤麺（前門大街42号 3階）</span></span><button class="copy" data-copy="宣文楼老北京炸酱面">コピー</button></div>
+        <div><span class="han">前门站<span class="gloss">地下鉄2号線。帰りはここから建国門へ</span></span><button class="copy" data-copy="前门站">コピー</button></div>
+        <div><span class="han">国贸三期<span class="gloss">国貿CBDの夜景（任意）</span></span><button class="copy" data-copy="国贸三期">コピー</button></div>
+        <div><span class="han">中央电视台总部大楼<span class="gloss">CCTV本部ビル（大裤衩）</span></span><button class="copy" data-copy="中央电视台总部大楼">コピー</button></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>12/20 日 ── 天壇・頤和園</h2>
+      <div class="cn">
+        <div><span class="han">天坛东门站<span class="gloss">地下鉄5号線。A2出口が天壇 東門</span></span><button class="copy" data-copy="天坛东门站">コピー</button></div>
+        <div><span class="han">天坛公园东门<span class="gloss">天壇公園 東門 ── 06:30開園</span></span><button class="copy" data-copy="天坛公园东门">コピー</button></div>
+        <div><span class="han">七十二长廊<span class="gloss">七十二長廊 ── 朝の人々</span></span><button class="copy" data-copy="七十二长廊">コピー</button></div>
+        <div><span class="han">丹陛桥<span class="gloss">丹陛橋 ── 日の出07:33はここの北端</span></span><button class="copy" data-copy="丹陛桥">コピー</button></div>
+        <div><span class="han">祈年殿<span class="gloss">祈年殿 ── 08:00開門</span></span><button class="copy" data-copy="祈年殿">コピー</button></div>
+        <div><span class="han">圜丘坛<span class="gloss">圜丘壇 ── 天心石</span></span><button class="copy" data-copy="圜丘坛">コピー</button></div>
+        <div><span class="han">天坛公园西门<span class="gloss">天壇 西門 ── <strong>DiDi 乗車地</strong>（園内では拾えない）</span></span><button class="copy" data-copy="天坛公园西门">コピー</button></div>
+        <div><span class="han">颐和园北宫门<span class="gloss">頤和園 北宮門 ── <strong>DiDi 降車地</strong></span></span><button class="copy" data-copy="颐和园北宫门">コピー</button></div>
+        <div><span class="han">苏州街<span class="gloss">蘇州街 ── 橋の上から見下ろすだけ</span></span><button class="copy" data-copy="苏州街">コピー</button></div>
+        <div><span class="han">佛香阁<span class="gloss">仏香閣 ── 14:15に出る</span></span><button class="copy" data-copy="佛香阁">コピー</button></div>
+        <div><span class="han">十七孔桥<span class="gloss">十七孔橋</span></span><button class="copy" data-copy="十七孔桥">コピー</button></div>
+        <div><span class="han">南湖岛<span class="gloss">南湖島 ── 金光穿洞の撮影位置</span></span><button class="copy" data-copy="南湖岛">コピー</button></div>
+        <div><span class="han">颐和园新建宫门<span class="gloss">頤和園 新建宮門 ── <strong>DiDi 乗車地</strong></span></span><button class="copy" data-copy="颐和园新建宫门">コピー</button></div>
+        <div><span class="han">便宜坊烤鸭店 崇文门<span class="gloss">便宜坊 ── 北京ダック・<strong>DiDi 降車地</strong></span></span><button class="copy" data-copy="便宜坊烤鸭店 崇文门">コピー</button></div>
+        <div><span class="han">崇文门站<span class="gloss">地下鉄2号線。ホテルへは2駅</span></span><button class="copy" data-copy="崇文门站">コピー</button></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>12/21 月 ── 慕田峪長城・景山・什刹海</h2>
+      <div class="cn">
+        <div><span class="han">灯市口站<span class="gloss">地下鉄5号線。C出口から徒歩5分</span></span><button class="copy" data-copy="灯市口站">コピー</button></div>
+        <div><span class="han">北京丽晶酒店<span class="gloss">リージェントホテル ── 07:00ツアー集合（駐車場）</span></span><button class="copy" data-copy="北京丽晶酒店">コピー</button></div>
+        <div><span class="han">慕田峪长城<span class="gloss">慕田峪長城</span></span><button class="copy" data-copy="慕田峪长城">コピー</button></div>
+        <div><span class="han">慕田峪长城缆车<span class="gloss">索道 ── 往復140元・14号敵楼へ</span></span><button class="copy" data-copy="慕田峪长城缆车">コピー</button></div>
+        <div><span class="han">正北楼<span class="gloss">20号敵楼 ── 開放段の最高点1039m</span></span><button class="copy" data-copy="正北楼">コピー</button></div>
+        <div><span class="han">惠新西街南口站<span class="gloss">バス降車地（5/10号線）── 南口か北口かをガイドに確認</span></span><button class="copy" data-copy="惠新西街南口站">コピー</button></div>
+        <div><span class="han">惠新西街北口站<span class="gloss">バス降車地（5号線）</span></span><button class="copy" data-copy="惠新西街北口站">コピー</button></div>
+        <div><span class="han">南锣鼓巷<span class="gloss">南鑼鼓巷 ── 14:45までに着けたときだけ</span></span><button class="copy" data-copy="南锣鼓巷">コピー</button></div>
+        <div><span class="han">方砖厂69号炸酱面<span class="gloss">炸醤麺（南鑼鼓巷117号）</span></span><button class="copy" data-copy="方砖厂69号炸酱面">コピー</button></div>
+        <div><span class="han">姚记炒肝店<span class="gloss">姚記炒肝（鼓楼東大街311号）── 行列時の代替</span></span><button class="copy" data-copy="姚记炒肝店">コピー</button></div>
+        <div><span class="han">景山公园东门<span class="gloss">景山公園 東門 ── <strong>16:00の関門</strong></span></span><button class="copy" data-copy="景山公园东门">コピー</button></div>
+        <div><span class="han">万春亭<span class="gloss">万春亭 ── 故宮の夕陽</span></span><button class="copy" data-copy="万春亭">コピー</button></div>
+        <div><span class="han">景山公园西门<span class="gloss">景山 西門 ── 什刹海へはここから</span></span><button class="copy" data-copy="景山公园西门">コピー</button></div>
+        <div><span class="han">什刹海<span class="gloss">什刹海 ── 前海の南沿を歩く</span></span><button class="copy" data-copy="什刹海">コピー</button></div>
+        <div><span class="han">银锭桥<span class="gloss">銀錠橋 ── <strong>DiDi 乗車地</strong>は地安门西大街まで出てから</span></span><button class="copy" data-copy="银锭桥">コピー</button></div>
+        <div><span class="han">鸦儿李记<span class="gloss">涮羊肉（銀錠橋店）</span></span><button class="copy" data-copy="鸦儿李记">コピー</button></div>
+        <div><span class="han">烤肉季饭庄<span class="gloss">烤肉季（前海東沿14号）── 代替</span></span><button class="copy" data-copy="烤肉季饭庄">コピー</button></div>
+        <div><span class="han">地安门西大街<span class="gloss">路地に車は入れない。ここまで歩いてDiDiを呼ぶ</span></span><button class="copy" data-copy="地安门西大街">コピー</button></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>12/22 火 ── 故宮・王府井・帰国</h2>
+      <div class="cn">
+        <div><span class="han">天安门东站<span class="gloss">地下鉄1号線。B出口が午門にいちばん近い</span></span><button class="copy" data-copy="天安门东站">コピー</button></div>
+        <div><span class="han">端门<span class="gloss">端門 ── 通路が開くのは概ね08:00</span></span><button class="copy" data-copy="端门">コピー</button></div>
+        <div><span class="han">午门<span class="gloss">午門 ── <strong>故宮の唯一の入口</strong></span></span><button class="copy" data-copy="午门">コピー</button></div>
+        <div><span class="han">故宫博物院<span class="gloss">故宮博物院 ── 08:30開門</span></span><button class="copy" data-copy="故宫博物院">コピー</button></div>
+        <div><span class="han">东华门<span class="gloss">東華門 ── 11:30に出る（神武門ではない）</span></span><button class="copy" data-copy="东华门">コピー</button></div>
+        <div><span class="han">王府井<span class="gloss">王府井 ── 昼食と土産</span></span><button class="copy" data-copy="王府井">コピー</button></div>
+        <div><span class="han">王府井站<span class="gloss">地下鉄1号線・8号線</span></span><button class="copy" data-copy="王府井站">コピー</button></div>
+        <div><span class="han">首都机场T3航站楼 国际出发<span class="gloss">PEK T3 出発階 ── <strong>DiDi 降車地</strong>。到着階に着けられないよう指定する</span></span><button class="copy" data-copy="首都机场T3航站楼 国际出发">コピー</button></div>
+      </div>
+    </div>
+
+  </section>
+
   <section id="base" role="tabpanel" aria-labelledby="t-base" hidden>
     <div class="block warn">
       <h2>毎日これだけは</h2>
@@ -989,7 +1083,7 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
 
 <script>
 (function(){
-  var ids = ["d19","d20","d21","d22","route","base"];
+  var ids = ["d19","d20","d21","d22","route","map","base"];
 
   function show(id){
     if (ids.indexOf(id) < 0) id = ids[0];
