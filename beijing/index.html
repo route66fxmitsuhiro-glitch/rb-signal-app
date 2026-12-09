@@ -170,6 +170,52 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
     .sk .p{display:block; font-family:var(--f-num); font-size:9.5px; font-weight:500;
   color:var(--muted); line-height:1.5; margin-top:1px; font-variant-numeric:tabular-nums}
 .th{fill:none; stroke:var(--k-grid); stroke-width:1.3; stroke-dasharray:5 6; opacity:.45}
+.dimln{fill:none; stroke:var(--map-faint); stroke-width:1.4}
+.dimtx{font-family:var(--f-disp); font-size:12.5px; font-weight:500; fill:var(--muted); font-variant-numeric:tabular-nums}
+.leg{font-family:var(--f-disp); font-size:12.5px; font-weight:700; fill:var(--kin); font-variant-numeric:tabular-nums}
+    /* ── 絵コンテタブ(#board)。クラスは sb- 前置でカード側と分離 */
+    #board .sb-legend{display:grid; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); gap:6px 18px;
+      background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:14px 16px; margin-top:16px}
+    #board .sb-legend div{display:flex; gap:8px; align-items:baseline; font-size:12.5px; color:var(--muted); min-width:0}
+    #board .sb-legend b{color:var(--ink); font-weight:500; flex:none; font-family:var(--f-num); font-size:11.5px}
+    #board .sb-mrule{border:1px solid var(--rule); border-left:3px solid var(--shu); border-radius:10px;
+      padding:14px 16px; margin-top:16px; font-size:13.5px; line-height:1.72; background:var(--surface)}
+    #board .sb-mrule p{margin:0}
+    #board .sb-mrule p+p{margin-top:8px}
+    #board .sb-mrule b{font-weight:700}
+    #board .sb-day{margin-top:30px}
+    #board .sb-day-h{display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline;
+      border-bottom:2px solid var(--ruri); padding-bottom:5px; margin-bottom:14px}
+    #board .sb-day-h .sb-d{font-family:var(--f-num); font-size:14px; font-weight:700; color:var(--ruri);
+      font-variant-numeric:tabular-nums; flex:none}
+    #board .sb-day-h .sb-p{font-size:16px; font-weight:700}
+    #board .sb-day-h .sb-t{font-family:var(--f-num); font-size:12px; color:var(--muted); margin-left:auto;
+      font-variant-numeric:tabular-nums}
+    #board .sb-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(18rem,1fr)); gap:16px}
+    #board .sb-shot{background:var(--surface); border:1px solid var(--rule); border-radius:10px; overflow:hidden;
+      display:flex; flex-direction:column; min-width:0}
+    #board .sb-shot-h{display:flex; gap:9px; align-items:baseline; padding:13px 14px 8px}
+    #board .sb-num{font-family:var(--f-num); font-size:11.5px; color:var(--muted); flex:none; padding-top:2px;
+      font-variant-numeric:tabular-nums}
+    #board .sb-shot-h h3{margin:0; font-size:15px; font-weight:700; line-height:1.35; flex:1; min-width:0; text-wrap:balance}
+    #board .sb-star{flex:none; font-family:var(--f-num); font-size:10px; letter-spacing:.06em; color:var(--kin);
+      border:1px solid currentColor; border-radius:3px; padding:0 4px; white-space:nowrap}
+    #board .sb-frame{margin:0; padding:0 14px}
+    #board .sb-frame svg{display:block; width:100%; height:auto; max-width:100%; aspect-ratio:3/2; border:1px solid var(--rule)}
+    #board .sb-frame .th{stroke-width:.8; stroke-dasharray:4 5; opacity:.4}
+    #board .sb-spec{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--rule);
+      margin:13px 14px 0; border:1px solid var(--rule)}
+    #board .sb-spec div{background:var(--surface); padding:6px 7px; min-width:0}
+    #board .sb-spec dt{font-size:9.5px; letter-spacing:.08em; color:var(--muted); margin:0 0 1px}
+    #board .sb-spec dd{margin:0; font-family:var(--f-num); font-size:12px; font-weight:500;
+      font-variant-numeric:tabular-nums; overflow-wrap:anywhere}
+    #board .sb-note,#board .sb-warn{margin:11px 14px 0; font-size:13px; line-height:1.68}
+    #board .sb-note{color:var(--ink)}
+    #board .sb-warn{color:var(--shu); border-left:2px solid currentColor; padding-left:9px; margin-bottom:14px}
+    #board .sb-note b,#board .sb-warn b{font-weight:700}
+    #board .sb-foot{border-top:1px solid var(--rule); margin-top:26px; padding-top:16px; color:var(--muted); font-size:13px}
+    #board .sb-foot p{margin:0 0 8px}
+    #board .sb-foot b{color:var(--ink)}
 .foot a{color:var(--ruri)}
 
 /* ── 下段のブロック ── */
@@ -250,7 +296,7 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
 <body>
 <div class="wrap">
   <div class="head">
-    <p class="kicker">2026.12.19 — 12.22 / BEIJING &middot; v68 &middot; 2026-12-08 更新</p>
+    <p class="kicker">2026.12.19 — 12.22 / BEIJING &middot; v69 &middot; 2026-12-09 更新</p>
     <h1>北京 現場カード</h1>
     <p class="sub"><strong>日本国内は日本時間、中国国内は北京時間</strong>（日本より1時間遅い）。切り替わるのは<strong>12/19の12:00（PEK T3着）</strong>と<strong>12/22の帰りの機内</strong>——12/22は「16:40 北京発」が北京時間、「21:00 羽田着」が日本時間。<strong style="color:var(--shu)">朱の行は関門</strong>で、過ぎたら先を捨てて次へ進む。<strong style="color:var(--kin)">金色の行は撮影</strong>で、構図スケッチと設定が入っている。<strong style="color:var(--ruri)">藍の行は移動</strong>で、手段・所要時間・出口が入っている。</p>
   </div>
@@ -260,6 +306,7 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
     <button class="tab" role="tab" id="t-d20" aria-controls="d20" aria-selected="false">12/20 日</button>
     <button class="tab" role="tab" id="t-d21" aria-controls="d21" aria-selected="false">12/21 月</button>
     <button class="tab" role="tab" id="t-d22" aria-controls="d22" aria-selected="false">12/22 火</button>
+    <button class="tab" role="tab" id="t-board" aria-controls="board" aria-selected="false">絵コンテ</button>
     <button class="tab" role="tab" id="t-route" aria-controls="route" aria-selected="false">順路</button>
     <button class="tab" role="tab" id="t-map" aria-controls="map" aria-selected="false">検索</button>
     <button class="tab" role="tab" id="t-base" aria-controls="base" aria-selected="false">鉄則・緊急</button>
@@ -687,9 +734,587 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
   </section>
 
   <!-- ─────────── 鉄則・緊急 ─────────── -->
+  <!-- ─────────── 絵コンテ ─────────── -->
+  <section id="board" role="tabpanel" aria-labelledby="t-board" hidden>
+    <div class="dayhead"><span class="d">絵コンテ</span><span class="t">15カットの構図と設定</span><span class="n">12/19-22</span></div>
+    <p class="rl">撮る15カットを<strong>3:2の枠の中で「何をどこに置くか」</strong>で示したもの。<strong>同じ枠と設定は各日のタブにも入っていて、ここはそれを撮る順に15枚並べたもの</strong>。時刻と順路は各日のタブと順路タブで見る。</p>
+    <div class="sb-legend">
+      <div><b>枠</b><span>3:2。Zfの標準比のまま</span></div>
+      <div><b>点線</b><span>三分割線。被写体の置き場所</span></div>
+      <div><b>金色</b><span>光の向き、または金色に光る部分</span></div>
+      <div><b>番号</b><span>撮る順。時刻順に並んでいます</span></div>
+      <div><b>SS</b><span>そのまま設定する値。明るさの調整は済み</span></div>
+      <div><b>24-70</b><span>NIKKOR Z 24-70mm f/2.8 S II</span></div>
+      <div><b>70-200</b><span>NIKKOR Z 70-200mm f/2.8 VR S</span></div>
+    </div>
+
+    <div class="sb-mrule">
+      <p><b>SS欄は、そのままダイヤルで合わせる値です。</b>Mモード・ISO固定で撮るので露出補正ダイヤルは効きません（目盛りの基準がずれるだけ）。明るくする・暗くするぶんは、すでにSS（14番だけISO）に織り込んであります。</p>
+      <p><b>ただし晴天を前提にした予想値です。</b>現場の光が違ったら、ファインダー下の露出インジケーターを見て<b>SSで合わせ直します</b>。合わせる位置は基本 <b>0〜−1/3</b>（ハイライトを飛ばさない側）。例外は注意書きに「目盛り+0.7」のように書いた4カットだけです。望遠でSSを落とせない場面では、代わりにISOを同じ段数だけ上げます。</p>
+    </div>
+
+    <!-- ============ 12/19 ============ -->
+    <section class="sb-day">
+      <div class="sb-day-h"><span class="sb-d">12/19 土</span><span class="sb-p">前門</span><span class="sb-t">16:40–20:00</span></div>
+      <div class="sb-grid">
+
+        <article class="sb-shot">
+          <div class="sb-shot-h"><span class="sb-num">01</span><h3>銭市胡同</h3></div>
+          <figure class="sb-frame"><svg viewBox="0 0 300 200" role="img" aria-label="幅70センチの路地を一点透視で見た構図。左右の壁が画面を埋め、中央奥に明るい出口と小さな人影">
+            <path d="M0,0 L140,95 L160,95 L300,0 Z" fill="var(--k-sky)"/>
+            <path d="M0,200 L140,125 L160,125 L300,200 Z" fill="var(--k-stone-md)"/>
+            <path d="M0,0 L140,95 L140,125 L0,200 Z" fill="var(--k-wall)"/>
+            <path d="M300,0 L160,95 L160,125 L300,200 Z" fill="var(--k-wall2)"/>
+            <rect x="140" y="95" width="20" height="30" fill="var(--k-stone-lt)"/>
+            <g stroke="#363C42" stroke-width=".8" fill="none" opacity=".65">
+              <path d="M0,42 L140,101"/><path d="M0,92 L140,109"/><path d="M0,142 L140,117"/></g>
+            <g stroke="#4A5157" stroke-width=".8" fill="none" opacity=".65">
+              <path d="M300,42 L160,101"/><path d="M300,92 L160,109"/><path d="M300,142 L160,117"/></g>
+            <circle cx="149" cy="108" r="2.6" fill="var(--k-dark)"/>
+            <path d="M149,111 V124 M146,115 h6" stroke="var(--k-dark)" stroke-width="2" fill="none"/>
+            <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+          </svg></figure>
+          <dl class="sb-spec">
+            <div><dt>レンズ</dt><dd>24-70</dd></div><div><dt>焦点距離</dt><dd>24mm</dd></div>
+            <div><dt>絞り</dt><dd>f/2.8</dd></div><div><dt>ISO</dt><dd>3200–6400</dd></div>
+            <div><dt>SS</dt><dd>1/80（1/40まで可）</dd></div><div><dt>測光</dt><dd>マルチパターン</dd></div>
+          </dl>
+          <p class="sb-note"><b>探すもの</b>｜幅70cm。壁から壁まで入るのは24mmだけ。奥の明るい出口に人が入った瞬間を待つ。<b>南側の、屋根に気窓のある5棟が清代の官営の銀錠鋳造所</b>（気窓は炉の排気）。<b>北側の2〜3階建てには「大通银号」「万丰银号」の石匾が残っている</b>。この壁はただの壁ではない。</p>
+          <p class="sb-warn"><b>16:45までに撮る。</b>日没16:52を過ぎると空の明るさが消えて、この構図は成立しない。上の空だけが明るいので、空は飛ばして壁の煉瓦に露出を合わせる。</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ 12/20 天壇 ============ -->
+    <section class="sb-day">
+      <div class="sb-day-h"><span class="sb-d">12/20 日</span><span class="sb-p">天壇</span><span class="sb-t">07:00–10:15</span></div>
+      <div class="sb-grid">
+
+        <article class="sb-shot">
+          <div class="sb-shot-h"><span class="sb-num">02</span><h3>七十二長廊の朝の人々</h3></div>
+          <figure class="sb-frame"><svg viewBox="0 0 300 200" role="img" aria-label="夜明け前の回廊。手前と奥の柱がぼけ、中央に太極拳をする人の姿">
+            <defs><filter id="sbbl1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.4"/></filter></defs>
+            <rect width="300" height="200" fill="#3A4450"/>
+            <rect x="80" y="34" width="150" height="70" fill="#4E5A68"/>
+            <g filter="url(#sbbl1)" opacity=".85">
+              <rect x="196" y="34" width="7" height="130" fill="#2E343A"/>
+              <rect x="228" y="36" width="6" height="124" fill="#343B42"/>
+              <circle cx="212" cy="100" r="7" fill="#242A30"/>
+              <path d="M203,152 Q205,114 212,111 Q219,114 221,152 Z" fill="#242A30"/>
+            </g>
+            <rect x="0" y="0" width="300" height="30" fill="#262B30"/>
+            <rect x="0" y="30" width="300" height="5" fill="var(--k-shu-dk)"/>
+            <rect x="22" y="35" width="11" height="135" fill="#2E343A"/>
+            <rect x="76" y="37" width="8" height="131" fill="#343B42"/>
+            <rect x="258" y="35" width="11" height="135" fill="#2E343A"/>
+            <rect x="0" y="170" width="300" height="30" fill="#4A5157"/>
+            <circle cx="150" cy="88" r="9" fill="#14181C"/>
+            <path d="M137,152 Q139,104 150,99 Q161,104 163,152 Z" fill="#14181C"/>
+            <path d="M140,112 L114,103 M160,112 L188,121" stroke="#14181C" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+          </svg></figure>
+          <dl class="sb-spec">
+            <div><dt>レンズ</dt><dd>70-200</dd></div><div><dt>焦点距離</dt><dd>85–135mm</dd></div>
+            <div><dt>絞り</dt><dd>f/2.8</dd></div><div><dt>ISO</dt><dd>3200–6400</dd></div>
+            <div><dt>SS</dt><dd>1/320</dd></div><div><dt>測光</dt><dd>マルチパターン</dd></div>
+          </dl>
+          <p class="sb-note"><b>探すもの</b>｜柱の列を前後に重ね、f/2.8で手前と奥を溶かす。太極拳・空竹・剣舞・合唱。07:00から08:00は景点が閉まっているので、この1時間はここ。</p>
+          <p class="sb-warn">日の出前で暗い。ISOは上げ切る。空竹を止めるなら1/500。</p>
+        </article>
+
+        <article class="sb-shot">
+          <div class="sb-shot-h"><span class="sb-num">03</span><h3>日の出の祈年殿</h3><span class="sb-star">★</span></div>
+          <figure class="sb-frame"><svg viewBox="0 0 300 200" role="img" aria-label="低い朝日が左から差し、右寄りに三重の屋根の祈年殿が立つ構図">
+            <defs><linearGradient id="sbgsky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#5E86B4"/><stop offset=".62" stop-color="#C98F56"/><stop offset="1" stop-color="#E8A24A"/></linearGradient>
+              <radialGradient id="sbgsun"><stop offset="0" stop-color="#F0C978" stop-opacity=".9"/><stop offset="1" stop-color="#F0C978" stop-opacity="0"/></radialGradient></defs>
+            <rect width="300" height="200" fill="url(#sbgsky)"/>
+            <circle cx="42" cy="150" r="26" fill="url(#sbgsun)"/>
+            <circle cx="42" cy="150" r="10" fill="#F6DCA2"/>
+            <path d="M64,150 L112,152" stroke="var(--k-gold)" stroke-width="1.4" fill="none"/>
+            <path d="M112,152 l-7,-3 v6 z" fill="var(--k-gold)"/>
+            <path d="M152,170 L233,170 L228,158 L157,158 Z" fill="#6A6A62"/>
+            <rect x="172" y="137" width="42" height="21" fill="#4A3A34"/>
+            <path d="M158,138 Q193,118 228,138 Z" fill="#33516F"/>
+            <rect x="180" y="123" width="26" height="14" fill="#4A3A34"/>
+            <path d="M166,124 Q193,106 220,124 Z" fill="#33516F"/>
+            <rect x="186" y="113" width="14" height="10" fill="#4A3A34"/>
+            <path d="M175,114 Q193,98 211,114 Z" fill="#33516F"/>
+            <rect x="191" y="93" width="4" height="8" fill="var(--k-gold)"/>
+            <circle cx="193" cy="91" r="3.6" fill="var(--k-gold-lt)"/>
+            <g stroke="var(--k-gold-lt)" stroke-width="1.7" fill="none" stroke-linecap="round">
+              <path d="M158,138 Q176,127 193,120"/><path d="M166,124 Q180,114 193,108"/><path d="M175,114 Q184,105 193,100"/>
+              <path d="M173,137 V158"/><path d="M181,123 V137"/></g>
+            <path d="M0,170 Q40,160 80,168 Q120,157 170,166 Q220,155 262,164 Q282,160 300,166 L300,200 L0,200 Z" fill="#20262B"/>
+            <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+          </svg></figure>
+          <dl class="sb-spec">
+            <div><dt>レンズ</dt><dd>70-200</dd></div><div><dt>焦点距離</dt><dd>200mm</dd></div>
+            <div><dt>絞り</dt><dd>f/5.6–8</dd></div><div><dt>ISO</dt><dd>800</dd></div>
+            <div><dt>SS</dt><dd>1/320</dd></div><div><dt>測光</dt><dd>マルチパターン</dd></div>
+          </dl>
+          <p class="sb-note"><b>探すもの</b>｜丹陛橋の北端から300m先を圧縮。南東から差す光が三重の屋根の左肩に乗る。建物は右の三分割線上、地平は下の線上。</p>
+          <p class="sb-warn">WBを「晴天」に固定。AUTOは朝の金色を打ち消す。この一枚の成否はWBで決まる。</p>
+        </article>
+
+        <article class="sb-shot">
+          <div class="sb-shot-h"><span class="sb-num">04</span><h3>圜丘壇の同心円</h3><span class="sb-star">★</span></div>
+          <figure class="sb-frame"><svg viewBox="0 0 300 200" role="img" aria-label="天心石に立って見下ろし、白い石の同心円と放射状の継ぎ目が画面を埋める構図">
+            <rect width="300" height="200" fill="var(--k-stone)"/>
+            <g fill="none" stroke="#9EA29E" stroke-width="1">
+              <circle cx="150" cy="205" r="180" fill="#E4E5E1"/>
+              <circle cx="150" cy="205" r="145" fill="#D8DAD5"/>
+              <circle cx="150" cy="205" r="112" fill="#E8E9E5"/>
+              <circle cx="150" cy="205" r="84" fill="#DDDFDA"/>
+              <circle cx="150" cy="205" r="56" fill="#ECEDE9"/>
+              <circle cx="150" cy="205" r="28" fill="#E0E2DD"/>
+            </g>
+            <g stroke="#A8ACA8" stroke-width=".9" fill="none">
+              <path d="M150,205 L150,25"/><path d="M150,205 L60,49"/><path d="M150,205 L240,49"/>
+              <path d="M150,205 L23,78"/><path d="M150,205 L277,78"/>
+              <path d="M150,205 L-6,115"/><path d="M150,205 L306,115"/></g>
+            <circle cx="150" cy="191" r="13" fill="#F4F5F2" stroke="#A8ACA8" stroke-width="1"/>
+            <rect x="0" y="0" width="300" height="9" fill="var(--k-sky)"/>
+            <rect x="0" y="9" width="300" height="20" fill="#E8E9E5"/>
+            <g fill="#C9CCC7">
+              <rect x="14" y="12" width="5" height="15"/><rect x="48" y="12" width="5" height="15"/>
+              <rect x="82" y="12" width="5" height="15"/><rect x="116" y="12" width="5" height="15"/>
+              <rect x="150" y="12" width="5" height="15"/><rect x="184" y="12" width="5" height="15"/>
+              <rect x="218" y="12" width="5" height="15"/><rect x="252" y="12" width="5" height="15"/>
+              <rect x="283" y="12" width="5" height="15"/></g>
+            <rect x="0" y="27" width="300" height="3" fill="#B6BAB5"/>
+            <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+          </svg></figure>
+          <dl class="sb-spec">
+            <div><dt>レンズ</dt><dd>24-70</dd></div><div><dt>焦点距離</dt><dd>24mm</dd></div>
+            <div><dt>絞り</dt><dd>f/8</dd></div><div><dt>ISO</dt><dd>200</dd></div>
+            <div><dt>SS</dt><dd>1/160</dd></div><div><dt>測光</dt><dd>マルチパターン</dd></div>
+          </dl>
+          <p class="sb-note"><b>探すもの</b>｜天心石に立って見下ろす。同心円と放射状の継ぎ目で画面を埋め、上端に欄干を少しだけ入れて場所を示す。</p>
+          <p class="sb-warn">白い石は測光が灰色に落とす。<b>SS欄の1/160は、わざと2/3段明るくした値</b>（目盛り+0.7）。これを忘れると「くすんだ石畳」になる。</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ 12/20 頤和園 ============ -->
+    <section class="sb-day">
+      <div class="sb-day-h"><span class="sb-d">12/20 日</span><span class="sb-p">頤和園</span><span class="sb-t">12:30–16:50</span></div>
+      <div class="sb-grid">
+
+        <article class="sb-shot">
+          <div class="sb-shot-h"><span class="sb-num">05</span><h3>長廊728mの消失点</h3><span class="sb-star">★</span></div>
+          <figure class="sb-frame"><svg viewBox="0 0 300 200" role="img" aria-label="長い回廊を正面から見た一点透視。柱の列が中央奥の明るい出口に収束する構図">
+            <rect width="300" height="200" fill="#C8C6BE"/>
+            <path d="M0,0 L150,96 L300,0 Z" fill="var(--k-shu-dk)"/>
+            <path d="M0,200 L150,100 L300,200 Z" fill="#B4B2AA"/>
+            <rect x="143" y="88" width="14" height="18" fill="var(--k-stone-lt)"/>
+            <g stroke="#5E2722" stroke-width=".9" fill="none" opacity=".8">
+              <path d="M14,9 L286,9"/><path d="M54,35 L246,35"/><path d="M88,56 L212,56"/><path d="M114,73 L186,73"/></g>
+            <g fill="var(--k-tile)" opacity=".85">
+              <rect x="60" y="31" width="30" height="5"/><rect x="210" y="31" width="30" height="5"/>
+              <rect x="94" y="52" width="22" height="4"/><rect x="184" y="52" width="22" height="4"/></g>
+            <g fill="#8E3A32">
+              <path d="M14,9 h10 v182 h-10 Z"/><path d="M54,35 h8 v129 h-8 Z"/>
+              <path d="M88,56 h6 v85 h-6 Z"/><path d="M114,73 h5 v51 h-5 Z"/><path d="M133,85 h4 v26 h-4 Z"/>
+              <path d="M276,9 h10 v182 h-10 Z"/><path d="M238,35 h8 v129 h-8 Z"/>
+              <path d="M206,56 h6 v85 h-6 Z"/><path d="M181,73 h5 v51 h-5 Z"/><path d="M163,85 h4 v26 h-4 Z"/></g>
+            <g stroke="#9C9A92" stroke-width=".8" fill="none">
+              <path d="M0,200 L150,101"/><path d="M60,200 L150,101"/><path d="M240,200 L150,101"/><path d="M300,200 L150,101"/></g>
+            <circle cx="141" cy="99" r="2.6" fill="#3A3832"/>
+            <path d="M141,102 V112" stroke="#3A3832" stroke-width="2.4" fill="none"/>
+            <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+          </svg></figure>
+          <dl class="sb-spec">
+            <div><dt>レンズ</dt><dd>24-70</dd></div><div><dt>焦点距離</dt><dd>28–35mm</dd></div>
+            <div><dt>絞り</dt><dd>f/8</dd></div><div><dt>ISO</dt><dd>800</dd></div>
+            <div><dt>SS</dt><dd>1/160</dd></div><div><dt>測光</dt><dd>マルチパターン</dd></div>
+          </dl>
+          <p class="sb-note"><b>探すもの</b>｜回廊の中心に立って真っすぐ。<b>24mmだと奥が小さくなりすぎる。</b>28〜35mmが奥行きの出る画角。消失点はやや上、人を小さく一人入れると長さが伝わる。</p>
+          <p class="sb-warn">天井の彩画に露出を合わせる。横に見える湖の明るさに引っ張られて暗くなる。</p>
+        </article>
+
+        <article class="sb-shot">
+          <div class="sb-shot-h"><span class="sb-num">06</span><h3>十七孔橋の金光穿洞</h3><span class="sb-star">★★</span></div>
+          <figure class="sb-frame"><svg viewBox="0 0 300 200" role="img" aria-label="橋を斜めから見て、手前の大きなアーチから奥の小さなアーチへ並び、その内側だけが金色に光り、橋の石は暗く沈む構図">
+            <defs><linearGradient id="sbgnd" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2A2118"/><stop offset="1" stop-color="#7A4E22"/></linearGradient>
+              <radialGradient id="sbgglow"><stop offset="0" stop-color="#F0C978" stop-opacity=".75"/><stop offset="1" stop-color="#F0C978" stop-opacity="0"/></radialGradient>
+              <linearGradient id="sbgarch" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#FBE2A6"/><stop offset="1" stop-color="#D8902A"/></linearGradient></defs>
+            <rect width="300" height="200" fill="#14181C"/>
+            <rect width="300" height="88" fill="url(#sbgnd)"/>
+            <circle cx="4" cy="100" r="86" fill="url(#sbgglow)"/>
+            <rect x="0" y="122" width="300" height="78" fill="#15191D"/>
+            <rect x="0" y="88" width="300" height="34" fill="#23282D"/>
+            <rect x="0" y="78" width="300" height="10" fill="#2E343A"/>
+            <g fill="#1C2024">
+              <rect x="10" y="68" width="4" height="11"/><rect x="42" y="68" width="4" height="11"/>
+              <rect x="74" y="69" width="4" height="10"/><rect x="106" y="70" width="4" height="9"/>
+              <rect x="138" y="71" width="4" height="8"/><rect x="168" y="72" width="3" height="7"/>
+              <rect x="196" y="72" width="3" height="7"/><rect x="222" y="73" width="3" height="6"/>
+              <rect x="246" y="73" width="3" height="6"/><rect x="268" y="74" width="3" height="5"/></g>
+            <g fill="url(#sbgarch)">
+              <path d="M12,122 V109.4 A18,18 0 0 1 48,109.4 V122 Z"/>
+              <path d="M68.5,122 V111.1 A15.5,15.5 0 0 1 99.5,111.1 V122 Z"/>
+              <path d="M117,122 V112.9 A13,13 0 0 1 143,112.9 V122 Z"/>
+              <path d="M158.5,122 V114.6 A10.5,10.5 0 0 1 179.5,114.6 V122 Z"/>
+              <path d="M193,122 V116.4 A8,8 0 0 1 209,116.4 V122 Z"/>
+              <path d="M221,122 V117.8 A6,6 0 0 1 233,117.8 V122 Z"/>
+              <path d="M243.5,122 V118.8 A4.5,4.5 0 0 1 252.5,118.8 V122 Z"/>
+              <path d="M263,122 V119.6 A3.4,3.4 0 0 1 269.8,119.6 V122 Z"/></g>
+            <g fill="var(--k-gold)" opacity=".4">
+              <rect x="21" y="122" width="18" height="34"/><rect x="76" y="122" width="15" height="28"/>
+              <rect x="123" y="122" width="13" height="24"/><rect x="163" y="122" width="11" height="20"/>
+              <rect x="196" y="122" width="8" height="16"/><rect x="224" y="122" width="6" height="13"/></g>
+            <g stroke="var(--k-gold)" stroke-width="1" fill="none" opacity=".3">
+              <path d="M0,134 h300"/><path d="M0,146 h300"/><path d="M0,160 h300"/><path d="M0,176 h300"/></g>
+            <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+          </svg></figure>
+          <dl class="sb-spec">
+            <div><dt>レンズ</dt><dd>24-70</dd></div><div><dt>焦点距離</dt><dd>62–70mm</dd></div>
+            <div><dt>絞り</dt><dd>f/8</dd></div><div><dt>ISO</dt><dd>400</dd></div>
+            <div><dt>SS</dt><dd>1/1000–1/2000</dd></div><div><dt>測光</dt><dd>ハイライト重点</dd></div>
+          </dl>
+          <p class="sb-note"><b>探すもの</b>｜橋を斜めから。アーチは<b>奥行き14.6m</b>のトンネルなので、<b>真横に寄ると素通しになって金が消える</b>（そもそも真横は湖の上で立てない）。<b>約62mmで17連すべて、70mmで手前9連</b>が入る。<b>濃く光るのは手前の連</b>——直角から45〜60度で見えるアーチで、奥へ行くほど薄くなる。<b>どちらの端から数えても、中央の一番大きなアーチが9番目</b>——だから17ある。中央を画面から外さない。<b>橋の石は暗く落として構わない。</b>金色だけが残るのが正解の絵。水面の反射も入れる——<b>凍っていれば反射が強まる</b>。</p>
+          <p class="sb-warn">立ち位置は<b>南湖島の北側、西の橋頭から10〜20m</b>、カメラは<b>湖面に近い低い位置</b>——見下ろすとアーチが潰れる。<b>200mmは長すぎる</b>（30m先では縦3.6mしか写らず、高さ7mのアーチが入らない）。<b>東岸（廓如亭側）では撮れない</b>——光るのはトンネルの<b>東側の内壁</b>で、それを正面から見られるのは西に寄った位置だけ。測光は「ハイライト重点」、WBは「晴天」固定。ピークは数分で終わる。構図を決めたら連写で押さえ続ける。<b>レンズは24-70のまま</b>——天壇で替えたあと、この日は一度も交換しません。<b>16:20まで粘って光が来なかったら、同じ場所で17連のアーチを図形として撮る</b>——曇天の平坦な光はこの絵のほうに向く。</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ 12/21 長城 ============ -->
+    <section class="sb-day">
+      <div class="sb-day-h"><span class="sb-d">12/21 月</span><span class="sb-p">慕田峪長城</span><span class="sb-t">10:00–12:30</span></div>
+      <div class="sb-mrule">
+        <p><b>この日は 70-200 の一本だけで登ります。</b>24-70 はホテルに置いていきます（14号→20号は標高差約400m＝ビル114階ぶん。ボディ込み 2,825g → <b>2,070g</b>）。夕方の景山・什刹海も 70-200 なので、<b>一日レンズ交換がありません</b>。</p>
+        <p><b>08 は 70mm で約10m下がって</b>撮ります（70÷24＝2.9倍の距離）。ただし 70mm は f/5.6 だとアーチと遠景が同時に合わないので <b>f/8</b> に絞ります。</p>
+        <p><b>Galaxy に回すのは 09 だけ</b>——24mm・深い被写界深度・晴天で、15カットでいちばんスマホの代替が効くカットです。</p>
+      </div>
+      <div class="sb-grid">
+
+        <article class="sb-shot">
+          <div class="sb-shot-h"><span class="sb-num">07</span><h3>尾根の圧縮</h3><span class="sb-star">★</span></div>
+          <figure class="sb-frame"><svg viewBox="0 0 300 200" role="img" aria-label="望遠で圧縮した尾根が三層に重なり、手前の稜線上を城壁と敵楼が走る構図">
+            <rect width="300" height="200" fill="var(--k-haze)"/>
+            <path d="M0,72 Q50,52 100,66 Q150,44 200,62 Q250,50 300,66 L300,200 L0,200 Z" fill="#BCC8D3"/>
+            <path d="M0,100 Q55,80 110,96 Q165,74 215,92 Q260,84 300,96 L300,200 L0,200 Z" fill="#8E9CA8"/>
+            <path d="M0,132 Q60,110 120,128 Q180,104 235,124 Q270,118 300,128 L300,200 L0,200 Z" fill="#5B6670"/>
+            <path d="M0,132 Q60,110 120,128 Q180,104 235,124 Q270,118 300,128" fill="none" stroke="#CFD4D6" stroke-width="2.2"/>
+            <g fill="#CFD4D6">
+              <rect x="52" y="110" width="10" height="8"/><rect x="114" y="121" width="9" height="8"/>
+              <rect x="176" y="100" width="9" height="8"/><rect x="232" y="117" width="8" height="7"/></g>
+            <path d="M0,100 Q55,80 110,96 Q165,74 215,92 Q260,84 300,96" fill="none" stroke="#B4BFC8" stroke-width="1.4" opacity=".7"/>
+            <g fill="#3F4A52" opacity=".75">
+              <path d="M0,160 Q50,150 100,158 Q150,148 200,156 Q250,150 300,158 L300,200 L0,200 Z"/></g>
+            <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+          </svg></figure>
+          <dl class="sb-spec">
+            <div><dt>レンズ</dt><dd>70-200</dd></div><div><dt>焦点距離</dt><dd>135–200mm</dd></div>
+            <div><dt>絞り</dt><dd>f/8</dd></div><div><dt>ISO</dt><dd>200</dd></div>
+            <div><dt>SS</dt><dd>1/500–1/1000（雪 1/320–1/640）</dd></div><div><dt>測光</dt><dd>マルチパターン</dd></div>
+          </dl>
+          <p class="sb-note"><b>探すもの</b>｜尾根が何層も重なって見える立ち位置。望遠で潰すと層が平行に並び、奥ほど霞んで明るくなる。この「層」がこの日の主題。</p>
+          <p class="sb-warn">遠景は必ず霞む。<b>本線はRAWで撮って後からコントラストとかすみ除去</b>。PL（77mm）が効くのは15カット中これだけで、しかも霞がPM2.5なら効きは小さい（偏光するのは清浄大気の散乱で、粒子の散乱はあまり偏光しない）。<b>1.3〜2段暗くなる</b>ので、付けるならこのカット限定で、薄明の景山や什刹海では必ず外す。</p>
+        </article>
+
+        <article class="sb-shot">
+          <div class="sb-shot-h"><span class="sb-num">08</span><h3>敵楼の内部から抜く</h3></div>
+          <figure class="sb-frame"><svg viewBox="0 0 300 200" role="img" aria-label="暗い敵楼の内部をシルエットの額縁にして、アーチ窓の外の明るい城壁を抜いた構図">
+            <defs><clipPath id="sbcArch"><path d="M95,175 V118 A55,55 0 0 1 205,118 V175 Z"/></clipPath></defs>
+            <rect width="300" height="200" fill="#12161A"/>
+            <g stroke="#1E2429" stroke-width="1" fill="none">
+              <path d="M0,24 h300"/><path d="M0,52 h300"/><path d="M0,80 h300"/><path d="M0,108 h300"/><path d="M0,136 h300"/>
+              <path d="M40,0 V200"/><path d="M250,0 V200"/></g>
+            <g clip-path="url(#sbcArch)">
+              <rect x="95" y="60" width="110" height="115" fill="var(--k-sky)"/>
+              <path d="M95,124 Q125,110 155,120 Q185,104 205,112 L205,175 L95,175 Z" fill="#93A2AE"/>
+              <path d="M95,150 L150,128 L205,140 L205,175 L95,175 Z" fill="#6E7A84"/>
+              <path d="M95,150 L150,128 L205,140" fill="none" stroke="#CFD4D6" stroke-width="2"/>
+              <rect x="146" y="120" width="11" height="9" fill="#CFD4D6"/>
+            </g>
+            <path d="M95,175 V118 A55,55 0 0 1 205,118 V175" fill="none" stroke="#2E343A" stroke-width="3"/>
+            <rect x="0" y="175" width="300" height="25" fill="#1E2429"/>
+            <path d="M100,175 L200,175 L214,200 L86,200 Z" fill="#30383E" opacity=".8"/>
+            <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+          </svg></figure>
+          <dl class="sb-spec">
+            <div><dt>レンズ</dt><dd>70-200</dd></div><div><dt>焦点距離</dt><dd>70mm（10m下がる）</dd></div>
+            <div><dt>絞り</dt><dd>f/8</dd></div><div><dt>ISO</dt><dd>1600</dd></div>
+            <div><dt>SS</dt><dd>1/30</dd></div><div><dt>測光</dt><dd>ハイライト重点</dd></div>
+          </dl>
+          <p class="sb-note"><b>探すもの</b>｜暗い内部をシルエットの額縁にして、アーチ窓の外の城壁を抜く。<b>内部を起こそうとせず、窓の外を残す。</b><b>アーチから約10m下がる</b>（70÷24＝2.9倍）。1室の中では足りないはずなので、通路に出て手前の門の外から狙う。VRとIBISが効くので70mmの1/30は止まる。</p>
+          <p class="sb-warn"><b>70mmはピントの合う幅が狭い。</b>f/5.6のままだと過焦点が29mで、10m先のアーチに合わせると遠景が6mで切れる。<b>f/8まで絞れば10.2m〜∞</b>が収まる。ピントは<b>外の城壁</b>に——アーチはシルエットなので甘くても見えない。<b>10m下がれる場所がなければGalaxy</b>——カメラの「その他」から<b>［プロ］</b>に入り、測光をスポットにして<b>外の城壁に露出を合わせる</b>。自動のままだとHDRが内部を明るく起こして、このカットが消える。</p>
+        </article>
+
+        <article class="sb-shot">
+          <div class="sb-shot-h"><span class="sb-num">09</span><h3>足元から尾根へ消える壁</h3><span class="sb-star">★</span></div>
+          <figure class="sb-frame"><svg viewBox="0 0 300 200" role="img" aria-label="足元の煉瓦を画面下に大きく入れ、城壁が右奥の尾根へ収束して消えていく構図">
+            <rect width="300" height="200" fill="var(--k-haze)"/>
+            <path d="M0,92 Q70,74 140,86 Q200,66 250,78 Q275,72 300,80 L300,200 L0,200 Z" fill="#93A2AE"/>
+            <path d="M40,200 L255,82 L262,86 L150,200 Z" fill="#7E8A94"/>
+            <path d="M40,200 L255,82 L249,76 L22,194 Z" fill="#5B6670"/>
+            <path d="M150,200 L262,86 L271,91 L174,200 Z" fill="#67727C"/>
+            <g stroke="#4A5157" stroke-width=".9" fill="none" opacity=".85">
+              <path d="M66,200 L256,86"/><path d="M96,200 L258,88"/><path d="M124,200 L260,90"/>
+              <path d="M52,176 L182,176"/><path d="M68,152 L196,152"/><path d="M84,131 L208,131"/>
+              <path d="M98,114 L218,114"/><path d="M112,101 L228,101"/></g>
+            <g fill="#CFD4D6">
+              <rect x="238" y="70" width="12" height="10"/><rect x="202" y="92" width="9" height="8"/></g>
+            <path d="M30,166 L186,166" stroke="var(--k-gold)" stroke-width="1.4" stroke-dasharray="5 4" fill="none"/>
+            <text x="34" y="161" font-family="Roboto Mono, monospace" font-size="10" fill="#8A6A1E">ピント ≈2m</text>
+            <text x="252" y="64" font-family="Roboto Mono, monospace" font-size="11" fill="#8A6A1E">∞</text>
+            <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+          </svg></figure>
+          <dl class="sb-spec">
+            <div><dt>カメラ</dt><dd>Galaxy ［プロ］</dd></div><div><dt>画角</dt><dd>メイン（200MP・1倍）</dd></div>
+            <div><dt>形式</dt><dd>EXPERT RAW</dd></div><div><dt>露出</dt><dd>−0.3〜−0.7</dd></div>
+            <div><dt>ピント</dt><dd>手前の煉瓦</dd></div><div><dt>注意</dt><dd>水平</dd></div>
+          </dl>
+          <p class="sb-note"><b>探すもの</b>｜足元の煉瓦を画面の下1/3に入れ、壁が尾根へ消えていく線を作る。手前の質感と遠景の両方が同時に写るのが広角の仕事。<b>慕田峪は垛口（鋸歯の胸壁）が壁の両側にある数少ない区間</b>——他の多くは外側だけ。<b>両縁に鋸歯が走る線</b>が入ると、ここでしか撮れない絵になる。</p>
+          <p class="sb-warn">スマホは<b>被写界深度が深いので手前も尾根も合う</b>——ここは心配ない。効くのは<b>水平</b>で、広角は傾くと壁の線が折れる。グリッドを出しておく。<b>1倍（メイン200MP）のまま</b>——0.5倍の超広角は50MPで、端が流れて煉瓦の質感が消える。露出は<b>［プロ］のEV</b>で決める（Zfと同じ感覚で測光モードも選べる）。<b>EXPERT RAW は Google Play では出ない</b>——Galaxy Store の配信で、カメラの「その他」→［EXPERT RAW］をタップすれば取得に進む。<b>入っていなければ［プロ］のJPEGでよい</b>（このカットは撮って出しで成立する）。</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ 12/21 景山・什刹海 ============ -->
+    <section class="sb-day">
+      <div class="sb-day-h"><span class="sb-d">12/21 月</span><span class="sb-p">景山・什刹海</span><span class="sb-t">16:00–19:30</span></div>
+      <div class="sb-grid">
+
+        <article class="sb-shot">
+          <div class="sb-shot-h"><span class="sb-num">10</span><h3>景山から故宮（金色）</h3><span class="sb-star">★</span></div>
+          <figure class="sb-frame"><svg viewBox="0 0 300 200" role="img" aria-label="万春亭から故宮を望遠で圧縮し、金色の屋根が何層も重なって帯になる構図">
+            <defs><linearGradient id="sbgsk2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#9FBAD4"/><stop offset="1" stop-color="#F0C978"/></linearGradient></defs>
+            <rect x="0" y="0" width="300" height="74" fill="url(#sbgsk2)"/>
+            <rect x="0" y="62" width="300" height="12" fill="#D8C4A6" opacity=".8"/>
+            <g fill="#A8B2BB" opacity=".55">
+              <rect x="18" y="64" width="6" height="8"/><rect x="46" y="62" width="5" height="10"/>
+              <rect x="88" y="65" width="7" height="7"/><rect x="140" y="63" width="5" height="9"/>
+              <rect x="196" y="64" width="6" height="8"/><rect x="246" y="62" width="5" height="10"/></g>
+            <rect x="0" y="72" width="300" height="128" fill="#7A6E60"/>
+            <g>
+              <path d="M70,80 L230,80 L220,70 Q150,64 80,70 Z" fill="#C89333"/>
+              <path d="M70,80 L230,80 L220,70 Q150,64 80,70 Z" fill="none" stroke="var(--k-gold-lt)" stroke-width="1.2"/>
+              <path d="M50,98 L250,98 L238,86 Q150,79 62,86 Z" fill="#C89333"/>
+              <path d="M50,98 L250,98 L238,86 Q150,79 62,86 Z" fill="none" stroke="var(--k-gold-lt)" stroke-width="1.2"/>
+              <path d="M35,120 L265,120 L251,106 Q150,97 49,106 Z" fill="#D8A03A"/>
+              <path d="M35,120 L265,120 L251,106 Q150,97 49,106 Z" fill="none" stroke="#F6DCA2" stroke-width="1.6"/>
+              <path d="M20,146 L280,146 L264,130 Q150,120 36,130 Z" fill="#C89333"/>
+              <path d="M20,146 L280,146 L264,130 Q150,120 36,130 Z" fill="none" stroke="var(--k-gold-lt)" stroke-width="1.2"/>
+              <path d="M0,176 L300,176 L282,158 Q150,147 18,158 Z" fill="#B58429"/>
+              <path d="M0,176 L300,176 L282,158 Q150,147 18,158 Z" fill="none" stroke="var(--k-gold)" stroke-width="1.2"/></g>
+            <g fill="#8E4A40">
+              <rect x="54" y="98" width="192" height="8"/><rect x="38" y="120" width="224" height="10"/>
+              <rect x="22" y="146" width="256" height="12"/></g>
+            <rect x="0" y="176" width="300" height="24" fill="#6A5F52"/>
+            <rect x="0" y="0" width="300" height="200" fill="#F0C978" opacity=".07"/>
+            <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+          </svg></figure>
+          <dl class="sb-spec">
+            <div><dt>レンズ</dt><dd>70-200</dd></div><div><dt>焦点距離</dt><dd>100–200mm</dd></div>
+            <div><dt>絞り</dt><dd>f/5.6–8</dd></div><div><dt>ISO</dt><dd>400</dd></div>
+            <div><dt>SS</dt><dd>1/320</dd></div><div><dt>測光</dt><dd>マルチパターン</dd></div>
+          </dl>
+          <p class="sb-note"><b>探すもの</b>｜万春亭から南。屋根が何枚も重なって金色の帯になる。太和殿を中央の少し下に置き、空は上1/3だけ。<b>足元に銅盤があり「北京城中心点」と刻まれている</b>——万春亭は北京中軸線の最高点。そしてこの山は、<b>紫禁城の濠を掘った土でできた人工の山</b>。</p>
+          <p class="sb-warn">WBは「晴天」固定。日没は16:53、最も強い光は16:20〜16:40。</p>
+        </article>
+
+        <article class="sb-shot">
+          <div class="sb-shot-h"><span class="sb-num">11</span><h3>景山から故宮（薄明）</h3></div>
+          <figure class="sb-frame"><svg viewBox="0 0 300 200" role="img" aria-label="日没後、同じ構図で屋根が青く沈み、軒先に暖色の灯りが点った構図">
+            <defs><linearGradient id="sbgsk3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#16233A"/><stop offset="1" stop-color="#6E4E36"/></linearGradient></defs>
+            <rect x="0" y="0" width="300" height="74" fill="url(#sbgsk3)"/>
+            <path d="M190,70 L300,70 L300,62 Q250,58 190,64 Z" fill="#C97E30" opacity=".75"/>
+            <rect x="0" y="62" width="300" height="12" fill="#2A3340" opacity=".85"/>
+            <g fill="var(--k-warm)">
+              <circle cx="24" cy="68" r="1.6"/><circle cx="52" cy="66" r="1.6"/><circle cx="94" cy="69" r="1.4"/>
+              <circle cx="146" cy="67" r="1.6"/><circle cx="202" cy="68" r="1.4"/><circle cx="252" cy="66" r="1.6"/></g>
+            <rect x="0" y="72" width="300" height="128" fill="#272B31"/>
+            <g>
+              <path d="M70,80 L230,80 L220,70 Q150,64 80,70 Z" fill="#363C44"/>
+              <path d="M50,98 L250,98 L238,86 Q150,79 62,86 Z" fill="#3A4149"/>
+              <path d="M35,120 L265,120 L251,106 Q150,97 49,106 Z" fill="#40474F"/>
+              <path d="M20,146 L280,146 L264,130 Q150,120 36,130 Z" fill="#3A4149"/>
+              <path d="M0,176 L300,176 L282,158 Q150,147 18,158 Z" fill="#30363D"/></g>
+            <g fill="none" stroke="#6E8CB0" stroke-width="1.1" opacity=".8">
+              <path d="M70,80 L220,70"/><path d="M50,98 L238,86"/><path d="M35,120 L251,106"/>
+              <path d="M20,146 L264,130"/><path d="M0,176 L282,158"/></g>
+            <g fill="var(--k-warm)">
+              <circle cx="60" cy="99" r="1.8"/><circle cx="110" cy="99" r="1.8"/><circle cx="190" cy="99" r="1.8"/><circle cx="240" cy="99" r="1.8"/>
+              <circle cx="44" cy="121" r="2"/><circle cx="104" cy="121" r="2"/><circle cx="196" cy="121" r="2"/><circle cx="256" cy="121" r="2"/>
+              <circle cx="30" cy="147" r="2.2"/><circle cx="96" cy="147" r="2.2"/><circle cx="204" cy="147" r="2.2"/><circle cx="270" cy="147" r="2.2"/>
+              <circle cx="40" cy="177" r="2.4"/><circle cx="150" cy="177" r="2.4"/><circle cx="262" cy="177" r="2.4"/></g>
+            <rect x="0" y="176" width="300" height="24" fill="#22262B"/>
+            <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+          </svg></figure>
+          <dl class="sb-spec">
+            <div><dt>レンズ</dt><dd>70-200</dd></div><div><dt>焦点距離</dt><dd>100–200mm</dd></div>
+            <div><dt>絞り</dt><dd>f/2.8</dd></div><div><dt>ISO</dt><dd>3200–6400</dd></div>
+            <div><dt>SS</dt><dd>1/80–1/160</dd></div><div><dt>測光</dt><dd>マルチパターン</dd></div>
+          </dl>
+          <p class="sb-note"><b>探すもの</b>｜同じ構図をもう一度。17:00〜17:25、屋根が青く沈み軒先に灯りが点く。<b>故宮の写真としては、こちらの方が強い可能性があります。</b></p>
+          <p class="sb-warn">200mmで1/80は手持ちのぎりぎり。万春亭の欄干か柱に体を預ける。市民薄明は17:25で終わる。</p>
+        </article>
+
+        <article class="sb-shot">
+          <div class="sb-shot-h"><span class="sb-num">12</span><h3>什刹海の屋台の人</h3></div>
+          <figure class="sb-frame"><svg viewBox="0 0 300 200" role="img" aria-label="夜の屋台。f2.8で背景の灯りが丸い玉になり、手前の人物だけが浮かぶ構図">
+            <defs><filter id="sbbl2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+            <rect width="300" height="200" fill="#12161A"/>
+            <g filter="url(#sbbl2)">
+              <circle cx="212" cy="58" r="15" fill="#E8A24A" opacity=".75"/>
+              <circle cx="252" cy="80" r="12" fill="#C9553C" opacity=".7"/>
+              <circle cx="186" cy="96" r="10" fill="#D8A03A" opacity=".6"/>
+              <circle cx="276" cy="48" r="9" fill="#E8C56A" opacity=".55"/>
+              <circle cx="238" cy="124" r="13" fill="#B0433A" opacity=".5"/>
+              <circle cx="56" cy="62" r="11" fill="#D8A03A" opacity=".45"/>
+              <circle cx="24" cy="92" r="9" fill="#E8A24A" opacity=".4"/></g>
+            <path d="M34,98 L266,98 L256,88 L44,88 Z" fill="#6E2C26"/>
+            <rect x="34" y="98" width="232" height="4" fill="#8E3A32"/>
+            <rect x="30" y="152" width="240" height="13" fill="#3A3026"/>
+            <rect x="30" y="165" width="240" height="35" fill="#23201B"/>
+            <g stroke="#E8EDEF" stroke-width="1.2" fill="none" opacity=".3">
+              <path d="M176,152 Q182,138 176,126 Q170,116 176,106"/><path d="M196,152 Q202,140 196,130"/></g>
+            <circle cx="108" cy="112" r="10" fill="#15181B"/>
+            <path d="M93,152 Q95,126 108,122 Q121,126 123,152 Z" fill="#15181B"/>
+            <g stroke="var(--k-warm)" stroke-width="1.6" fill="none" stroke-linecap="round">
+              <path d="M116,105 Q120,112 117,119"/><path d="M120,127 Q124,140 123,151"/></g>
+            <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+          </svg></figure>
+          <dl class="sb-spec">
+            <div><dt>レンズ</dt><dd>70-200</dd></div><div><dt>焦点距離</dt><dd>135mm</dd></div>
+            <div><dt>絞り</dt><dd>f/2.8</dd></div><div><dt>ISO</dt><dd>6400</dd></div>
+            <div><dt>SS</dt><dd>1/160</dd></div><div><dt>測光</dt><dd>マルチパターン</dd></div>
+          </dl>
+          <p class="sb-note"><b>探すもの</b>｜灯りを背景に人を抜く。f/2.8で提灯が丸い玉になり、湯気に光が透ける。鍋の前の店主が一番絵になる。</p>
+          <p class="sb-warn">夜に屋外でレンズ交換はしない。景山を下りる時点で一本に決める。推奨は70-200（広角の夜景は12/19に撮れている）。</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ 12/22 故宮 ============ -->
+    <section class="sb-day">
+      <div class="sb-day-h"><span class="sb-d">12/22 火</span><span class="sb-p">故宮</span><span class="sb-t">08:30–12:00</span></div>
+      <div class="sb-grid">
+
+        <article class="sb-shot">
+          <div class="sb-shot-h"><span class="sb-num">13</span><h3>太和門広場の空虚</h3></div>
+          <figure class="sb-frame"><svg viewBox="0 0 300 200" role="img" aria-label="広大な石畳を画面の三分の二に入れ、奥に小さく門、人を点として置いた構図">
+            <rect x="0" y="0" width="300" height="60" fill="var(--k-sky)"/>
+            <rect x="0" y="60" width="300" height="140" fill="#C3C4BE"/>
+            <path d="M60,48 L240,48 L228,36 Q150,29 72,36 Z" fill="#B58429"/>
+            <path d="M60,48 L240,48 L228,36 Q150,29 72,36 Z" fill="none" stroke="var(--k-gold-lt)" stroke-width="1"/>
+            <rect x="66" y="48" width="168" height="14" fill="#8E4A40"/>
+            <g fill="#3A2420">
+              <path d="M112,62 V54 a6,6 0 0 1 12,0 V62 Z"/><path d="M144,62 V54 a6,6 0 0 1 12,0 V62 Z"/>
+              <path d="M176,62 V54 a6,6 0 0 1 12,0 V62 Z"/></g>
+            <rect x="56" y="62" width="188" height="3" fill="#9A9B95"/>
+            <g stroke="#ABACA6" stroke-width=".9" fill="none">
+              <path d="M-70,200 L150,62"/><path d="M-10,200 L150,62"/><path d="M50,200 L150,62"/>
+              <path d="M110,200 L150,62"/><path d="M190,200 L150,62"/><path d="M250,200 L150,62"/>
+              <path d="M310,200 L150,62"/><path d="M370,200 L150,62"/>
+              <path d="M0,78 h300"/><path d="M0,98 h300"/><path d="M0,124 h300"/><path d="M0,156 h300"/><path d="M0,194 h300"/></g>
+            <g fill="#4A4C48">
+              <circle cx="118" cy="90" r="1.8"/><rect x="117" y="92" width="2.4" height="6"/>
+              <circle cx="196" cy="114" r="2.4"/><rect x="194.5" y="117" width="3.2" height="9"/>
+              <circle cx="88" cy="150" r="3.6"/><rect x="85.5" y="154" width="5" height="15"/></g>
+            <g fill="#9A9B95" opacity=".7">
+              <ellipse cx="124" cy="98" rx="6" ry="1.4"/><ellipse cx="206" cy="126" rx="9" ry="2"/><ellipse cx="102" cy="169" rx="15" ry="3"/></g>
+            <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+          </svg></figure>
+          <dl class="sb-spec">
+            <div><dt>レンズ</dt><dd>24-70</dd></div><div><dt>焦点距離</dt><dd>24mm</dd></div>
+            <div><dt>絞り</dt><dd>f/8–11</dd></div><div><dt>ISO</dt><dd>200</dd></div>
+            <div><dt>SS</dt><dd>1/200</dd></div><div><dt>測光</dt><dd>マルチパターン</dd></div>
+          </dl>
+          <p class="sb-note"><b>探すもの</b>｜石畳を画面の2/3に。人を小さく点で入れて規模を示す。<b>埋めないこと。</b>空虚さが主題なので、画面を人や建物で満たすと意味が消える。朝一番が勝負。</p>
+          <p class="sb-warn">明るい灰色の石。<b>SS欄の1/200は1/3段だけ明るくした値</b>（目盛り+0.3）。</p>
+        </article>
+
+        <article class="sb-shot">
+          <div class="sb-shot-h"><span class="sb-num">14</span><h3>太和殿の脊獣10体</h3><span class="sb-star">★</span></div>
+          <figure class="sb-frame"><svg viewBox="0 0 300 200" role="img" aria-label="見上げた屋根の垂脊が対角線に走り、その上に10体の脊獣が一列に並ぶ構図">
+            <rect width="300" height="200" fill="#C3D4E4"/>
+            <path d="M14,166 L296,58 L300,64 L300,200 L0,200 L0,172 Z" fill="#2E343A"/>
+            <g stroke="#3E454C" stroke-width="1.1" fill="none">
+              <path d="M0,186 L300,78"/><path d="M0,200 L300,92"/><path d="M26,200 L300,106"/>
+              <path d="M70,200 L300,120"/><path d="M118,200 L300,136"/><path d="M172,200 L300,154"/></g>
+            <path d="M8,156 L288,48 L296,58 L14,166 Z" fill="#565E66"/>
+            <path d="M8,156 L288,48" fill="none" stroke="#7C848C" stroke-width="1.2"/>
+            <g fill="#1E242A">
+              <ellipse cx="40" cy="140" rx="4" ry="5.4"/><circle cx="43" cy="133" r="2.6"/>
+              <ellipse cx="65" cy="131" rx="3.9" ry="5.2"/><circle cx="68" cy="124" r="2.5"/>
+              <ellipse cx="90" cy="122" rx="3.8" ry="5"/><circle cx="93" cy="116" r="2.4"/>
+              <ellipse cx="115" cy="113" rx="3.7" ry="4.9"/><circle cx="118" cy="107" r="2.3"/>
+              <ellipse cx="140" cy="104" rx="3.6" ry="4.7"/><circle cx="143" cy="98" r="2.2"/>
+              <ellipse cx="165" cy="95" rx="3.4" ry="4.5"/><circle cx="168" cy="89" r="2.1"/>
+              <ellipse cx="190" cy="86" rx="3.3" ry="4.3"/><circle cx="193" cy="81" r="2"/>
+              <ellipse cx="215" cy="77" rx="3.1" ry="4.1"/><circle cx="218" cy="72" r="1.9"/>
+              <ellipse cx="240" cy="68" rx="3" ry="3.9"/><circle cx="243" cy="63" r="1.8"/>
+              <ellipse cx="265" cy="59" rx="2.8" ry="3.7"/><circle cx="268" cy="54" r="1.7"/></g>
+            <g fill="#1E242A">
+              <ellipse cx="18" cy="150" rx="5" ry="4"/><circle cx="21" cy="143" r="3"/>
+              <path d="M12,154 q6,4 12,0 z"/></g>
+            <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+          </svg></figure>
+          <dl class="sb-spec">
+            <div><dt>レンズ</dt><dd>70-200</dd></div><div><dt>焦点距離</dt><dd>200mm＋DX / 300相当</dd></div>
+            <div><dt>絞り</dt><dd>f/5.6–8</dd></div><div><dt>ISO</dt><dd>400→640</dd></div>
+            <div><dt>SS</dt><dd>1/500</dd></div><div><dt>測光</dt><dd>マルチパターン</dd></div>
+          </dl>
+          <p class="sb-note"><b>探すもの</b>｜垂脊を対角線に通して10体を一列に収める。先頭は鳳に乗る仙人、その後ろに10体。<b>10体が乗るのは中国でここだけ</b>なので、数が写っていることが写真の内容。</p>
+          <p class="sb-warn">空を背景に見上げる＝測光が屋根を暗く落とす。<b>ISO欄の400→640がそのぶん</b>（目盛り+0.7）。300mm相当でSSは落とせないので、ISOで稼ぐ。天板のISOダイヤルは1段刻みなので、Cポジションで1/3段にしておく。DXクロップで10MP、数を数えるには十分。</p>
+        </article>
+
+        <article class="sb-shot">
+          <div class="sb-shot-h"><span class="sb-num">15</span><h3>東六宮の赤い路地</h3><span class="sb-star">★</span></div>
+          <figure class="sb-frame"><svg viewBox="0 0 300 200" role="img" aria-label="朱色の壁と黄色い瓦に挟まれた細い路地。斜光の硬い影が対角線に落ちる構図">
+            <path d="M0,0 L140,96 L196,96 L300,0 Z" fill="var(--k-sky)"/>
+            <path d="M0,200 L140,112 L196,112 L300,200 Z" fill="#B4B2AA"/>
+            <path d="M0,0 L140,96 L140,112 L0,200 Z" fill="var(--k-shu)"/>
+            <path d="M300,0 L196,96 L196,112 L300,200 Z" fill="var(--k-shu-lt)"/>
+            <path d="M0,0 L140,96 L140,101 L0,12 Z" fill="var(--k-tile)"/>
+            <path d="M300,0 L196,96 L196,101 L300,12 Z" fill="#D8B23A"/>
+            <rect x="140" y="96" width="56" height="16" fill="#6E5A3E"/>
+            <path d="M160,112 V102 a8,8 0 0 1 16,0 V112 Z" fill="#2A2420"/>
+            <path d="M44,200 L152,112 L196,112 L124,200 Z" fill="#6E6A62" opacity=".55"/>
+            <path d="M0,118 L0,200 L36,200 L138,114 Z" fill="#7A332C" opacity=".5"/>
+            <g stroke="#8A3A32" stroke-width=".8" fill="none" opacity=".6">
+              <path d="M0,46 L140,100"/><path d="M0,96 L140,106"/><path d="M0,146 L140,110"/></g>
+            <g stroke="#C45A4E" stroke-width=".8" fill="none" opacity=".5">
+              <path d="M300,46 L196,100"/><path d="M300,96 L196,106"/><path d="M300,146 L196,110"/></g>
+            <circle cx="166" cy="104" r="2.4" fill="#2A2420"/>
+            <path d="M166,107 V116" stroke="#2A2420" stroke-width="2.2" fill="none"/>
+            <path class="th" d="M100 0V200M200 0V200M0 66.7H300M0 133.3H300"/>
+          </svg></figure>
+          <dl class="sb-spec">
+            <div><dt>レンズ</dt><dd>24-70</dd></div><div><dt>焦点距離</dt><dd>24–35mm</dd></div>
+            <div><dt>絞り</dt><dd>f/8</dd></div><div><dt>ISO</dt><dd>200</dd></div>
+            <div><dt>SS</dt><dd>1/320–1/400</dd></div><div><dt>測光</dt><dd>マルチパターン</dd></div>
+          </dl>
+          <p class="sb-note"><b>探すもの</b>｜朱の壁と黄の瓦の間の細い路地。太陽高度が26度しかないので、斜光が路地に硬い影の対角線を落とす。奥の門に人が入る瞬間を待つ。</p>
+          <p class="sb-warn">朱色は<b>赤チャンネルだけが先に飽和する。</b>輝度ヒストグラムは余裕に見えるのに壁がのっぺりした板になる。<b>SS欄の1/320–1/400は切り詰めた値</b>（目盛り−0.3〜−0.7）。RAWも必須。</p>
+        </article>
+
+      </div>
+    </section>
+
+    <div class="sb-foot">
+      <p><b>設定はすべて「出発点」です。</b>その場の光で変わるので、数値を守るより、各コマの注意書き（WB固定・目盛りの位置・測光モード）を守ってください。失敗の9割はそこです。</p>
+      <p><b>太陽高度は南中でも26.6度</b>（日の出07:33 / 南中12:14 / 日没16:52（12/21は16:53） / 市民薄明の終わり17:25）。終日が斜光なので、どの時刻でも光は読めます。狂うのは測光だけです。</p>
+      <p>この絵コンテは構図の目安です。実例の写真は中国語で検索すると出ます ——「十七孔桥 金光穿洞」「慕田峪长城 冬季」「天坛 圜丘坛 俯拍」「太和殿 脊兽」。</p>
+    </div>
+  </section>
+
   <section id="route" role="tabpanel" aria-labelledby="t-route" hidden>
     <div class="dayhead"><span class="d">順路</span><span class="t">園内の歩き方（8枚）＋広さと疲労度</span><span class="n">12/20・21・22</span></div>
-    <p class="rl">訪れる順に<strong>天安門広場 → 前門（12/19）→ 天壇 → 頤和園（12/20）→ 長城 → 什刹海 → 景山（12/21）→ 故宮（12/22）</strong>の8枚。いずれも<strong>一度も引き返さない順路</strong>で、番号は地図のピンと対応している。長城だけは平面ではなく断面図。最初に<strong>広さの見当</strong>、そのあと図が8枚、<strong>店の見つけ方</strong>と続いて、<strong>いちばん下が登りの見当と疲労度（参考）</strong>。</p>
+    <p class="rl">訪れる順に<strong>天安門広場 → 前門（12/19）→ 天壇 → 頤和園（12/20）→ 長城 → 什刹海 → 景山（12/21）→ 故宮（12/22）</strong>の8枚。いずれも<strong>一度も引き返さない順路</strong>で、番号は地図のピンと対応している。長城だけは平面ではなく断面図。最初に<strong>広さの見当</strong>、そのあと図が8枚、<strong>店の見つけ方</strong>と続いて、<strong>いちばん下が登りの見当と疲労度（参考）</strong>。<strong>図は模式図で長さの比は実際と合っていない——距離は図に入れた数字を読む</strong>。</p>
       <div class="block">
         <h2>広さの見当 ── 昭和記念公園を1とすると</h2>
         <p class="rl">国営昭和記念公園は<strong>総面積180ha（うち開園169.4ha）＝1.8km&sup2;</strong>（国土交通省の事業概要）。これを1として並べると、<strong>どこで何分歩くことになるかが想像できる</strong>。北京側は<strong>北京市公園名録（2024年度）</strong>と各園の公表値。</p>
@@ -771,6 +1396,15 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
           <circle cx="260" cy="298" r="15" fill="var(--kin)"/><text x="260" y="304" fill="#fff">4</text>
           <circle cx="260" cy="428" r="15" fill="var(--kin)"/><text x="260" y="434" fill="#fff">5</text>
         </g>
+        <!-- 距離 -->
+        <g>
+          <path class="dimln" d="M130,130 v300 M125,130 h10 M125,430 h10"/>
+          <text class="dimtx" x="124" y="300" text-anchor="end">南北 880m</text>
+          <path class="dimln" d="M144,404 h232 M144,399 v10 M376,399 v10"/>
+          <text class="dimtx" x="150" y="396">東西 500m</text>
+          <text class="leg" x="322" y="208" text-anchor="middle">200m・3分</text>
+          <text class="leg" x="330" y="392">600m・10分</text>
+        </g>
       </svg>
       </div>
       <div class="mlg">
@@ -813,13 +1447,14 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
         <text x="270" y="16" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="14" fill="var(--map-ink)">正陽門</text>
         <!-- 钱市胡同 -->
         <path d="M224,124 L186,124" stroke="var(--shu)" stroke-width="3.2" fill="none"/>
-        <text x="160" y="106" text-anchor="end" font-family="Zen Kaku Gothic New" font-size="12.5" fill="var(--shu)">銭市胡同 0.4-0.7m</text>
+        <text x="160" y="106" text-anchor="end" font-family="Zen Kaku Gothic New" font-size="12.5" fill="var(--shu)">銭市胡同 55m・幅0.4-0.7m</text>
         <!-- 通りの名前 -->
         <g font-family="Zen Kaku Gothic New" fill="var(--map-ink)">
-          <text x="150" y="160" text-anchor="middle" font-size="14">大柵欄街</text>
-          <text x="390" y="160" text-anchor="middle" font-size="14">鮮魚口街</text>
+          <text x="150" y="160" text-anchor="middle" font-size="14">大柵欄街 275m</text>
+          <text x="390" y="160" text-anchor="middle" font-size="14">鮮魚口街 225m</text>
           <text x="216" y="104" text-anchor="end" font-size="12.5">珠宝市街</text>
           <text x="300" y="404" font-size="13" fill="var(--muted)">前門大街（歩行街）</text>
+          <text class="dimtx" x="300" y="422">正陽門 → 大柵欄の入口 300m</text>
           <text x="150" y="220" text-anchor="middle" font-size="12" fill="var(--muted)">番地は東→西に増える</text>
           <text x="174" y="272" font-size="11.5" fill="var(--muted)">糧食店街</text>
           <text x="82" y="300" text-anchor="middle" font-size="12" fill="var(--muted)">煤市街＝西端</text>
@@ -973,6 +1608,12 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
           <circle cx="562" cy="606" r="11" fill="var(--kin)" opacity="0.55"/>
           <text x="548" y="636" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="13" fill="var(--kin)">日の出 南東</text>
         </g>
+        <!-- 距離 -->
+        <g>
+          <path class="dimln" d="M408,232 v238 M403,232 h10 M403,470 h10"/>
+          <text class="dimtx" x="414" y="360">丹陛橋 360m</text>
+          <text class="dimtx" x="60" y="644">東門から西門へ抜けて 1.5km</text>
+        </g>
       </svg>
       </div>
       <div class="mlg">
@@ -1038,7 +1679,7 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
           <path d="M482,410 a6,6 0 0 1 12,-2"/><path d="M498,407 a6,6 0 0 1 12,-2"/>
           <path d="M514,403 a6,6 0 0 1 12,-2"/><path d="M530,400 a6,6 0 0 1 11,-2"/>
         </g>
-        <text x="508" y="444" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="17" fill="var(--kin)" font-weight="700">十七孔橋</text>
+        <text x="508" y="444" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="17" fill="var(--kin)" font-weight="700">十七孔橋 150m</text>
         <circle cx="452" cy="140" r="14" fill="none" stroke="var(--map-faint)" stroke-width="1.6"/>
         <text x="472" y="134" font-size="13" font-family="Zen Kaku Gothic New" fill="var(--map-faint)">諧趣園</text>
         <g fill="var(--map-ink)" font-family="Zen Kaku Gothic New" font-size="17">
@@ -1072,6 +1713,8 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
           <path d="M310,466 L470,414" stroke="var(--kin)" stroke-width="2.4" stroke-dasharray="6 5"/>
           <text x="196" y="590" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="13" fill="var(--kin)">夕陽 南西 → 橋の穴を抜ける</text>
         </g>
+        <!-- 距離 -->
+        <text class="dimtx" x="340" y="602">北宮門 → 橋の東端 2km・30分</text>
       </svg>
       </div>
       <div class="mlg">
@@ -1252,7 +1895,7 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
         <!-- 行き(登り) -->
         <path d="M432,222 L250,200" fill="none" stroke="var(--kin)" stroke-width="2.6" stroke-dasharray="7 5"/>
         <path d="M250,200 L263,195 L261,208 Z" fill="var(--kin)"/>
-        <text x="330" y="246" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="13.5" fill="var(--map-ink)">行き 50-60分（登り・順光）</text>
+        <text x="330" y="246" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="13.5" fill="var(--map-ink)">行き 50-60分（登り399m・順光）</text>
         <!-- 帰り(下り) -->
         <path d="M210,282 L420,300" fill="none" stroke="var(--kin)" stroke-width="2.6" stroke-dasharray="7 5" opacity="0.8"/>
         <path d="M420,300 L407,295 L406,308 Z" fill="var(--kin)" opacity="0.8"/>
@@ -1268,6 +1911,8 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
           <circle cx="120" cy="150" r="15" fill="var(--kin)"/><text x="120" y="156" fill="#fff">4</text>
           <circle cx="40" cy="72" r="15" fill="var(--kin)"/><text x="40" y="78" fill="#fff">5</text>
         </g>
+        <!-- 距離 -->
+        <text class="dimtx" x="466" y="158">14号＝海抜640m</text>
       </svg>
       </div>
       <div class="mlg">
@@ -1334,7 +1979,7 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
           <text x="226" y="114" font-size="13">銀錠橋</text>
           <text x="266" y="172" font-size="12.5">烤肉季 前海東沿14号</text>
           <text x="196" y="302" text-anchor="middle" font-size="12.5">前海南沿（冰糖葫蘆）</text>
-          <text x="424" y="152" font-size="14">南鑼鼓巷</text>
+          <text x="424" y="152" font-size="14">南鑼鼓巷 787m</text>
           <text x="314" y="24" text-anchor="middle" font-size="11.5" fill="var(--muted)">地安門外大街</text>
           <text x="110" y="332" text-anchor="middle" font-size="11.5" fill="var(--muted)">地安門西大街</text>
           <text x="430" y="332" text-anchor="middle" font-size="11.5" fill="var(--muted)">地安門東大街</text>
@@ -1443,6 +2088,8 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
           <circle cx="230" cy="205" r="15" fill="var(--kin)"/><text x="230" y="211" fill="#fff">3</text>
           <circle cx="91" cy="230" r="15" fill="var(--kin)"/><text x="91" y="236" fill="#fff">4</text>
         </g>
+        <!-- 距離 -->
+        <text class="dimtx" x="230" y="152" text-anchor="middle">周囲より +45m・階段15-20分</text>
       </svg>
       </div>
       <div class="mlg">
@@ -1574,6 +2221,14 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
         <path d="M546,626 L512,596" fill="none" stroke="var(--kin)" stroke-width="2.4" stroke-dasharray="6 5"/>
         <circle cx="552" cy="632" r="11" fill="var(--kin)" opacity="0.55"/>
         <text x="560" y="664" text-anchor="end" font-family="Zen Kaku Gothic New" font-size="12.5" fill="var(--kin)">08:30の光 南東・高度12°</text>
+        <!-- 距離 -->
+        <g>
+          <path class="dimln" d="M110,60 v580 M105,60 h10 M105,640 h10"/>
+          <text class="dimtx" x="118" y="160">南北 961m</text>
+          <path class="dimln" d="M92,96 h416 M92,91 v10 M508,91 v10"/>
+          <text class="dimtx" x="152" y="88">東西 753m</text>
+          <text class="dimtx" x="300" y="694" text-anchor="middle">午門 → 東華門 約1.4km</text>
+        </g>
       </svg>
       </div>
       <div class="mlg">
@@ -2009,7 +2664,7 @@ h1{font-size:25px; font-weight:700; margin:0; letter-spacing:.01em; text-wrap:ba
 
 <script>
 (function(){
-  var ids = ["d19","d20","d21","d22","route","map","base"];
+  var ids = ["d19","d20","d21","d22","board","route","map","base"];
 
   function show(id){
     if (ids.indexOf(id) < 0) id = ids[0];
