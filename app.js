@@ -1252,6 +1252,13 @@ function stopStatusHtml(pos, exit) {
 // 記録済みポジションごとに「ブローカーの注文一覧にこう出ているはず」を並べ、
 // ユーザーが目視で一致を確認してチェックを付ける(自動照合はしない、A案)。
 
+// 折りたたみの状態(縦スクロールを減らすため、2026-12-11)。
+// 欄ごと(#orderCheckBox)の開閉は端末に保存し、建玉カードの開閉はこの画面を
+// 開いている間だけ覚える。renderOrderCheck() はチェックのたびに全部描き直すので、
+// 記憶はDOMの外(このモジュール変数)に置かないと開閉が毎回リセットされる。
+const OC_SECTION_OPEN_KEY = "rbOrderCheckSectionOpen";
+const ocCardOpen = new Map();   // pos.id -> true(開) / false(閉)。手で開閉したものだけ入る
+
 // USDOutside(単一ユニット)用の注文チェック項目。成行1本 + 固定逆指値 + 時間切れの注記。
 function satelliteOrderCheckItems(pos) {
   const exit =
@@ -1370,15 +1377,20 @@ function renderOrderCheck() {
     totalChecked += checked.length;
     const allOk = checkable.length > 0 && checked.length === checkable.length;
 
-    const card = document.createElement("div");
-    card.className = "pair-card";
+    // 既定は「未確認が残っていれば開く・全部一致なら閉じる」。手で開閉したらそちらを優先
+    const cardOpen = ocCardOpen.has(pos.id) ? ocCardOpen.get(pos.id) : !allOk;
+    const card = document.createElement("details");
+    card.className = "pair-card oc-card";
+    card.dataset.pos = pos.id;
+    if (cardOpen) card.setAttribute("open", "");
     const badge = pos.direction === "long" ? "long" : "short";
     let html = `
-      <div class="pair-head">
+      <summary class="pair-head oc-card-head">
         <span class="pair-name">${pos.pairLabel}</span>
         <span class="badge ${badge}">${tfLabel(pos)} ${pos.direction === "long" ? "ロング" : "ショート"}</span>
         <span class="badge ${allOk ? "ok" : "warn"}">${allOk ? "一致確認済み" : `未確認 ${checkable.length - checked.length} 件`}</span>
-      </div>
+        <span class="collapse-mark" aria-hidden="true"></span>
+      </summary>
       <div class="pair-meta section-note">記録: ${pos.entryDate} @ ${fmtPrice(pos.entryPrice, pos.symbol)} / R=${fmtPrice(pos.R, pos.symbol)}</div>
       <ul class="ordercheck-list">
     `;
@@ -1428,8 +1440,24 @@ function renderOrderCheck() {
   }
 
   if (summary) {
-    summary.textContent = open.length ? `確認 ${totalChecked} / ${totalItems} 項目` : "";
+    // たたんだ状態でも「開く必要があるか」が分かる要約にする(2026-12-11)
+    const left = totalItems - totalChecked;
+    summary.textContent = !open.length
+      ? ""
+      : left > 0
+      ? `未確認 ${left} 件 / 全 ${totalItems} 項目`
+      : `全 ${totalItems} 項目 一致確認済み`;
+    summary.classList.toggle("oc-warn-text", open.length > 0 && left > 0);
   }
+
+  // カードの開閉を記憶する。toggle ではなく summary の click を見るのは、
+  // 描き直しで open 属性を付け直したときに「手で開閉した」と誤認しないため。
+  container.querySelectorAll(".oc-card-head").forEach((head) => {
+    head.addEventListener("click", () => {
+      const d = head.parentElement;
+      if (d && d.dataset.pos) ocCardOpen.set(d.dataset.pos, !d.open); // click の既定動作で反転する前に呼ばれる
+    });
+  });
 
   container.querySelectorAll(".oc-toggle").forEach((cb) => {
     cb.addEventListener("change", () => {
@@ -2426,6 +2454,23 @@ function initSettingsUI() {
   });
 }
 
+// 注文チェック欄(#orderCheckBox)の開閉を端末に記憶する(2026-12-11)。
+function initOrderCheckCollapse() {
+  const box = document.getElementById("orderCheckBox");
+  if (!box) return;
+  try {
+    const saved = localStorage.getItem(OC_SECTION_OPEN_KEY);
+    if (saved !== null) box.open = saved === "1";
+  } catch (e) { /* localStorage が使えない端末では既定(開いた状態)のまま */ }
+  const head = box.querySelector("summary.collapse-head");
+  if (head) {
+    head.addEventListener("click", () => {
+      // click の既定動作で open が反転する前に呼ばれるので、反転後の値を保存する
+      try { localStorage.setItem(OC_SECTION_OPEN_KEY, box.open ? "0" : "1"); } catch (e) {}
+    });
+  }
+}
+
 // 自動通知は持たない(2026-09-23に廃止)。Web Push → GitHub Actions →
 // Cloudflare Worker + Discord と3度作り替えたが、どれも「判定に使うデータが
 // アプリ側(端末のlocalStorage)にしか無い」という構造上、通知とアプリの判定が
@@ -2440,6 +2485,7 @@ function init() {
   document.getElementById("entryModalCancel").addEventListener("click", closeEntryModal);
   document.getElementById("entryModalConfirm").addEventListener("click", confirmEntry);
   initOrderShotUI();
+  initOrderCheckCollapse();
   initRateShotUI();
   renderPositions(null);
   renderExecBanner();

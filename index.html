@@ -156,27 +156,38 @@
     </section>
 
     <section id="orderCheckSection">
-      <div class="section-head">
-        <h2>注文チェック</h2>
-        <span id="orderCheckSummary" class="section-note"></span>
-      </div>
-      <p class="section-note">
-        記録済みポジションごとに「ブローカーの注文一覧にこう出ているはず」を並べます。
-        ブローカーのスマホアプリの注文一覧を見ながら、一致した項目にチェックを付けてください。
-        AIキーを設定していれば自動照合もできます(スクショは端末のこのタブの間だけ保持され、
-        保存はされません)。注文一覧が長くて1枚に収まらない場合は、スクロールしながら
-        複数枚続けて貼ってください(まとめてAIに渡します)。
-      </p>
-      <div class="order-shot">
-        <label class="btn btn-ghost btn-small" for="orderShotInput">スクショを貼る / 撮る(複数可)</label>
-        <input id="orderShotInput" type="file" accept="image/*" multiple hidden />
-        <button id="orderShotClear" class="btn btn-ghost btn-small hidden" type="button">スクショを全部消す</button>
-        <button id="ocAiBtn" class="btn btn-secondary btn-small hidden" type="button">AIで自動照合</button>
-        <div id="orderShotPreviewList" class="order-shot-list"></div>
-      </div>
-      <p id="ocAiStatus" class="field-note"></p>
-      <div id="orderCheckCards" class="stack"></div>
-      <p id="noOrderCheck" class="empty-note">記録済みのポジションがありません。</p>
+      <!-- 欄ごと折りたためる(縦スクロールを減らすため、2026-12-11)。開閉は端末に記憶する -->
+      <details id="orderCheckBox" class="collapse-section" open>
+        <summary class="collapse-head">
+          <h2>注文チェック</h2>
+          <span id="orderCheckSummary" class="section-note"></span>
+          <span class="collapse-mark" aria-hidden="true"></span>
+        </summary>
+        <div class="collapse-body">
+          <details class="verify-help oc-help">
+            <summary>使い方</summary>
+            <div class="verify-help-body">
+              <p>記録済みポジションごとに「ブローカーの注文一覧にこう出ているはず」を並べます。
+                ブローカーのスマホアプリの注文一覧を見ながら、一致した項目にチェックを付けてください。</p>
+              <p>AIキーを設定していれば自動照合もできます(スクショは端末のこのタブの間だけ保持され、
+                保存はされません)。注文一覧が長くて1枚に収まらない場合は、スクロールしながら
+                複数枚続けて貼ってください(まとめてAIに渡します)。</p>
+              <p>建玉ごとのカードは見出しをタップして開閉できます。全項目にチェックが付いた建玉は
+                自動でたたまれます。</p>
+            </div>
+          </details>
+          <div class="order-shot">
+            <label class="btn btn-ghost btn-small" for="orderShotInput">スクショを貼る / 撮る(複数可)</label>
+            <input id="orderShotInput" type="file" accept="image/*" multiple hidden />
+            <button id="orderShotClear" class="btn btn-ghost btn-small hidden" type="button">スクショを全部消す</button>
+            <button id="ocAiBtn" class="btn btn-secondary btn-small hidden" type="button">AIで自動照合</button>
+            <div id="orderShotPreviewList" class="order-shot-list"></div>
+          </div>
+          <p id="ocAiStatus" class="field-note"></p>
+          <div id="orderCheckCards" class="stack"></div>
+          <p id="noOrderCheck" class="empty-note">記録済みのポジションがありません。</p>
+        </div>
+      </details>
     </section>
 
   </div>

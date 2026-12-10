@@ -354,6 +354,49 @@ h2 {
 #orderCheckSection { margin-top: 22px; }
 #orderCheckCards .pair-head { flex-wrap: wrap; justify-content: flex-start; }
 
+/* 折りたためる欄(縦スクロールを減らすため、2026-12-11)。
+   見出しが summary になり、右端の▼が開閉の向きを示す */
+.collapse-section > summary.collapse-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  cursor: pointer;
+  list-style: none;
+  padding: 2px 0;
+  margin-bottom: 4px;
+}
+.collapse-section > summary.collapse-head::-webkit-details-marker { display: none; }
+.collapse-section > summary.collapse-head h2 { margin: 0; }
+
+.collapse-mark {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+.collapse-mark::before { content: "\25BC"; }
+details[open] > summary > .collapse-mark { transform: rotate(180deg); }
+
+/* たたんだままでも「開く必要があるか」が分かるように、未確認が残る間は色を付ける */
+.oc-warn-text { color: var(--accent); font-weight: 700; }
+
+.oc-help { margin-bottom: 10px; }
+
+/* 建玉ごとのカードも折りたためる(全項目チェック済みなら既定で閉じる) */
+.oc-card > summary.oc-card-head {
+  cursor: pointer;
+  list-style: none;
+}
+.oc-card > summary.oc-card-head::-webkit-details-marker { display: none; }
+.oc-card:not([open]) { padding-top: 10px; padding-bottom: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .collapse-mark { transition: none; }
+}
+
 .order-shot {
   display: flex;
   flex-wrap: wrap;
