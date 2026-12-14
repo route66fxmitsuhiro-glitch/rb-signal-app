@@ -736,6 +736,10 @@ function renderSignals(results) {
       const alreadyOpenWeekly = wstatus === "open";
       const takenDoneWeekly = wstatus === "taken";
       const closedTodayWeekly = wstatus === "closedToday";
+      // R≤0 の見送り見込み(月曜の終値が撤退ラインの外)。v69 以降、7:30(冬8:30)の価格で
+      // 内側に戻っていれば EA は建てるため記録ボタン自体は出し続けるが、誤記録を防ぐため
+      // 確認のチェックを入れるまで押せなくする(v83)。
+      const weeklyGated = !!(wsig.entryGuard && wsig.entryGuard.vetoed);
       html += `
         <div class="pair-meta" style="margin-top:10px;">
           <span class="badge ${badge}">週足 ${wsig.direction === "long" ? "ロング" : "ショート"}</span>
@@ -748,8 +752,10 @@ function renderSignals(results) {
           ${wsig.entryGuard && !wsig.entryGuard.vetoed ? '<span class="badge warn">撤退ラインを一時越え・要注意</span>' : ""}
           R(参考値、約定前の概算)=${fmtPrice(rApprox, r.symbol)}
         </div>
-        ${!alreadyOpenWeekly && !takenDoneWeekly && isNewToday ? `<div class="record-entry-row"><button class="btn btn-primary btn-small record-entry" data-symbol="${r.symbol}" data-label="${r.label}"
-           data-timeframe="weekly" data-direction="${wsig.direction}"
+        ${!alreadyOpenWeekly && !takenDoneWeekly && isNewToday ? `<div class="record-entry-row">${weeklyGated ? `<label class="gate-check"><input type="checkbox" class="record-gate">
+           <span><strong>7:30(冬8:30)の時点で、現在値が撤退ライン ${fmtPrice(wsig.todayStopTrigger, r.symbol)} より${wsig.direction === "long" ? "上" : "下"}にあった</strong>ことをブローカーで確認した。
+           チェックを入れるまで記録できません(フォワード記録にも残りません)。</span></label>` : ""}<button class="btn btn-primary btn-small record-entry" data-symbol="${r.symbol}" data-label="${r.label}"
+           data-timeframe="weekly" data-direction="${wsig.direction}"${weeklyGated ? ` disabled data-gated="1"` : ""}
            data-prevweekhigh="${lastWeek.high}" data-prevweeklow="${lastWeek.low}" data-ref="${lastWeek.weekKey}">このシグナルを記録</button></div>` : ""}
         ${weeklyGuardHtml(wsig.entryGuard, r.symbol)}
         <p class="section-note">
@@ -844,6 +850,22 @@ function renderSignals(results) {
 
   container.querySelectorAll(".record-entry").forEach((btn) => {
     btn.addEventListener("click", () => openEntryModal(btn.dataset));
+  });
+  // R≤0 の見送り見込みのゲート(v83)。チェックが入って初めてボタンが押せ、そこで初めて
+  // フォワード記録にシグナルとして残る(EA が建てない週を「未実行」に数えないため)。
+  container.querySelectorAll(".record-gate").forEach((cb) => {
+    cb.addEventListener("change", () => {
+      const row = cb.closest(".record-entry-row");
+      const btn = row && row.querySelector(".record-entry");
+      if (!btn) return;
+      btn.disabled = !cb.checked;
+      if (cb.checked) {
+        delete btn.dataset.gated;
+        logShownSignals(row); // このシグナル1件だけを記録する
+      } else {
+        btn.dataset.gated = "1";
+      }
+    });
   });
   logShownSignals(container);
 }
@@ -1808,12 +1830,14 @@ async function runAiOrderCheck() {
 let pendingEntry = null;
 
 // フォワード記録: 画面に出ている「このシグナルを記録」ボタン(=EAなら建てる場面)を
-// その日のシグナルとして残す。ボタンを基準にするので、既に保有中・R≦0で見送り等、
-// EAが建てない場面は自然に除外される。
+// その日のシグナルとして残す。ボタンを基準にするので、既に保有中など EA が建てない場面は
+// 自然に除外される。R≤0 の見送り見込みはボタンこそ出るが、確認のチェックを入れるまで
+// data-gated が付いていて、ここでも除外する(v83)。
 function logShownSignals(container) {
   const day = SignalCore.execDayOf(todayStr()); // 週末に取得したら次の営業日の日付で残す
   const entries = [];
   container.querySelectorAll(".record-entry").forEach((btn) => {
+    if (btn.dataset.gated) return; // R≤0 の見送り見込み。確認のチェックが入るまで記録しない(v83)
     const ds = btn.dataset;
     const layer = ds.layer || ds.timeframe; // 衛星はレイヤーID、コアは daily/weekly
     // key は判定に使った足(ref)で作る。週末や同じ日に何度取得しても同じシグナルは1件。

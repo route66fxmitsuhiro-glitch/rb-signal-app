@@ -207,17 +207,29 @@ function renderExecution(positions, signals) {
     / 実行率 <b>${done.length ? pct(taken / done.length) : "-"}</b></div>
     <p class="section-note">画面に「このシグナルを記録」ボタンが出たもの(EAなら建てる場面)を数えています。
       前の建玉が7:30(冬8:30)の時点で残っていた日のシグナルは、EAも建てないので表に出しません。
-      記録し忘れも「未実行」に数えるので、実際に建てたものは必ず記録してください。</p>
+      記録し忘れも「未実行」に数えるので、実際に建てたものは必ず記録してください。
+      EA が実際には建てなかった場面(週足の R≤0 見送りなど)を誤って記録していたら、その行の
+      <b>取消</b>で記録から外せます。</p>
     <table class="tranche-table">
       <thead><tr><th>日付</th><th>シグナル</th><th>方向</th><th>実行</th></tr></thead><tbody>`;
   for (const r of rows.slice(0, 40)) {
     h += `<tr><td>${r.s.date}</td><td>${LAYER_NAME[r.s.layer] || r.s.layer}(${r.s.symbol})</td>
       <td>${r.s.direction === "long" ? "ロング" : "ショート"}</td>
-      <td>${r.taken ? '<span class="badge ok">済</span>' : r.pending ? '<span class="badge none">予定</span>' : '<span class="badge warn">未</span>'}</td></tr>`;
+      <td>${r.taken ? '<span class="badge ok">済</span>' : r.pending ? '<span class="badge none">予定</span>' : '<span class="badge warn">未</span>'}${
+        r.taken ? "" : ` <button class="btn btn-small sig-del" data-key="${r.s.key}">取消</button>`}</td></tr>`;
   }
   h += `</tbody></table>`;
   if (rows.length > 40) h += `<p class="section-note">直近40件を表示しています(全${rows.length}件)。</p>`;
   el.innerHTML = h;
+  // 誤って記録したシグナルを1件だけ取り消す(v83)。建玉と結び付いている行には出していない。
+  el.querySelectorAll(".sig-del").forEach((b) => {
+    b.addEventListener("click", () => {
+      if (!confirm("このシグナルの記録を取り消します。\nEA が実際には建てなかった場面(週足の R≤0 見送りなど)を誤って記録したときだけ使ってください。")) return;
+      const list = loadSignalLog().filter((s) => s.key !== b.dataset.key);
+      localStorage.setItem(LS_SIGNALLOG, JSON.stringify(list));
+      renderAll();
+    });
+  });
 }
 
 function renderLayers(positions, trades, signals) {

@@ -750,6 +750,13 @@ details[open] > summary > .collapse-mark { transform: rotate(180deg); }
 }
 .record-entry-row { margin: 6px 0 8px; }
 
+/* 週足のR≤0見送り見込みのときの記録ゲート(v83) */
+.gate-check { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 8px;
+  padding: 8px 10px; border-radius: 8px; font-size: 0.9rem; line-height: 1.5;
+  background: var(--accent-soft); color: var(--text); border: 2px solid var(--accent); }
+.gate-check input { flex: none; margin-top: 3px; width: 18px; height: 18px; }
+.record-entry[disabled] { opacity: 0.45; cursor: not-allowed; }
+
 /* 逆指値(撤退ライン)の更新確認(v80) */
 .stop-status { margin: 8px 0; padding: 8px 10px; border-radius: 8px; font-size: 0.9rem; display: grid; gap: 6px; }
 .stop-status.ok { background: var(--positive-soft); color: var(--positive); }
